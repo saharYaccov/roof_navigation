@@ -1,0 +1,316 @@
+Learning when to take the stairs
+Implementation guide for the dynamic building RL project
+
+The four-stage implementation, configurable clock, lava history, timer and persistent per-map scoring are documented in README.md. The following proposal describes the original course experiment.
+
+1. Research question and scope
+
+A robot enters at street level and must reach a particular roof cell. A
+central staircase closes on a fixed schedule. A second staircase is farther
+away and always usable. Can the robot learn when to cross, when to wait and
+when to walk to the other stairs? Does planning reduce the number of real
+interactions it needs to learn this pattern?
+
+Build three independent RL agents: Q-learning, Dyna-Q and Dyna-Q+. Add two
+supervised policies: a decision tree and a neural network with four hidden
+layers. DFS is also included as a search baseline. BFS provides the exact
+answer and the labels for supervised learning. All seven policies can be
+viewed in the companion file building_heatmap.html.
+
+2. Functional requirements and acceptance
+
+ID     Required behavior                          Acceptance check
+FR01   Load one fixed building and its stairs.    29 walkable cells, one goal.
+FR02   Run a deterministic 16-tick clock.         Identical moves from the same
+                                                  state give identical traces.
+FR03   Support movement, waiting and blocking.    Every action advances one tick.
+FR04   Train three independent RL policies.       Each has its own Q-table, seed
+                                                  and saved configuration.
+FR05   Fit two supervised policies.               Hold out entire clock phases.
+FR06   Run DFS and compute shortest paths.        The oracle passes section 4.
+FR07   Compare frozen policies fairly.            All start in all 16 phases.
+FR08   Record and replay movement by floor.       A T-step trip has T+1 visits,
+                                                  including repeated positions.
+
+3. Building, clock and agent behavior
+
+Use zero-based (z,r,c) for floor, row and column. Each layer has three rows
+and five columns. Read rows from top to bottom and columns from left to right.
+A hash is a wall, a dot is walkable, S is the entrance and G is the only goal.
+
+             Ground 0     Floor 1      Floor 2      Roof 3
+row 0        #####        #...#        #...#        #####
+row 1        S...#        ..#..        ..#..        #..G#
+row 2        ##..#        #...#        #...#        #####
+
+Vertical connections are bidirectional and join equal row/column coordinates.
+  Ground 0 <-> 1 at (1,1)      permanent
+  Floor  1 <-> 2 at (1,1)      central, scheduled
+  Floor  1 <-> 2 at (1,3)      bypass, permanent
+  Floor  2 <-> 3 at (1,1)      permanent
+
+Start at (0,1,0). Stop on first arrival at (3,1,3). Each action lasts one
+tick. Action order for storage and evaluation ties is UP, E, N, S, W, DOWN,
+WAIT. UP and DOWN change floors. N decreases the row and E increases the
+column. The static action mask removes walls, boundaries and absent stairs.
+It always offers the central stair at its two landings, including when shut.
+WAIT is available in every nonterminal state. Reject an invalid action ID or
+a static wall move with ValueError before consuming a tick. A closed-stair
+attempt is a valid action and consumes a tick.
+
+Let t be the count of real actions already executed and phi = t mod 16.
+The central stair is OPEN at phases 0,1,2,3 and CLOSED at phases 4 through 15.
+Use the phase BEFORE the action to decide whether crossing succeeds. Then
+advance the clock, even after WAIT or a blocked attempt. A crossing at phase
+3 succeeds and arrives at phase 4. An attempt at phase 15 fails, stays on
+the landing and arrives at phase 0. The next attempt succeeds. There is no
+random draw in these rules.
+
+The observation is (z,r,c,phi) plus the static action mask. The learner knows
+the clock period and current phase. It discovers the open window from actual
+transitions. The simulator and search benchmarks may read the schedule.
+Keep the schedule, future phase changes, BFS labels and distances out of the
+RL agent's training interface. Hidden quantities include the transition law,
+optimal action values and which route is best at a given phase.
+
+Use reward -1 per action, an extra -0.25 for a blocked attempt, and +20 on
+the transition into G. A normal goal step therefore pays +19. WAIT pays -1.
+Return (next_state, reward, terminated, blocked). The runner truncates a trip
+at 96 steps. Arrival on step 96 counts as success. A training reset moves
+the agent to S and keeps the clock, Q, model and training counters. Start a
+new independent run at t=0. During evaluation reset to a specified phase.
+
+Including phase makes this a stationary, deterministic MDP with 448
+nonterminal states (28 cells x 16 phases). Position alone hides the phase.
+A changing physical layout and a changing transition law are different
+claims. Add a position-only ablation to test whether observing the clock
+helps. Reserve claims about adaptation to a new law for the separate
+one-off-change experiment in section 8.
+
+4. Exact benchmark and a hand calculation
+
+Run BFS on nodes (cell,phase). Each valid move or WAIT costs one tick and
+leads to the next phase. Skip blocked attempts in search because WAIT reaches
+the same next state with a better reward. Give the 16 goal nodes distance
+zero. A multi-source BFS over reversed edges gives distance d(s) for every
+node. An action is shortest if d(next)=d(s)-1. Ties are legitimate. Prefer
+WAIT when it is shortest at the lower central landing while shut, then use
+the action order above. This gives one reproducible teaching label per state.
+
+At the lower landing the bypass to the upper landing costs 4 horizontal
+steps, 1 climb and 4 steps back. The central route costs w+1, where w is
+the time until opening. Take the bypass if w>8. At w=8 the two routes tie.
+From the entrance it takes two moves to the lower landing. With the stair
+open, the whole trip costs 6. With the bypass it costs 14. For entry phase
+p let h=(p+2) mod 16 and w=0 when h<4, otherwise w=16-h. Then
+
+    shortest_trip(p) = min(14, 6+w)
+    entry phase      0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15
+    shortest steps   6  6 14 14 14 14 14 13 12 11 10  9  8  7  6  6
+
+Use these 16 numbers as independent checks on BFS. Two policies can achieve
+the same arrival time by waiting in different places or pacing until opening.
+
+5. Architecture and class contracts
+
+Implement in Python with NumPy and scikit-learn. Use CSV for summary tables
+and JSON for configurations, traces and browser replay. The simulator owns
+world rules. Agents receive observations and sampled transitions. Only the
+search tools and evaluator can access the full map-and-clock transition graph.
+
+  Package/file        Class                   Fields and public operations
+  world/layout.py     BuildingLayout          floors, stairs, start, goal.
+                                              static_actions(cell), move(cell,a).
+  world/clock.py      StairSchedule           period, open_phases.
+                                              is_open(edge,tick).
+  world/env.py        BuildingEnv             layout, schedule, cell, tick.
+                                              reset_trip(), reset_eval(phase),
+                                              observe(), step(action).
+  agents/tabular.py   QLearningAgent          Q, alpha, gamma, epsilon rule,
+                                              behavior_rng. act(), learn(),
+                                              greedy_action(), save(), load().
+  agents/model.py     TransitionModel         Entries (s,a)->(next,r,done),
+                                              modeled actions by state, last_real.
+                                              record(), sample(), initialize().
+  agents/dyna.py      DynaQAgent              QLearningAgent plus model, n,
+                                              planning_rng. learn() adds planning.
+                      DynaQPlusAgent          DynaQAgent plus kappa and ages.
+                                              Initializes untried candidates.
+  search/graph.py     TimeGraph               successors, predecessors, distance.
+                                              build(), solve_bfs(), best_actions().
+                      DFSPlanner              graph, action_order, route cursor.
+                                              plan(start), next_action().
+  supervised/data.py  ExpertDataset           train/validation/test phases,
+                                              feature matrix, labels. build().
+  supervised/fit.py   TreePolicy, MLPPolicy   estimator, action_order, feature
+                                              encoder. fit(), act(), save().
+  run/experiment.py   ExperimentRunner        config, env, agent, seed, clocks.
+                                              train(), evaluate(), write_results().
+  run/trace.py        TraceRecorder           run metadata, initial state, steps.
+                                              append(), export_json().
+  ui/replay           HeatmapView             traces, model, phase, frame, mode.
+                                              seek(), play(), visits(), draw().
+
+Shared contract: act(observation,static_mask) returns one action. learn()
+accepts (s,a,r,next,terminated,real_tick). Supervised policies use fit()
+offline. DFS plans once from the episode start and follows its stored route.
+Tabular models allocate 448 x 7 entries and mask invalid actions in every
+selection and maximum. Keep each model's files under runs/method/seed/.
+Store configuration and package versions alongside each checkpoint.
+
+6. Train the three RL agents
+
+Common objective is expected discounted environmental return. Default
+gamma=0.97, constant alpha=0.20, initial Q=0. Each run has 80,000 real
+actions. At real action number j (starting at zero), set epsilon to
+0.30 - 0.25 min(j/30000,1). On exploration choose a uniformly random static
+candidate. Otherwise choose a maximal Q, breaking training ties uniformly.
+Freeze training and use the fixed action order for evaluation ties. Record
+the seed. Use independent behavior and planning RNGs (seed and seed+10000).
+The exploration choices may vary across seeds. The building always follows
+the same clock.
+
+  Q-learning    After each real transition, y=r on arrival at the roof.
+                Otherwise y=r+gamma max_b Q(next,b). Update
+                Q(s,a) <- Q(s,a) + alpha [y-Q(s,a)]. A time-limit cutoff
+                still bootstraps from the observed nonterminal next state.
+
+  Dyna-Q        Perform the same direct update. Overwrite model[s,a] with
+                the latest observed (next,r,done). Run n=10 extra backups
+                per real step. For each, sample a modeled state uniformly,
+                then a modeled action at that state uniformly. Apply the
+                same update to the stored outcome. Only real actions advance
+                the environment, its clock and reported interaction count.
+
+  Dyna-Q+       Use the same direct update and planning budget. On the first
+                real departure from a state, initialize every static candidate
+                as staying in the cell, advancing phase by one, reward zero
+                and nonterminal. Set its last_real timestamp to the current
+                real action number (one-based). Overwrite a tried entry with
+                its real outcome and timestamp. For planning only use
+                r_plan = r_model + kappa sqrt(t - last_real[s,a]), kappa=0.002.
+                Simulated backups do not refresh timestamps. Never add the
+                bonus to reported environmental rewards. The clock feature
+                can already predict closures. Extra exploration can help or
+                hurt, so measure the effect.
+
+Training loop: observe -> choose -> step -> direct update -> model update
+and planning if applicable -> log -> reset position on success or cutoff.
+A new run clears all learned state. Evaluation uses a separate environment
+and leaves the training clock, tables, model, timestamps and RNGs untouched.
+
+7. DFS and two supervised learning models
+
+DFS is depth-first search. It uses the known schedule and fits no parameters.
+Use a stack, visit a node once per (cell,phase), and explore in the fixed
+action order. Save parents to reconstruct the first route found. Using only
+cell as the visited key would lose valid routes involving waiting. BFS alone
+supplies the shortest-route reference.
+
+Build supervised data from each of the 448 distinct decision states. The
+feature vector has 13 entries: z/3, r/2, c/4, phi/15, sin(2*pi*phi/16),
+cos(2*pi*phi/16), followed by the seven static candidate bits. The target
+is the BFS teaching action. Partition by phase before fitting. Training
+uses {0,3,4,5,7,8,11,12,13,15} (280 rows), validation {1,9} (56 rows)
+and test {2,6,10,14} (112 rows). Never tune against test rows.
+
+  Decision tree    DecisionTreeClassifier, Gini criterion, max_depth=8,
+                   min_samples_leaf=2. Fit on the labeled training states.
+  Neural policy    MLPClassifier with 13 inputs, four ReLU hidden layers
+                   of 64, 64, 32 and 16 units, and 7 softmax output probabilities.
+                   Minimize cross-entropy using Adam, learning rate 0.001,
+                   L2 alpha=0.0001 and batch size 32. Shuffle training rows.
+                   Use partial_fit for one epoch at a time, declaring all
+                   seven classes. Keep the earliest highest validation score
+                   and stop after 20 epochs without improvement or 200 epochs.
+
+For both classifiers mask impossible actions before taking the argmax. Map
+tree probabilities via classes_ so an absent training class has probability
+zero. Resolve ties by fixed order. Score a prediction correct if it belongs
+to ANY shortest, unblocked action at that state. Evaluate held-out
+classification and complete rollouts separately. Rollouts can pass through
+training phases. These models have expert labels and DFS has map access.
+Compare navigation behavior and disclose those information differences.
+
+8. Work plan, experiments and completion criteria
+
+1. Build the map and clock. Test both stair directions at 3/4 and 15/0,
+   the permanent bypass, roof termination, and clock continuity on reset.
+2. Implement BFS and DFS. Check every start distance in section 4 and
+   check that following stored actions reproduces every crossing tick.
+3. Train Q-learning, then Dyna-Q, then Dyna-Q+. With n=0, identical
+   behavior RNGs and seeds must reproduce the Q-learning trajectory.
+   With kappa=0 Dyna-Q+ can still differ because of untried model entries.
+4. Fit the two classifiers. Confirm disjoint phase splits, four hidden
+   layers, seven action labels and correct handling of multiple optimal moves.
+5. Compare all frozen policies from the same 16 entry phases. Use RL tuning
+   seeds 0-2 and final seeds 100-109. For a small tuning study vary one
+   factor at a time: alpha in {0.1,0.2}, n in {5,10,20} for planning,
+   kappa in {0,0.002,0.01} for Dyna-Q+. Keep gamma and epsilon fixed. Rank
+   settings by mean capped trip length, then higher success, then lower
+   compute. Lock the choices before the final runs. Refit supervised models
+   with the final seeds using their own split. Search baselines are fixed.
+6. Every 5,000 real steps freeze a copy of each RL policy. Record success
+   by step 96, capped steps, excess steps over BFS, true episode reward,
+   blocked attempts, waits and use of each staircase. Count failed runs
+   as 96 steps and publish their number. Average phases within each seed,
+   then show the mean and sample standard deviation across seeds. Log real and planning backups
+   separately. The roof can be reached even when the central stair is shut.
+7. Pattern test: rerun Q-learning without phase in its Q-table key, keeping
+   budget, seeds and building identical. Compare the optimality gap by
+   entry phase. The clocked agent can choose differently at the same landing.
+   Treat this advantage and any ranking among algorithms as hypotheses.
+8. Optional one-off tests for a pair: in separate runs, at real step 40,000
+   permanently close an initially open stair, or permanently open an initially
+   shut stair. Resume the same learner and model. Evaluate every 500 real
+   steps against phase-independent optima of 14 (closed) or 6 (open).
+   Define recovery as three consecutive successful optimal checkpoints for
+   every entry phase. Report delay to the first of the three and the share
+   unrecovered by step 80,000. Keep these results separate from cycle learning.
+9. Package a seeded run command, dependency versions, configuration, CSV
+   summaries and trace JSON. Example CLI contract to implement:
+     python -m run.experiment --scenario cycle --method dyna_plus --seed 7
+   Use Git and a README with separate train, evaluate and replay commands.
+   The course brief specifies an 8-20 page report excluding references and
+   a 15-minute presentation. Explain the MDP, algorithm choice, tuning,
+   measured results and limitations. Start the talk with the closed landing
+   decision and close it by replaying two policies from the same entry phase.
+
+Course connections: deck 3 on MDPs and Bellman optimality, deck 6 on
+Q-learning, deck 8 pp. 29-36 on Dyna and changing mazes. For the planning
+bonus see Sutton and Barto, Reinforcement Learning: An Introduction, 2nd ed.,
+chapter 8. Model parameters and experimental budgets here are design choices.
+
+9. UI and heatmap of the agent's walk
+
+Open building_heatmap.html locally. Select a policy and entry phase, then
+play or scrub the recorded trip. Four aligned floor maps show where the
+agent was, how often it returned and which way it crossed the floors. The
+stored demonstration uses one seed (7) and the defaults above for the five
+learned policies. DFS and BFS use the same map. The runs illustrate behavior
+and are separate from the multi-seed final experiment.
+
+Replay format. The HTML holds maps, the ordered actions and paths. In
+paths[method][entry_phase], store each step as [action_id,[z,r,c],blocked],
+with blocked encoded as 0 or 1. For example, [6,[0,1,0],0] records WAIT
+at the entrance. The initial cell is always S.
+
+Implementation rule: log the initial (cell,phase), then one frame after
+each real action with action, arrival cell and blocked flag. Phase at frame
+k is (entry_phase+k) mod 16. Reward and done can be reconstructed from the
+event. Count the starting cell once and each arrival once. WAIT and failed
+crossings increase the current cell's count. A floor change counts the
+arrival on its actual floor. Exclude planning backups from the heatmap.
+In trip mode color visits up to the current frame. In aggregate mode sum all
+16 complete evaluation trips for the selected model. Keep the color scale
+fixed within each mode and selection, show counts in the cells, and mark
+walls, the current agent, entrance, goal and central stair status. Pausing
+or moving the slider only changes the replay cursor.
+
+Recorded example: Q-learning, seed 7, entry phase 2, 18 steps and 19 visits.
+Numbers are visit counts at the end of the trip. A hash marks a wall.
+
+              Ground 0      Floor 1       Floor 2       Roof 3
+row 0         # # # # #     # 0 0 0 #     # 0 0 0 #     # # # # #
+row 1         5 5 0 0 #     2 3 # 0 0     0 1 # 0 0     # 1 1 1 #
+row 2         # # 0 0 #     # 0 0 0 #     # 0 0 0 #     # # # # #

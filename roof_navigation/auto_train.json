@@ -1,0 +1,10 @@
+{
+  "building": "Moss Court",
+  "algorithm": "Q-learning",
+  "seed": 7,
+  "stair_interval": 5,
+  "random_stairs": false,
+  "total_steps": 40000,
+  "checkpoint_every": 50000,
+  "speed_multiplier": 2000000
+}

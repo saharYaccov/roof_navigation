@@ -1,0 +1,79 @@
+# ============================================
+# Object name : SONEXII - FIRST TIME SETUP AND EXECUTION
+# macOS
+# ============================================
+
+# STEP 1: Open a terminal in the project folder containing app.py.
+
+# STEP 2: Verify that Python 3 is installed
+python3 --version
+
+# STEP 3: Create a dedicated virtual environment
+# This creates an isolated Python environment inside the project
+python3 -m venv .venv
+
+# STEP 4: Activate the virtual environment
+source .venv/bin/activate
+
+# STEP 5: Upgrade pip to the latest version
+python -m pip install --upgrade pip
+
+# STEP 6: Install all required project dependencies
+# Dependencies and versions are defined in requirements.txt
+python -m pip install -r requirements.txt
+
+# STEP 7: Run the application
+# Gradio starts the local server and opens the browser automatically
+
+python app.py --open-browser
+
+
+# ============================================
+# TO STOP THE APPLICATION:
+# Press CTRL + C in the Terminal window
+# ============================================
+
+# Setting
+
+# Open the 2D building heatmap in the default browser
+open building_heatmap.html
+
+-----------------------------------------------------------------------------------------------------------------------------
+
+
+# ============================================
+# Object name : SONEXII - FIRST TIME SETUP AND EXECUTION
+# WINDOWS
+# ============================================
+
+# STEP 1: Open a terminal in the project folder containing app.py.
+
+# STEP 2: Verify that Python is installed
+py --version
+
+# STEP 3: Create a dedicated virtual environment
+# This creates an isolated Python environment inside the project
+py -m venv .venv
+
+# STEP 4: Activate the virtual environment
+.\.venv\Scripts\Activate.ps1
+
+# STEP 5: Upgrade pip
+python -m pip install --upgrade pip
+
+# STEP 6: Install all required project dependencies
+python -m pip install -r requirements.txt
+
+# STEP 7: Run the application
+# Starts the Gradio server and opens the browser
+python app.py --open-browser
+
+# ============================================
+# TO STOP THE APPLICATION:
+# Press CTRL + C in PowerShell
+# ============================================
+
+# Setting
+
+# Open the 2D building heatmap in the default browser
+start building_heatmap.html
