@@ -24,12 +24,12 @@ Explore and interact with the simulator:
 **Sahar & Daniel**
 
 <p align="center">
-  <a href="blob:https://chatgpt.com/de28e8a8-1baa-4a09-bc58-fd6eca33ca68">
+  <a href="https://huggingface.co/spaces/sahar-yaccov/roof-navigation">
     <img
-      src="blob:https://chatgpt.com/de28e8a8-1baa-4a09-bc58-fd6eca33ca68"
-      alt="Roof Navigation – Hugging Face Demo"
-      width="500"
-      style="border: 3px solid #000000; border-radius: 18px;"
+      src="Image/roof_navigation_banner.png"
+      alt="Roof Navigation – Interactive 3D Reinforcement Learning Simulator"
+      width="100%"
     />
   </a>
 </p>
+
