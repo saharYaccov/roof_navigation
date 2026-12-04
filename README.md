@@ -26,7 +26,7 @@ Explore and interact with the simulator:
 <p align="center">
   <a href="blob:https://chatgpt.com/de28e8a8-1baa-4a09-bc58-fd6eca33ca68">
     <img
-      src="https://github.com/user-attachments/assets/53de56c6-c21d-4a45-8bbe-29ea0429da00"
+      src="blob:https://chatgpt.com/de28e8a8-1baa-4a09-bc58-fd6eca33ca68"
       alt="Roof Navigation – Hugging Face Demo"
       width="500"
       style="border: 3px solid #000000; border-radius: 18px;"
