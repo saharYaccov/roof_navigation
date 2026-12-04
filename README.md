@@ -24,7 +24,7 @@ Explore and interact with the simulator:
 **Sahar & Daniel**
 
 <p align="center">
-  <a href="https://huggingface.co/spaces/sahar-yaccov/roof-navigation">
+  <a href="blob:https://chatgpt.com/de28e8a8-1baa-4a09-bc58-fd6eca33ca68">
     <img
       src="https://github.com/user-attachments/assets/53de56c6-c21d-4a45-8bbe-29ea0429da00"
       alt="Roof Navigation – Hugging Face Demo"
