@@ -19,6 +19,10 @@ Explore and interact with the simulator:
 - **Interactive Simulator:** Built with Gradio for real-time visualization and experimentation.
 - **Recorded Results:** Experimental data for evaluating model performance and navigation strategies.
 
+### 🎮 Future Development Potential
+
+The developed interface can also serve as a conceptual game design prototype and a foundation for the development of a fully-fledged, high-quality 3D game. It demonstrates the core gameplay mechanics, environmental challenges, navigation dynamics, and interactive elements, providing a practical reference for future development of a polished gaming experience with advanced graphics, immersive gameplay, and an enhanced user interface.
+
 ### 👨‍💻 Created By
 
 **Sahar & Daniel**
