@@ -28,7 +28,7 @@ Explore and interact with the simulator:
     <img
       src="https://github.com/user-attachments/assets/53de56c6-c21d-4a45-8bbe-29ea0429da00"
       alt="Roof Navigation – Hugging Face Demo"
-      width="501"
+      width="500"
       style="border: 3px solid #000000; border-radius: 18px;"
     />
   </a>
