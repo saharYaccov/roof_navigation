@@ -6,12 +6,6 @@ The environment features dynamically timed staircases, traps, lava tiles, and ch
 
 ### 🚀 Live Demo
 
-<a href="https://huggingface.co/spaces/sahar-yaccov/roof-navigation">
-  <img src="https://github.com/user-attachments/assets/53de56c6-c21d-4a45-8bbe-29ea0429da00"
-       alt="Roof Navigation – Hugging Face Demo"
-       width="151">
-</a>
-
 Explore and interact with the simulator:
 
 **[Visit Roof Navigation on Hugging Face](https://huggingface.co/spaces/sahar-yaccov/roof-navigation)**
@@ -28,4 +22,11 @@ Explore and interact with the simulator:
 ### 👨‍💻 Created By
 
 **Sahar & Daniel**
+
+<a href="https://huggingface.co/spaces/sahar-yaccov/roof-navigation">
+  <img src="https://github.com/user-attachments/assets/53de56c6-c21d-4a45-8bbe-29ea0429da00"
+       alt="Roof Navigation – Hugging Face Demo"
+       width="501"
+       height=500>
+</a>
 
