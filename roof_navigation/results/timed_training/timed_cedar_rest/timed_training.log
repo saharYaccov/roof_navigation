@@ -1,0 +1,26 @@
+[2026-12-10T15:59:12] START 24 models, 15 workers, 90.0 min each
+[2026-12-10T16:30:35] [1/24] Cedar Atrium | Expected SARSA | floor bonus: success after 32,720,384 steps, 73,448 episodes, 31.4 min. Highest floor in training 3/3. Greedy route 315 steps (shortest 185)
+[2026-12-10T16:33:15] [2/24] Cedar Atrium | Expected SARSA | floor bonus: success after 35,302,400 steps, 80,602 episodes, 34.0 min. Highest floor in training 3/3. Greedy route 327 steps (shortest 185)
+[2026-12-10T16:34:35] [3/24] Cedar Atrium | Expected SARSA | floor bonus: success after 36,578,816 steps, 84,036 episodes, 35.4 min. Highest floor in training 3/3. Greedy route 230 steps (shortest 185)
+[2026-12-10T16:43:35] [4/24] Cedar Atrium | Double Q-learning | floor bonus: success after 59,112,448 steps, 132,817 episodes, 44.4 min. Highest floor in training 3/3. Greedy route 275 steps (shortest 185)
+[2026-12-10T16:44:55] [5/24] Cedar Atrium | Double Q-learning | floor bonus: success after 60,599,808 steps, 137,664 episodes, 45.7 min. Highest floor in training 3/3. Greedy route 226 steps (shortest 185)
+[2026-12-10T16:44:55] [6/24] Cedar Atrium | Double Q-learning | floor bonus: success after 60,774,400 steps, 137,082 episodes, 45.7 min. Highest floor in training 3/3. Greedy route 262 steps (shortest 185)
+[2026-12-10T16:47:15] [7/24] Cedar Atrium | Expected SARSA: success after 50,071,552 steps, 111,918 episodes, 48.0 min. Highest floor in training 3/3. Greedy route 332 steps (shortest 185)
+[2026-12-10T16:47:16] [8/24] Cedar Atrium | Expected SARSA: success after 50,430,464 steps, 112,785 episodes, 48.0 min. Highest floor in training 3/3. Greedy route 342 steps (shortest 185)
+[2026-12-10T16:52:16] [9/24] Cedar Atrium | Expected SARSA: success after 55,717,888 steps, 125,961 episodes, 53.0 min. Highest floor in training 3/3. Greedy route 282 steps (shortest 185)
+[2026-12-10T17:12:16] [10/24] Cedar Atrium | Double Q-learning: success after 98,628,608 steps, 220,685 episodes, 73.0 min. Highest floor in training 3/3. Greedy route 248 steps (shortest 185)
+[2026-12-10T17:14:16] [11/24] Cedar Atrium | Double Q-learning: success after 101,079,552 steps, 226,529 episodes, 75.0 min. Highest floor in training 3/3. Greedy route 271 steps (shortest 185)
+[2026-12-10T17:14:56] [12/24] Cedar Atrium | Double Q-learning: success after 103,002,112 steps, 230,916 episodes, 75.7 min. Highest floor in training 3/3. Greedy route 303 steps (shortest 185)
+[2026-12-10T17:29:13] [13/24] Cedar Atrium | Monte Carlo control: timeout after 177,653,760 steps, 396,548 episodes, 90.0 min. Highest floor in training 1/3
+[2026-12-10T17:29:13] [14/24] Cedar Atrium | Monte Carlo control: timeout after 177,699,328 steps, 396,650 episodes, 90.0 min. Highest floor in training 1/3
+[2026-12-10T17:29:13] [15/24] Cedar Atrium | Monte Carlo control | floor bonus: timeout after 170,605,568 steps, 380,816 episodes, 90.0 min. Highest floor in training 2/3
+[2026-12-10T18:00:35] [16/24] Cedar Atrium | Monte Carlo control | floor bonus: timeout after 200,554,496 steps, 447,666 episodes, 90.0 min. Highest floor in training 2/3
+[2026-12-10T18:03:15] [17/24] Cedar Atrium | Monte Carlo control: timeout after 212,691,968 steps, 474,758 episodes, 90.0 min. Highest floor in training 1/3
+[2026-12-10T18:04:35] [18/24] Cedar Atrium | Monte Carlo control | floor bonus: timeout after 205,425,152 steps, 458,538 episodes, 90.0 min. Highest floor in training 2/3
+[2026-12-10T18:13:36] [19/24] Cedar Atrium | Dyna-Q+: timeout after 26,772,480 steps, 59,761 episodes, 90.0 min. Highest floor in training 3/3
+[2026-12-10T18:14:56] [20/24] Cedar Atrium | Dyna-Q+: timeout after 26,938,368 steps, 60,130 episodes, 90.0 min. Highest floor in training 3/3
+[2026-12-10T18:14:56] [21/24] Cedar Atrium | Dyna-Q+ | floor bonus: timeout after 26,799,104 steps, 59,821 episodes, 90.0 min. Highest floor in training 3/3
+[2026-12-10T18:17:16] [22/24] Cedar Atrium | Dyna-Q+ | floor bonus: timeout after 27,712,000 steps, 61,859 episodes, 90.0 min. Highest floor in training 3/3
+[2026-12-10T18:17:16] [23/24] Cedar Atrium | Dyna-Q+: timeout after 27,924,992 steps, 62,333 episodes, 90.0 min. Highest floor in training 3/3
+[2026-12-10T18:22:16] [24/24] Cedar Atrium | Dyna-Q+ | floor bonus: timeout after 31,024,640 steps, 69,253 episodes, 90.0 min. Highest floor in training 3/3
+[2026-12-10T18:22:18] END. Summary: experiments\timed_runs\timed_cedar_rest\summary.md

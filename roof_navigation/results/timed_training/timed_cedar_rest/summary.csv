@@ -1,0 +1,25 @@
+﻿building,method,label,seed,floor_bonus,guide,status,steps,episodes,minutes,steps_per_second,top_floor_ever,roof_floor,first_train_success_step,first_greedy_success_step,first_greedy_success_minutes,first_optimal_step,final_greedy_success,final_greedy_steps,final_greedy_top_floor,shortest_route,q_states
+Cedar Atrium,Double,Double Q-learning,100,True,False,success,60599808,137664,45.69,22105,3,3,46886763,60599808,45.69,,True,226,3,185,31616
+Cedar Atrium,Double,Double Q-learning,100,False,False,success,98628608,220685,73.04,22505,3,3,67696782,98628608,73.04,,True,248,3,185,31647
+Cedar Atrium,Double,Double Q-learning,101,True,False,success,60774400,137082,45.69,22168,3,3,44256999,60774400,45.69,,True,262,3,185,31607
+Cedar Atrium,Double,Double Q-learning,101,False,False,success,103002112,230916,75.71,22675,3,3,75022523,103002112,75.71,,True,303,3,185,31526
+Cedar Atrium,Double,Double Q-learning,102,True,False,success,59112448,132817,44.36,22209,3,3,39065594,59112448,44.36,,True,275,3,185,31618
+Cedar Atrium,Double,Double Q-learning,102,False,False,success,101079552,226529,75.04,22449,3,3,72562098,101079552,75.04,,True,271,3,185,31353
+Cedar Atrium,Expected,Expected SARSA,100,True,False,success,36578816,84036,35.36,17242,3,3,23600170,36578816,35.36,,True,230,3,185,31754
+Cedar Atrium,Expected,Expected SARSA,100,False,False,success,55717888,125961,53.04,17508,3,3,39988031,55717888,53.04,,True,282,3,185,31688
+Cedar Atrium,Expected,Expected SARSA,101,True,False,success,32720384,73448,31.36,17392,3,3,24996157,32720384,31.36,,True,315,3,185,31668
+Cedar Atrium,Expected,Expected SARSA,101,False,False,success,50071552,111918,48.03,17374,3,3,35661232,50071552,48.03,,True,332,3,185,31426
+Cedar Atrium,Expected,Expected SARSA,102,True,False,success,35302400,80602,34.03,17292,3,3,24793636,35302400,34.03,,True,327,3,185,31706
+Cedar Atrium,Expected,Expected SARSA,102,False,False,success,50430464,112785,48.04,17497,3,3,36842170,50430464,48.04,,True,342,3,185,31518
+Cedar Atrium,MC,Monte Carlo control,100,True,False,timeout,170605568,380816,90.0,31594,2,3,,,,,False,448,1,185,18198
+Cedar Atrium,MC,Monte Carlo control,100,False,False,timeout,177653760,396548,90.0,32899,1,3,,,,,False,448,0,185,11773
+Cedar Atrium,MC,Monte Carlo control,101,True,False,timeout,200554496,447666,90.0,37140,2,3,,,,,False,448,1,185,18723
+Cedar Atrium,MC,Monte Carlo control,101,False,False,timeout,177699328,396650,90.0,32907,1,3,,,,,False,448,0,185,12596
+Cedar Atrium,MC,Monte Carlo control,102,True,False,timeout,205425152,458538,90.0,38042,2,3,,,,,False,448,1,185,17978
+Cedar Atrium,MC,Monte Carlo control,102,False,False,timeout,212691968,474758,90.0,39387,1,3,,,,,False,448,0,185,12229
+Cedar Atrium,Plus,Dyna-Q+,100,True,False,timeout,26799104,59821,90.0,4963,3,3,11578519,,,,False,448,0,185,31915
+Cedar Atrium,Plus,Dyna-Q+,100,False,False,timeout,26772480,59761,90.0,4958,3,3,19129557,,,,False,448,0,185,29972
+Cedar Atrium,Plus,Dyna-Q+,101,True,False,timeout,27712000,61859,90.0,5132,3,3,11587519,,,,False,448,0,185,31919
+Cedar Atrium,Plus,Dyna-Q+,101,False,False,timeout,26938368,60130,90.0,4989,3,3,22186263,,,,False,448,0,185,30819
+Cedar Atrium,Plus,Dyna-Q+,102,True,False,timeout,31024640,69253,90.0,5745,3,3,14372280,,,,False,448,0,185,31920
+Cedar Atrium,Plus,Dyna-Q+,102,False,False,timeout,27924992,62333,90.0,5171,3,3,23260606,,,,False,448,0,185,30960
