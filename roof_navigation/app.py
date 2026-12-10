@@ -42,6 +42,7 @@ from map_legend import game_legend
 from stage_details import stage_details
 from rl_agent import RL_NAMES, TabularLearner
 from training_run import MIN_BUDGET, MAX_BUDGET, STEPS_PER_SECOND, TrainingRun
+from activity_log import append_activity, read_activity, clear_activity
 
 ROOT = Path(__file__).resolve().parent
 SAVED = bundled_policies()
@@ -389,6 +390,8 @@ class Session:
 
 
 def export_session(session):
+    append_activity("REPORT_EXPORTED", building=session.building.name, method=session.method,
+                    mode=session.mode, seed=session.seed)
     with session.run.lock if session.run else nullcontext():
         return _write_session(session)
 
@@ -744,7 +747,10 @@ def automatic_training(cfg):
                 wait([job], timeout=.2)
             results = job.result()
         comparison_file = next(iter(results.values()))["comparison_file"]
+        append_activity("AUTOMATIC_TRAINING_COMPLETED", building=getattr(cfg.building, "name", cfg.building),
+                        seed=cfg.seed, result_count=len(results))
     except Exception as exc:
+        append_activity("AUTOMATIC_TRAINING_FAILED", error_type=type(exc).__name__)
         yield batch_progress_bar(min(snapshot[0], 99), f"האימון נעצר · {exc}"), gr.skip()
         raise gr.Error(str(exc)) from exc
     yield batch_progress_bar(*snapshot), {"id":Path(comparison_file).stem, "comparison_file":comparison_file,
@@ -795,6 +801,7 @@ def automatic_outputs(batch):
 
 def create_app():
     init=Session.new(INITIAL_METHOD,0,"learn")
+    append_activity("APPLICATION_STARTED")
     with gr.Blocks(title="sonexaII · הבניין המשתנה",analytics_enabled=False) as app:
         session=gr.State(init,delete_callback=lambda s: s.close())
         completed_batch=gr.State(None)
@@ -807,7 +814,7 @@ def create_app():
             with gr.Column(scale=7,min_width=305):
                 with gr.Group(elem_classes=["game-board"]):
                     scene=gr.Plot(draw_scene(init.frames,0,building=init.building,visual_seed=init.visual_seed),format="png",show_label=False,elem_id="scene")
-                    cube_scene=gr.HTML(visible="hidden",elem_id="cube-scene",js_on_load=(ROOT/"assets"/"cube_view.js").read_text())
+                    cube_scene=gr.HTML(visible="hidden",elem_id="cube-scene",js_on_load=(ROOT/"cube_view.js").read_text())
                     legend=gr.HTML(game_legend(init.building))
                 directions=gr.HTML(direction_table(init))
                 readout=gr.HTML(status(init),elem_id="clockread")
@@ -876,19 +883,29 @@ def create_app():
                               latex_delimiters=[{"left":"$$","right":"$$","display":True}])
         with gr.Accordion("דוחות ונתונים למצגת",open=True):
             with gr.Row():
-                results_dir = ROOT / "results"
-                report = results_dir / REPORT
-                if report.is_file():
-                    gr.DownloadButton("הורדת דוח הניסוי · TXT", value=str(report))
-                elif (results_dir / (REPORT + ".gz")).is_file():
-                    gr.DownloadButton("הורדת דוח הניסוי המקורי · TXT.GZ", value=str(results_dir / (REPORT + ".gz")))
-                gr.DownloadButton("תוצאות 11 המודלים בארבע המפות · TSV", value=str(results_dir / "post_training_results.tsv"))
-                if (results_dir / ARCHIVE).is_file():
-                    gr.DownloadButton("רשומות האימון המלאות · ZIP של קובצי TXT", value=str(results_dir / ARCHIVE))
+                for label, filename in (
+                    ("הורדת דוח הניסוי המקורי · TXT", REPORT),
+                    ("תוצאות 11 המודלים בארבע המפות · TSV", "post_training_results.tsv"),
+                    ("רשומות האימון המלאות · ZIP של קובצי TXT", ARCHIVE),
+                ):
+                    report_path = ROOT / filename
+                    if report_path.is_file():
+                        gr.DownloadButton(label, value=str(report_path))
             export = gr.Button("הפקת דוח להרצה הנוכחית")
             run_file = gr.File(label="הדוח שהופק בלחיצה האחרונה · TXT",interactive=False)
+        with gr.Accordion("יומן פעילות האפליקציה",open=False):
+            gr.Markdown("הפעולות נשמרות מקומית עם תאריך ושעה, מצטברות בין הפעלות, ומוצגות כאן. ניקוי היומן מתחיל קובץ חדש.",rtl=True)
+            activity_view=gr.Textbox(value=read_activity,lines=12,interactive=False,
+                                     label="פעולות אחרונות · שעון מקומי")
+            with gr.Row():
+                activity_refresh=gr.Button("רענון היומן")
+                activity_clear=gr.Button("ניקוי יסודי של היומן")
+        activity_timer=gr.Timer(2,active=True)
         budget.input(fn=None,inputs=budget,outputs=budget_text,
                      js="n => 'נבחרו **' + Number(n).toLocaleString('en-US') + '** צעדים'",queue=False)
+        budget.release(lambda s, n: append_activity("TRAINING_BUDGET_SELECTED", steps=int(n),
+                                                     building=s.building.name, method=s.method),
+                       [session,budget],outputs=[],api_name=False,show_progress="hidden")
         inputs=[session,budget,azimuth,elevation,heat,interval,random_clock,picker,completed_batch,focus]
         batch_outputs=[auto_message,*auto_files,auto_logs,batch_report,auto_chart,auto_results]
         outputs=[session,scene,cube_scene,readout,play,timer,position,previous,training_controls,mode,
@@ -902,6 +919,13 @@ def create_app():
                     return tuple(gr.skip() for _ in outputs)
                 if event=="timer" and not s.playing:
                     return tuple(gr.skip() for _ in outputs)
+                if event not in ("timer", "batch_ready"):
+                    append_activity(event.upper(), building=building_name,
+                                    method=event_value if event == "method" else s.method,
+                                    mode=event_value if event == "mode" else s.mode, seed=s.seed,
+                                    steps=int(selected_budget), stair_interval=int(span),
+                                    random_stairs=bool(randomize),
+                                    walk_speed=multiplier if event == "speed" else None)
                 name=event_value if event=="method" and event_value in NAMES else s.method
                 selected_mode=event_value if event=="mode" else s.mode
                 effective="game" if selected_mode=="learn" and name not in RL_NAMES else selected_mode
@@ -1124,10 +1148,15 @@ def create_app():
         for control,event in ((method,"method"),(mode,"mode")):
             control.input(handler(event),inputs+[control],outputs,api_name=False,show_progress="hidden",
                           concurrency_id="render",concurrency_limit=1)
-        focus.input(lambda s, action: behavior_plot(s, action) if s.mode=="game" else gr.skip(),
+        def set_behavior_focus(s, action):
+            append_activity("BEHAVIOR_FILTER_SELECTED", building=s.building.name,
+                            method=s.method, mode=s.mode, action=action)
+            return behavior_plot(s, action) if s.mode=="game" else gr.skip()
+
+        focus.input(set_behavior_focus,
                     [session,focus],behavior,api_name=False,show_progress="hidden",concurrency_id="render",concurrency_limit=1)
         download_chart.click(fn=None,inputs=behavior,outputs=[],queue=False,
-                             js=(ROOT/"assets"/"download_game_chart.js").read_text(encoding="utf-8"))
+                             js=(ROOT/"download_game_chart.js").read_text(encoding="utf-8"))
         # Only seek submits the cursor. A queued seek can refer to an earlier, longer route.
         def seek_position(s, requested, selected_budget, az, el, show_heat):
             if s.mode!="replay":
@@ -1138,6 +1167,9 @@ def create_app():
         position.input(seek_position,[session,position,budget,azimuth,elevation,heat],outputs,preprocess=False,api_name=False,
                        show_progress="hidden",concurrency_id="render",concurrency_limit=1)
         def prepare_auto(config_file, name, span, randomize):
+            append_activity("AUTOMATIC_TRAINING_REQUESTED", building=name,
+                            stair_interval=int(span), random_stairs=bool(randomize),
+                            config_selected=bool(config_file))
             try:
                 cfg = visible_settings(config_file,name,span,randomize)
             except (ValueError,OSError) as exc:
@@ -1162,7 +1194,15 @@ def create_app():
             button.click(handler("speed",speed),inputs,outputs,api_name=False,show_progress="hidden",
                          concurrency_id="render",concurrency_limit=1)
 
-        app.load(lambda s: status(s),inputs=session,outputs=readout,api_name=False,show_progress="hidden")
+        def app_loaded(s):
+            append_activity("SESSION_OPENED", building=s.building.name, method=s.method,
+                            mode=s.mode, seed=s.seed)
+            return status(s)
+
+        app.load(app_loaded,inputs=session,outputs=readout,api_name=False,show_progress="hidden")
+        activity_timer.tick(read_activity,outputs=activity_view,api_name=False,show_progress="hidden")
+        activity_refresh.click(read_activity,outputs=activity_view,api_name=False,show_progress="hidden")
+        activity_clear.click(clear_activity,outputs=activity_view,api_name=False,show_progress="hidden")
         export.click(export_session,[session],run_file,api_name=False,concurrency_id="render",concurrency_limit=1)
     return app
 

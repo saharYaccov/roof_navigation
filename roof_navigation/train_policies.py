@@ -99,7 +99,7 @@ def supervised(b,seed):
     return {"Neural":fit_neural(b,Rules(),seed), "Forest":{"trees":trees,"seed":seed,"n_estimators":24,"max_depth":15,"bootstrap":True,"classes":forest.classes_.tolist()}},labels
 
 def main(seed,steps):
-    with TemporaryDirectory(dir=ROOT, prefix=".training-build-") as d:
+    with TemporaryDirectory(dir=ROOT) as d:
         stage=Path(d)
         profiles={}
         with ZipFile(stage/ARCHIVE,'w',ZIP_DEFLATED,compresslevel=1) as z:
@@ -134,11 +134,7 @@ def main(seed,steps):
             data[name]=dict(maps=b.floors,start=b.start,goal=b.goal,stairs=b.stairs,lava=list(b.lava_index),
                             paths=paths,stage=b.stage,details=stage_details(b, Rules()),legend=legend_items(b,replay=True))
         (stage/"building_heatmap.html").write_text(html[:i]+json.dumps(dict(seed=seed,period=10,buildings=data),separators=(",",":"))+html[j:])
-        for name in (ARCHIVE, REPORT):
-            (stage / name).replace(ROOT / "results" / name)
-        (stage / POLICIES).replace(ROOT / "models" / POLICIES)
-        (stage / "building_heatmap.html").replace(ROOT / "building_heatmap.html")
-
+        for name in (ARCHIVE,REPORT,POLICIES,"building_heatmap.html"): (stage/name).replace(ROOT/name)
 def train_cube(seed, steps):
     profile,_ = supervised(CUBE,seed)
     observed = {}
@@ -149,7 +145,7 @@ def train_cube(seed, steps):
             observed[method] = agent.ticks
     summary = sequential_comparison(CUBE,Rules(),seed,{m:(p,"cube training",True) for m,p in profile.items()})
     from auto_train import publish
-    publish(ROOT/"models"/"cube_policies.json",dict(layout=LAYOUT_VERSION,goal=CUBE.goal,seed=seed,steps=steps,trained_steps=observed,
+    publish(ROOT/"cube_policies.json",dict(layout=LAYOUT_VERSION,goal=CUBE.goal,seed=seed,steps=steps,trained_steps=observed,
             policy=profile,results=summary["results"]))
 
 

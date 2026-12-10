@@ -150,5 +150,5 @@ def fit_neural(world, rules, seed, *, epochs=100, on_epoch=None):
 
 
 def load_project_networks():
-    data = orjson.loads((Path(__file__).resolve().parent / "models" / BUNDLE).read_bytes())
+    data = orjson.loads(Path(__file__).with_name(BUNDLE).read_bytes())
     return {name: NeuralPolicy.from_record(record) for name, record in data.items()}

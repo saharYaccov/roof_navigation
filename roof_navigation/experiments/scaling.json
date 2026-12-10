@@ -1,0 +1,9 @@
+{
+  "name": "scaling",
+  "buildings": ["Moss Court", "Fern Gallery"],
+  "methods": ["Q", "Sarsa", "Expected", "Double", "MC", "ReplayQ", "Dyna", "Plus"],
+  "seeds": [100, 101, 102, 103, 104],
+  "steps": 1500000,
+  "eval_every": 25000,
+  "base": {}
+}

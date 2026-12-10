@@ -18,10 +18,22 @@ MIN_SPAN, MAX_SPAN = 1, 20
 class Rules:
     span: int = 5
     random_clock: bool = False
+    random_phase: bool = False
 
     def __post_init__(self):
         if not MIN_SPAN <= self.span <= MAX_SPAN:
             raise ValueError("Stair interval must be between 1 and 20.")
+        if self.random_clock and self.random_phase:
+            raise ValueError("Use either random clock durations or random starting phases, not both.")
+
+    def phases(self):
+        """All positions in a fixed closed/open cycle, from fully closed through fully open."""
+        return tuple(range(-self.span, 0)) + tuple(range(self.span, 0, -1))
+
+    def initial_phase(self, rng):
+        if self.random_phase:
+            return rng.choice(self.phases())
+        return -self.duration(rng)
 
     def duration(self,rng):
         return rng.randint(4,8) if self.random_clock else self.span
@@ -94,10 +106,16 @@ class Building:
     def locations(self,ch):
         return [(z,r,c) for z,f in enumerate(self.floors) for r,row in enumerate(f)
                 for c,t in enumerate(row) if t==ch]
-    def initial(self,rules,rng):
+    def initial(self,rules,rng,clock_phase=None):
         if rules.random_clock and self.stage<3:
             raise ValueError("Random stairs are available on stages 3 and 4.")
-        return State(self.start,-rules.duration(rng))
+        if rules.random_phase and self.stage not in (1,2,3,4):
+            raise ValueError("Random starting phases are available on the four stair-clock maps.")
+        if clock_phase is not None:
+            if clock_phase not in rules.phases():
+                raise ValueError(f"Clock phase must be one of {rules.phases()}.")
+            return State(self.start,clock_phase)
+        return State(self.start,rules.initial_phase(rng))
     @cache
     def candidates(self,cell):
         if cell==self.goal or cell[0]<0: return ()

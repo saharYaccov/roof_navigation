@@ -86,5 +86,5 @@ def search(world, state, rules, seed, prior=None):
 def load_project_priors():
     from pathlib import Path
     import orjson
-    records = orjson.loads((Path(__file__).resolve().parent / "models" / "mcts_policies.json").read_bytes())
+    records = orjson.loads(Path(__file__).with_name("mcts_policies.json").read_bytes())
     return {name:record["policy"] for name,record in records.items()}

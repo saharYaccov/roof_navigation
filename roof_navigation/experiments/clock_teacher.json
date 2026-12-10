@@ -1,0 +1,13 @@
+{
+  "name": "clock_teacher",
+  "buildings": ["Moss Court"],
+  "methods": ["Q", "Sarsa", "Dyna", "Plus", "ReplayQ"],
+  "seeds": [100, 101, 102, 103, 104],
+  "steps": 400000,
+  "eval_every": 5000,
+  "base": {"random_phase": true},
+  "sweeps": {
+    "observe": ["full", "gate", "none"],
+    "guide": [false, true]
+  }
+}

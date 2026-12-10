@@ -1,0 +1,10 @@
+{
+  "name": "final_evaluation",
+  "buildings": ["Moss Court", "Fern Gallery"],
+  "methods": ["Q", "Sarsa", "Dyna", "Plus", "ReplayQ"],
+  "seeds": [200, 201, 202, 203, 204, 205, 206, 207, 208, 209],
+  "steps": 1500000,
+  "eval_every": 25000,
+  "base": {"random_phase": true, "observe": "full", "guide": false},
+  "sweeps": {"baseline": [null]}
+}

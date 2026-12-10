@@ -31,7 +31,7 @@ class MapVisualTests(TestCase):
             fig.clear()
 
     def test_bundled_replay_has_the_english_key_for_each_map(self):
-        page = (Path(__file__).resolve().parents[1] / "building_heatmap.html").read_text()
+        page = Path(__file__).with_name("building_heatmap.html").read_text()
         data = json.loads(page.split('id="dataset">',1)[1].split("</script>",1)[0])
         for name, world in COURSE_BUILDINGS.items():
             self.assertEqual(data["buildings"][name]["legend"],

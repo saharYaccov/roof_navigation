@@ -15,8 +15,77 @@ PLANNING_STEPS = 10
 REPLAY_CAPACITY = 2048
 
 
+EPS_START, EPS_END, EPS_DECAY = .30, .05, 30000
+OBSERVATIONS = ("full", "gate", "none")
+
+
 def epsilon(ticks):
     return .30 - .25 * min(ticks / 30000, 1)
+
+
+@dataclass(frozen=True)
+class Hyper:
+    """Learning hyperparameters. The defaults reproduce the project's original constants."""
+    alpha: float = ALPHA
+    gamma: float = GAMMA
+    eps_start: float = EPS_START
+    eps_end: float = EPS_END
+    eps_decay: int = EPS_DECAY
+    planning_steps: int = PLANNING_STEPS
+    kappa: float = KAPPA
+
+    def __post_init__(self):
+        if not 0 < self.alpha <= 1 or not 0 <= self.gamma <= 1:
+            raise ValueError("alpha must be in (0,1] and gamma in [0,1]")
+        if not 0 <= self.eps_end <= self.eps_start <= 1 or self.eps_decay < 1:
+            raise ValueError("Use 0 <= eps_end <= eps_start <= 1 and eps_decay >= 1")
+        if self.planning_steps < 0 or self.kappa < 0:
+            raise ValueError("planning_steps and kappa must be non-negative")
+
+    def epsilon(self, ticks):
+        if (self.eps_start, self.eps_end, self.eps_decay) == (EPS_START, EPS_END, EPS_DECAY):
+            return epsilon(ticks)
+        return self.eps_start - (self.eps_start - self.eps_end) * min(ticks / self.eps_decay, 1)
+
+
+DEFAULT_HYPER = Hyper()
+
+
+def observation_view(observe):
+    """How much of the stair clock enters the Q-table key. The simulator always uses the full state.
+
+    full: the exact clock value; gate: only open or closed; none: position and lava history only.
+    """
+    if observe == "full":
+        return None
+    if observe == "gate":
+        return lambda s: s._replace(clock=1 if s.clock > 0 else -1)
+    if observe == "none":
+        return lambda s: s._replace(clock=0)
+    raise ValueError(f"observe must be one of {OBSERVATIONS}")
+
+
+class StateTable(dict):
+    """A defaultdict of action-value rows whose key is an observation of the true state."""
+
+    def __init__(self, default, view):
+        super().__init__()
+        self.default, self.view = default, view
+
+    def __getitem__(self, state):
+        key = self.view(state)
+        if not dict.__contains__(self, key):
+            dict.__setitem__(self, key, self.default())
+        return dict.__getitem__(self, key)
+
+    def __setitem__(self, state, row):
+        dict.__setitem__(self, self.view(state), row)
+
+    def __contains__(self, state):
+        return dict.__contains__(self, self.view(state))
+
+    def get(self, state, default=None):
+        return dict.get(self, self.view(state), default)
 
 
 @dataclass(frozen=True)
@@ -50,8 +119,16 @@ class Update:
 
 
 class TabularLearner:
-    def __init__(self, method, seed=7, building=DEFAULT, rules=Rules(), initial_q=0.):
+    def __init__(self, method, seed=7, building=DEFAULT, rules=Rules(), initial_q=0.,
+                 hyper=DEFAULT_HYPER, observe="full"):
         self.building = building
+        self.hp = hyper
+        self.observe = observe
+        view = observation_view(observe)
+        if view is not None and building.stage == 5:
+            raise ValueError("Clock ablations apply to the four stair-clock maps, not the Gods' Cube")
+        table = (lambda: defaultdict(lambda: [initial_q] * len(ACTIONS))) if view is None else \
+            (lambda: StateTable(lambda: [initial_q] * len(ACTIONS), view))
         self.rules = rules
         self.environment = Random(seed+30000)
         self.initial_q=initial_q
@@ -61,7 +138,7 @@ class TabularLearner:
         self.seed = seed
         self.actor = Random(seed)
         self.planner = Random(seed + 10000)
-        self.q = defaultdict(lambda: [initial_q] * len(ACTIONS))
+        self.q = table()
         self.model = {}
         self.modeled_states = []
         self.modeled_actions = {}
@@ -71,7 +148,7 @@ class TabularLearner:
         self.trace = None
         self.pending = None
         self.mc_episode = []
-        self.tables = [defaultdict(lambda: [initial_q] * len(ACTIONS)) for _ in range(2)]
+        self.tables = [table() for _ in range(2)]
         self.memory = []
         self.memory_pos = 0
 
@@ -94,8 +171,8 @@ class TabularLearner:
     def backup(self, s, a, nxt, reward, done):
         target = reward
         if not done:
-            target += GAMMA * max(self.q[nxt][b] for b in self.building.actions(nxt))
-        self.q[s][a] += ALPHA * (target - self.q[s][a])
+            target += self.hp.gamma * max(self.q[nxt][b] for b in self.building.actions(nxt))
+        self.q[s][a] += self.hp.alpha * (target - self.q[s][a])
         return target
 
     def update_model(self, s, a, hop):
@@ -115,17 +192,17 @@ class TabularLearner:
 
     def plan(self, capture):
         last = None
-        for i in range(PLANNING_STEPS):
+        for i in range(self.hp.planning_steps):
             s = self.planner.choice(self.modeled_states)
             a = self.planner.choice(self.modeled_actions[s])
             nxt, reward, done = self.model[s][a]
             age = self.ticks - self.last_real[s,a]
-            bonus = KAPPA*math.sqrt(age) if self.method == "Plus" else 0.
+            bonus = self.hp.kappa*math.sqrt(age) if self.method == "Plus" else 0.
             before = self.q[s][a]
             target = self.backup(s,a,nxt,reward+bonus,done)
             if self.trace is not None:
                 self.trace.record("PLAN",self.ticks,s,a,nxt,reward,age,bonus,target,before,self.q[s][a],done)
-            if capture and i == PLANNING_STEPS-1:
+            if capture and i == self.hp.planning_steps-1:
                 last = PlannedBackup(s,a,nxt,reward,age,bonus,target)
         return last
 
@@ -142,9 +219,9 @@ class TabularLearner:
         self.pending = None
         total = 0.
         for state, action, hop in reversed(self.mc_episode):
-            total = hop.reward + GAMMA * total
+            total = hop.reward + self.hp.gamma * total
             before = self.q[state][action]
-            self.q[state][action] += ALPHA * (total - before)
+            self.q[state][action] += self.hp.alpha * (total - before)
             if self.trace:
                 self.trace.record("MC_RETURN", self.ticks, state, action, hop.next_state, hop.reward,
                                   0, 0., total, before, self.q[state][action], hop.done)
@@ -157,13 +234,14 @@ class TabularLearner:
         else:
             self.memory[self.memory_pos] = sample
         self.memory_pos = (self.memory_pos + 1) % REPLAY_CAPACITY
-        for _ in range(PLANNING_STEPS):
+        s = a = nxt = reward = done = target = None
+        for _ in range(self.hp.planning_steps):
             s, a, nxt, reward, done = self.planner.choice(self.memory)
             before = self.q[s][a]
             target = self.backup(s, a, nxt, reward, done)
             if self.trace:
                 self.trace.record("REPLAY", self.ticks, s, a, nxt, reward, 0, 0., target, before, self.q[s][a], done)
-        return PlannedBackup(s, a, nxt, reward, 0, 0., target) if capture else None
+        return PlannedBackup(s, a, nxt, reward, 0, 0., target) if capture and s is not None else None
 
     def direct_update(self, state, action, hop, guide):
         nxt = hop.next_state
@@ -179,9 +257,9 @@ class TabularLearner:
             if not hop.done:
                 options = self.building.actions(nxt)
                 best = max(options, key=selected[nxt].__getitem__)
-                target += GAMMA * other[nxt][best]
+                target += self.hp.gamma * other[nxt][best]
             old = selected[state][action]
-            selected[state][action] += ALPHA * (target-old)
+            selected[state][action] += self.hp.alpha * (target-old)
             self.q[state][action] = (selected[state][action]+other[state][action])/2
             if self.trace:
                 self.trace.record(f"TABLE_{index}", self.ticks, state, action, nxt, hop.reward,
@@ -189,16 +267,16 @@ class TabularLearner:
             return target
         if not hop.done:
             if self.method == "Sarsa":
-                self.pending = self.choose(nxt, epsilon(self.ticks), guide)
-                target += GAMMA * self.q[nxt][self.pending[0]]
+                self.pending = self.choose(nxt, self.hp.epsilon(self.ticks), guide)
+                target += self.hp.gamma * self.q[nxt][self.pending[0]]
             else:
-                probs = self.policy(nxt, epsilon(self.ticks))
-                target += GAMMA * sum(p*self.q[nxt][b] for b,p in probs.items())
-        self.q[state][action] += ALPHA * (target-self.q[state][action])
+                probs = self.policy(nxt, self.hp.epsilon(self.ticks))
+                target += self.hp.gamma * sum(p*self.q[nxt][b] for b,p in probs.items())
+        self.q[state][action] += self.hp.alpha * (target-self.q[state][action])
         return target
 
     def interact(self, state, capture=True, guide=False, last_step=False):
-        eps = epsilon(self.ticks)
+        eps = self.hp.epsilon(self.ticks)
         tracing = self.trace is not None
         if self.method == "MCTS" and tracing:
             searched = self.root_search(state)
@@ -225,7 +303,7 @@ class TabularLearner:
             self.finish_episode()
         if not capture and not tracing:
             return a, hop, None
-        next_eps = epsilon(self.ticks)
+        next_eps = self.hp.epsilon(self.ticks)
         update = Update(self.ticks,state,a,hop,exploring,eps,next_eps,before,tuple(self.q[state]),
                         prob_before,self.policy(state,next_eps),target,direct,self.visits[state,a],last)
         if tracing:

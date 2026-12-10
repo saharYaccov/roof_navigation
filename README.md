@@ -1,39 +1,38 @@
-# 🏢 Roof Navigation – 3D Reinforcement Learning Simulator
+# Roof Navigation — sonexaII
 
-A 3D Reinforcement Learning project in which **SonexaII** learns to navigate through a multi-level environment and reach the rooftop of four buildings.
+A 3D navigation simulator and reinforcement learning project. sonexaII explores multi-floor buildings, timed staircases, traps, lava, and the Gods' Cube rotating map. The project includes five maps, an interactive Gradio app, saved demonstration policies, training tools, and experiment documentation.
 
-The environment features dynamically timed staircases, traps, lava tiles, and challenging navigation scenarios. It includes **11 navigation models**, an interactive Gradio simulator, and recorded experimental results for evaluating and comparing different learning and search strategies.
+## Live demo
 
-### 🚀 Live Demo
+[Open Roof Navigation on Hugging Face](https://huggingface.co/spaces/sahar-yaccov/roof-navigation)
 
-Explore and interact with the simulator:
+## Run locally
 
-**[Visit Roof Navigation on Hugging Face](https://huggingface.co/spaces/sahar-yaccov/roof-navigation)**
+See [`roof_navigation/README.md`](roof_navigation/README.md) for setup and gameplay instructions. Quick start on macOS or Linux:
 
-### ✨ Project Highlights
+```bash
+cd roof_navigation
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python app.py --open-browser
+```
 
-- **3D Environment:** Four interconnected buildings with multiple floors.
-- **Dynamic Staircases:** Timed staircases that require agents to learn when and how to move.
-- **Environmental Challenges:** Traps, lava tiles, and alternative navigation routes.
-- **11 Navigation Models:** Multiple Reinforcement Learning, Machine Learning, and classical search approaches.
-- **Interactive Simulator:** Built with Gradio for real-time visualization and experimentation.
-- **Recorded Results:** Experimental data for evaluating model performance and navigation strategies.
+On Windows, create and activate the environment with `py -3 -m venv .venv` and `.venv\\Scripts\\Activate.ps1`, then install the same requirements and run `python app.py --open-browser`.
 
-### 🎮 Future Development Potential
+Training outputs and local game history are generated at runtime and are intentionally excluded from the source repository. The demonstration policy files are included.
 
-The developed interface can also serve as a conceptual game design prototype and a foundation for the development of a fully-fledged, high-quality 3D game. It demonstrates the core gameplay mechanics, environmental challenges, navigation dynamics, and interactive elements, providing a practical reference for future development of a polished gaming experience with advanced graphics, immersive gameplay, and an enhanced user interface.
+## Project
 
-### 👨‍💻 Created By
+- [Application and source](roof_navigation/)
+- [Detailed Hebrew documentation](roof_navigation/README.md)
+- [Experiment notes](roof_navigation/docs/EXPERIMENTS_HE.md)
+- [Tests](roof_navigation/tests/)
 
-**Sahar & Daniel**
+Created by Sahar & Daniel.
 
 <p align="center">
   <a href="https://huggingface.co/spaces/sahar-yaccov/roof-navigation">
-    <img
-      src="Image/roof_navigation_banner.png"
-      alt="Roof Navigation – Interactive 3D Reinforcement Learning Simulator"
-      width="100%"
-    />
+    <img src="Image/roof_navigation_banner.png" alt="Roof Navigation simulator" width="100%" />
   </a>
 </p>
-

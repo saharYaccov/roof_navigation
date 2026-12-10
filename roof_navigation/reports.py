@@ -21,7 +21,7 @@ An unfinished training-budget tail is identified as in_progress and has no score
 def bundled_policies():
     from pathlib import Path
     from building import CUBE
-    folder = Path(__file__).resolve().parent / "models"
+    folder = Path(__file__).resolve().parent
     project = orjson.loads((folder/POLICIES).read_bytes())
     project["buildings"][CUBE.name] = orjson.loads((folder/"cube_policies.json").read_bytes())["policy"]
     return project

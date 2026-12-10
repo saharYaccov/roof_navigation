@@ -16,7 +16,7 @@ from training_metrics import sequential_comparison, weighted_scores, mean_rl_sco
 
 class NavigationResultsTests(TestCase):
     def test_network_uses_five_hidden_layers_and_a_legal_frozen_decision(self):
-        record = json.loads((Path(__file__).resolve().parents[1] / "models" / BUNDLE).read_bytes())[DEFAULT.name]
+        record = json.loads(Path(__file__).with_name(BUNDLE).read_bytes())[DEFAULT.name]
         model = NeuralPolicy.from_record(record)
         state = DEFAULT.initial(Rules(), Random(7))
         layers = model.forward(np.asarray(inputs(DEFAULT,state),dtype=np.float32))

@@ -1,0 +1,10 @@
+{
+  "name": "quick",
+  "buildings": ["Moss Court"],
+  "methods": ["Q", "Dyna"],
+  "seeds": [100, 101],
+  "steps": 60000,
+  "eval_every": 2000,
+  "base": {},
+  "sweeps": {"planning_steps": [0, 10], "observe": ["full", "gate"]}
+}
