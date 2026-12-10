@@ -33,6 +33,12 @@
 
 התוצאה המרכזית נמצאת בטבלה "לפי שיטה" בראש `summary.md`: כמה seeds מתוך 5 הגיעו לגג בכל שיטה, עם פרס ובלי פרס.
 
+`experiments\timed_cedar_rest.json` בודק את 4 השיטות שלא הגיעו לגג ב־Cedar Atrium בהרצה של 30 דקות: Expected SARSA,‏ Double Q-learning,‏ Monte Carlo ו־Dyna-Q+. השאלה היא אם הן לא מסוגלות, או שפשוט נגמר להן הזמן. לכן כל מודל מקבל עד 90 דקות, על 3 seeds, עם ובלי פרס: 24 מודלים, ‏2 גלים, ‏3 שעות בסך הכול:
+
+```powershell
+.\.venv\Scripts\python.exe timed_training.py run experiments\timed_cedar_rest.json
+```
+
 ## קובץ ההגדרות
 
 | שדה | ברירת מחדל | משמעות |

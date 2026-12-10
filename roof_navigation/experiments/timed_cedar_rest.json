@@ -1,0 +1,11 @@
+{
+  "name": "timed_cedar_rest",
+  "buildings": ["Cedar Atrium"],
+  "methods": ["Expected", "Double", "MC", "Plus"],
+  "seeds": [100, 101, 102],
+  "floor_bonus": [false, true],
+  "guide": [false],
+  "total_minutes": 180,
+  "eval_every_seconds": 20,
+  "stop_on": "success"
+}
