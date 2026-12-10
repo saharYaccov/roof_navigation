@@ -8,7 +8,9 @@ counted. Progress is saved after every evaluation, so an interrupted run still l
     python timed_training.py run experiments/timed_2h.json --dry-run  # print the plan only
     python timed_training.py report experiments/timed_runs/timed_2h # rebuild tables and charts
 
-Outputs in experiments/timed_runs/<name>/: summary.md and summary.csv (one row per model),
+Outputs in experiments/timed_runs/<name>/. If that folder already holds a run, the new run goes to
+<name>_<date>_<time>/ and the old one is left untouched. summary_by_method.csv has one row per method
+and setting over all seeds; summary.md and summary.csv (one row per model),
 curves.csv.gz (every evaluation), jobs/*.json (full record, including the final greedy route),
 policies/*.json.gz (the learned greedy policy), figures/*.png and timed_training.log.
 """
@@ -258,13 +260,26 @@ def describe(record):
     return text
 
 
+def output_folder(parent, name):
+    """A folder for this run. An earlier run with the same name keeps its folder; this one gets a dated name."""
+    out = Path(parent) / name
+    if not out.exists() or not any(out.iterdir()):
+        return out
+    stamp = datetime.now().strftime("%Y-%m-%d_%H-%M")
+    out = Path(parent) / f"{name}_{stamp}"
+    n = 2
+    while out.exists():
+        out, n = Path(parent) / f"{name}_{stamp}_{n}", n + 1
+    return out
+
+
 def run(config_path, dry_run=False, workers=None):
     cfg = read_config(config_path)
     if workers:
         cfg["workers"] = workers
     jobs, workers, waves = plan(cfg)
     name = cfg.get("name") or Path(config_path).stem
-    out = ROOT / "experiments" / "timed_runs" / name
+    out = output_folder(ROOT / "experiments" / "timed_runs", name)
     print(f"{len(jobs)} models, {workers} in parallel, {waves} wave(s). Each model trains up to "
           f"{jobs[0].seconds / 60:.1f} minutes. Total about {cfg['total_minutes']} minutes. "
           f"Table limit {jobs[0].max_q_states:,} states per model (memory_gb={cfg['memory_gb']}). Output: {out}")
@@ -346,13 +361,67 @@ def report(out):
             for row in r["curve"]:
                 writer.writerow([r["job_id"], r["building"], r["method"], r["seed"], r["floor_bonus"], r["guide"],
                                  *(row.get(k, "") for k in curve_keys)])
-    write_markdown(out, rows)
+    groups = group_rows(rows)
+    group_columns = ["building", "method", "label", "floor_bonus", "guide", "models", "reached_roof",
+                     "median_first_success_step", "median_first_success_minutes", "median_final_route",
+                     "shortest_route", "highest_floor_median", "seeds"]
+    with (out / "summary_by_method.csv").open("w", newline="", encoding="utf-8-sig") as f:
+        writer = csv.DictWriter(f, group_columns)
+        writer.writeheader()
+        writer.writerows(groups)
+    write_markdown(out, rows, groups)
     draw(out, records)
 
 
-def write_markdown(out, rows):
+def median(values):
+    values = sorted(values)
+    if not values:
+        return ""
+    middle = len(values) // 2
+    return values[middle] if len(values) % 2 else (values[middle - 1] + values[middle]) / 2
+
+
+def group_rows(rows):
+    """One row per map, method, floor bonus and teacher: how many seeds reached the roof and how fast."""
+    groups = {}
+    for r in rows:
+        groups.setdefault((r["building"], r["method"], r["floor_bonus"], r["guide"]), []).append(r)
+    result = []
+    for (building, method, bonus, guide), group in sorted(groups.items()):
+        won = [r for r in group if r["final_greedy_success"]]
+        result.append(dict(
+            building=building, method=method, label=group[0]["label"], floor_bonus=bonus, guide=guide,
+            models=len(group), reached_roof=len(won),
+            median_first_success_step=median([r["first_greedy_success_step"] for r in won
+                                               if r["first_greedy_success_step"] != ""]),
+            median_first_success_minutes=median([r["first_greedy_success_minutes"] for r in won
+                                                  if r["first_greedy_success_minutes"] != ""]),
+            median_final_route=median([r["final_greedy_steps"] for r in won]),
+            shortest_route=group[0]["shortest_route"],
+            highest_floor_median=median([r["top_floor_ever"] for r in group]),
+            seeds=" ".join(str(r["seed"]) for r in sorted(group, key=lambda r: r["seed"]))))
+    return result
+
+
+def number(value):
+    return "—" if value == "" else f"{value:,.0f}" if isinstance(value, (int, float)) and value >= 1000 else str(value)
+
+
+def write_markdown(out, rows, groups):
     lines = ["# תוצאות אימון לפי זמן", "",
-             "| מפה | שיטה | פרס קומה | מורה | seed | תוצאה | קומה הכי גבוהה באימון | המדיניות בסוף | "
+             "## לפי שיטה", "",
+             "| מפה | שיטה | פרס קומה | מורה | הגיעו לגג | חציון צעדים עד הגג | חציון דקות עד הגג | "
+             "חציון אורך מסלול (קצר ביותר) | חציון הקומה הכי גבוהה | seeds |",
+             "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
+    for g in groups:
+        lines.append(f"| {g['building']} | {g['label']} | {'כן' if g['floor_bonus'] else 'לא'} | "
+                     f"{'כן' if g['guide'] else 'לא'} | {g['reached_roof']} מתוך {g['models']} | "
+                     f"{number(g['median_first_success_step'])} | {number(g['median_first_success_minutes'])} | "
+                     f"{number(g['median_final_route'])} ({g['shortest_route']}) | {g['highest_floor_median']} | "
+                     f"{g['seeds']} |")
+    lines += ["", "החציונים של צעדים, דקות ומסלול הם רק של המודלים שהגיעו לגג.", "",
+              "## כל מודל", "",
+              "| מפה | שיטה | פרס קומה | מורה | seed | תוצאה | קומה הכי גבוהה באימון | המדיניות בסוף | "
              "צעדי אימון | אפיזודות | דקות | צעדים לשנייה | הצלחה ראשונה של המדיניות (צעד) |",
              "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
     for r in sorted(rows, key=lambda r: (r["building"], r["method"], r["floor_bonus"], r["guide"], r["seed"])):
@@ -366,6 +435,11 @@ def write_markdown(out, rows):
     lines += ["", f"**{reached} מתוך {len(rows)} מודלים הגיעו לגג.** "
               "קומה 0 היא הקרקע. \"המדיניות בסוף\" היא נסיעה אחת לפי הפעולה הטובה ביותר בטבלה, בלי חקירה."]
     (out / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+# One fixed colour per method in every chart. A dashed line is the same method with the floor bonus.
+METHOD_COLORS = {"Q": "#1f77b4", "Sarsa": "#ff7f0e", "Expected": "#9467bd", "Double": "#8c564b",
+                 "MC": "#7f7f7f", "ReplayQ": "#2ca02c", "Dyna": "#d62728", "Plus": "#17becf"}
 
 
 def draw(out, records):
@@ -418,12 +492,17 @@ def draw(out, records):
             continue
         roof = group[0]["roof_floor"]
         fig, axes = plt.subplots(1, 2, figsize=(13, 4.8))
-        for r in group:
-            style = "--" if r["floor_bonus"] else "-"
+        labelled = set()
+        many_seeds = len({r["seed"] for r in group}) > 1
+        for r in sorted(group, key=lambda r: (list(METHOD_COLORS).index(r["method"]), r["floor_bonus"], r["seed"])):
             name = RL_LABELS[r["method"]] + (" + bonus" if r["floor_bonus"] else "") + (" + teacher" if r["guide"] else "")
+            style = dict(color=METHOD_COLORS[r["method"]], ls="--" if r["floor_bonus"] else "-",
+                         lw=1 if many_seeds else 1.5, alpha=.6 if many_seeds else 1,
+                         label=None if name in labelled else name)
+            labelled.add(name)
             steps = [row["step"] / 1e6 for row in r["curve"]]
-            axes[0].plot(steps, [row["top_floor_ever"] for row in r["curve"]], style, label=name, drawstyle="steps-post")
-            axes[1].plot(steps, [row["greedy_steps"] for row in r["curve"]], style, label=name)
+            axes[0].plot(steps, [row["top_floor_ever"] for row in r["curve"]], drawstyle="steps-post", **style)
+            axes[1].plot(steps, [row["greedy_steps"] for row in r["curve"]], **style)
         axes[0].set(title=f"{building}: highest floor reached in training", xlabel="training steps (millions)",
                     ylabel="floor", ylim=(-.2, roof + .2), yticks=range(roof + 1))
         axes[1].axhline(group[0]["shortest_route"], color="black", lw=.8, ls=":", label="shortest route")

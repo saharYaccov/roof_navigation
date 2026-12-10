@@ -56,9 +56,35 @@ class TrainingTests(unittest.TestCase):
             with gzip.open(out / "policies" / f"{job.job_id}.json.gz", "rt", encoding="utf-8") as f:
                 self.assertTrue(json.load(f)["policy"])
             timed.report(out)
-            for name in ("summary.csv", "summary.md", "curves.csv.gz", "figures/results_matrix.png",
-                         "figures/curves_Moss_Court.png"):
+            for name in ("summary.csv", "summary_by_method.csv", "summary.md", "curves.csv.gz",
+                         "figures/results_matrix.png", "figures/curves_Moss_Court.png"):
                 self.assertTrue((out / name).exists(), name)
+
+
+class SummaryTests(unittest.TestCase):
+    def test_a_new_run_never_writes_into_an_earlier_one(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual(timed.output_folder(tmp, "run").name, "run")
+            Path(tmp, "run").mkdir()
+            self.assertEqual(timed.output_folder(tmp, "run").name, "run")
+            Path(tmp, "run", "timed_training.log").write_text("old", encoding="utf-8")
+            second = timed.output_folder(tmp, "run")
+            self.assertTrue(second.name.startswith("run_"))
+            second.mkdir()
+            self.assertNotIn(timed.output_folder(tmp, "run"), (Path(tmp, "run"), second))
+
+    def test_seeds_are_grouped_per_method_and_setting(self):
+        row = dict(building="Cedar Atrium", method="Q", label="Q-learning", guide=False, shortest_route=185,
+                   first_greedy_success_minutes="", final_greedy_steps="")
+        rows = [dict(row, seed=s, floor_bonus=b, final_greedy_success=w, first_greedy_success_step=step,
+                     final_greedy_steps=route, top_floor_ever=top)
+                for s, b, w, step, route, top in [(100, True, True, 30, 280, 3), (101, True, True, 10, 260, 3),
+                                                  (102, True, False, "", "", 2), (100, False, False, "", "", 3)]]
+        plain, bonus = timed.group_rows(rows)
+        self.assertEqual((plain["reached_roof"], plain["models"]), (0, 1))
+        self.assertEqual((bonus["reached_roof"], bonus["models"], bonus["seeds"]), (2, 3, "100 101 102"))
+        self.assertEqual((bonus["median_first_success_step"], bonus["median_final_route"]), (20, 270))
+        self.assertEqual(bonus["highest_floor_median"], 3)
 
 
 if __name__ == "__main__":
