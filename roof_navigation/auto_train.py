@@ -17,7 +17,7 @@ from tempfile import NamedTemporaryFile
 from time import perf_counter, sleep
 
 from cube_rules import CubeState, LAYOUT_VERSION
-from building import CUBE, BUILDINGS, Rules, State, Transition
+from building import CUBE, BUILDINGS, FLOOR_BONUS, Rules, State, Transition
 from navigation import frozen_policy, key, rollout
 from rl_agent import ALPHA, GAMMA, KAPPA, PLANNING_STEPS, TabularLearner, epsilon
 from training_run import MAX_BUDGET
@@ -46,6 +46,7 @@ class Settings:
     total_steps: int
     checkpoint_every: int
     speed_multiplier: int
+    floor_bonus: bool = False
 
     @classmethod
     def read(cls, path):
@@ -53,8 +54,10 @@ class Settings:
 
     @classmethod
     def from_dict(cls, data):
-        if not isinstance(data, dict) or data.keys() != cls.__dataclass_fields__.keys():
-            raise ValueError("Expected JSON fields: " + ", ".join(cls.__dataclass_fields__))
+        fields = cls.__dataclass_fields__.keys()
+        # floor_bonus is optional, so configurations written before it existed still load.
+        if not isinstance(data, dict) or not fields - {"floor_bonus"} <= data.keys() <= fields:
+            raise ValueError("Expected JSON fields: " + ", ".join(fields))
         cfg = cls(**data)
         if not isinstance(cfg.building, str) or cfg.building not in BUILDINGS:
             raise ValueError("building must be one of: " + ", ".join(BUILDINGS))
@@ -65,13 +68,15 @@ class Settings:
                 raise ValueError(f"{field} must be an integer")
         if type(cfg.random_stairs) is not bool or (cfg.random_stairs and cfg.world.stage not in (3,4)):
             raise ValueError("random_stairs must be boolean; true is supported on maps 3 and 4")
+        if type(cfg.floor_bonus) is not bool:
+            raise ValueError("floor_bonus must be boolean")
         if min(cfg.total_steps, cfg.checkpoint_every) < 1 or not 1 <= cfg.speed_multiplier <= MAX_SPEED:
             raise ValueError("Use positive step counts and speed_multiplier between 1 and 2000000")
         if cfg.total_steps > MAX_BUDGET:
             raise ValueError(f"total_steps must be at most {MAX_BUDGET:,} per map")
         if cfg.world is CUBE and cfg.stair_interval != 5:
             raise ValueError("The Gods' Cube changes every five actions.")
-        Rules(cfg.stair_interval, cfg.random_stairs)
+        cfg.rules  # Rules validates the stair settings.
         return cfg
 
     @property
@@ -84,18 +89,20 @@ class Settings:
 
     @property
     def rules(self):
-        return Rules(self.stair_interval, self.random_stairs)
+        return Rules(self.stair_interval, self.random_stairs, floor_bonus=self.floor_bonus)
 
     def model_path(self, root=None):
         clock = "random" if self.random_stairs else "fixed"
         name = f"{self.building.replace(' ', '_')}-{self.method}-{clock}{self.stair_interval}-seed{self.seed}"
         if self.world is CUBE:
             name += "-" + LAYOUT_VERSION
+        if self.floor_bonus:
+            name += "-floor_bonus"
         return (Path(root) if root is not None else ROOT / "auto_runs") / name / "model.json"
 
     def signature(self):
         return [self.building, self.method, self.seed, self.stair_interval, self.random_stairs,
-                ALPHA, GAMMA, KAPPA, PLANNING_STEPS] + ([LAYOUT_VERSION] if self.world is CUBE else []) + (["UCT-v1",SIMULATIONS,HORIZON,EXPLORATION] if self.method=="MCTS" else [])
+                ALPHA, GAMMA, KAPPA, PLANNING_STEPS] + ([LAYOUT_VERSION] if self.world is CUBE else []) + (["UCT-v1",SIMULATIONS,HORIZON,EXPLORATION] if self.method=="MCTS" else []) + (["floor_bonus",FLOOR_BONUS] if self.floor_bonus else [])
 
 
 def validate_model(cfg, data):

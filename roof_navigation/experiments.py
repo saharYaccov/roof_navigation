@@ -36,7 +36,7 @@ from training_metrics import reference_steps
 ROOT = Path(__file__).resolve().parent
 METHODS = tuple(m for m in RL_LABELS if m != "MCTS")
 HYPER_FIELDS = tuple(f.name for f in fields(Hyper))
-RUN_FIELDS = ("guide", "observe", "stair_interval", "random_stairs", "random_phase", "initial_q")
+RUN_FIELDS = ("guide", "observe", "stair_interval", "random_stairs", "random_phase", "initial_q", "floor_bonus")
 # A setting only changes the learner if the method uses it. Others are skipped in that sweep.
 RELEVANT = {"planning_steps": set(PLANNERS), "kappa": {"Plus"}}
 
@@ -55,16 +55,22 @@ class RunSpec:
     random_stairs: bool = False
     random_phase: bool = False
     initial_q: float = 0.
+    floor_bonus: bool = False
 
     def settings(self):
         return dict(asdict(self.hyper), guide=self.guide, observe=self.observe,
                     stair_interval=self.stair_interval, random_stairs=self.random_stairs,
-                    random_phase=self.random_phase, initial_q=self.initial_q)
+                    random_phase=self.random_phase, initial_q=self.initial_q,
+                    floor_bonus=self.floor_bonus)
 
     @property
     def run_id(self):
+        settings = self.settings()
+        if not self.floor_bonus:
+            # Runs without the bonus keep the identifiers they had before the setting existed.
+            del settings["floor_bonus"]
         text = json.dumps([self.building, self.method, self.seed, self.steps, self.eval_every,
-                           self.settings()], sort_keys=True)
+                           settings], sort_keys=True)
         name = f"{self.building.replace(' ', '_')}-{self.method}-seed{self.seed}"
         return f"{name}-{sha1(text.encode()).hexdigest()[:10]}"
 
@@ -126,7 +132,7 @@ def evaluate(agent, rules, cases, phases=None):
 def train_run(spec: RunSpec):
     """Train for a fixed budget of real steps. Planning backups are not counted as steps."""
     world = COURSE_BUILDINGS[spec.building]
-    rules = Rules(spec.stair_interval, spec.random_stairs, spec.random_phase)
+    rules = Rules(spec.stair_interval, spec.random_stairs, spec.random_phase, spec.floor_bonus)
     agent = TabularLearner(spec.method, spec.seed, world, rules, initial_q=spec.initial_q,
                            hyper=spec.hyper, observe=spec.observe)
     # A random starting phase is tested exhaustively; random-duration clocks use five independent cases.
@@ -212,10 +218,11 @@ def read_config(path):
     if "observe" in cfg.get("sweeps", {}) and set(cfg["sweeps"]["observe"]) - set(OBSERVATIONS):
         raise ValueError(f"observe values must be in {OBSERVATIONS}")
     for section in (cfg.get("base", {}), cfg.get("sweeps", {})):
-        if "random_phase" in section:
-            values = section["random_phase"] if isinstance(section["random_phase"], list) else [section["random_phase"]]
-            if any(type(value) is not bool for value in values):
-                raise ValueError("random_phase values must be booleans")
+        for flag in ("random_phase", "floor_bonus"):
+            if flag in section:
+                values = section[flag] if isinstance(section[flag], list) else [section[flag]]
+                if any(type(value) is not bool for value in values):
+                    raise ValueError(f"{flag} values must be booleans")
     return cfg
 
 
@@ -331,7 +338,7 @@ def write_tables(out):
             summary_values = [json.dumps(r["summary"][key], ensure_ascii=False, sort_keys=True)
                               if isinstance(r["summary"][key], (dict, list)) else r["summary"][key]
                               for key in summary_keys]
-            w.writerow([r[k] for k in keys[:4]] + [r["settings"][k] for k in keys[4:]] +
+            w.writerow([r[k] for k in keys[:4]] + [r["settings"].get(k, False) for k in keys[4:]] +
                        summary_values)
     curve_keys = None
     curve_path = out / "curves.csv.gz"
