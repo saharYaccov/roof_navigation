@@ -13,18 +13,28 @@ ACTIONS = ("UP","E","N","S","W","DOWN","WAIT")
 DELTAS = ((1,0,0),(0,0,1),(0,-1,0),(0,1,0),(0,0,-1),(-1,0,0),(0,0,0))
 WAIT = 6
 MIN_SPAN, MAX_SPAN = 1, 20
+# Optional shaping reward per floor climbed. Descending, or falling, costs the same amount.
+FLOOR_BONUS = 5.
 
 @dataclass(frozen=True)
 class Rules:
     span: int = 5
     random_clock: bool = False
     random_phase: bool = False
+    floor_bonus: bool = False
 
     def __post_init__(self):
         if not MIN_SPAN <= self.span <= MAX_SPAN:
             raise ValueError("Stair interval must be between 1 and 20.")
         if self.random_clock and self.random_phase:
             raise ValueError("Use either random clock durations or random starting phases, not both.")
+
+    def shaping(self, floor_before, floor_after):
+        """Potential-based floor reward: +FLOOR_BONUS per floor up, -FLOOR_BONUS per floor down.
+
+        A climb followed by a descent earns nothing, so the bonus cannot be farmed on the stairs.
+        """
+        return FLOOR_BONUS * (floor_after - floor_before) if self.floor_bonus else 0.
 
     def phases(self):
         """All positions in a fixed closed/open cycle, from fully closed through fully open."""
@@ -158,7 +168,7 @@ class Building:
                 if z==0: event="destroyed"
         if target==self.goal: event="success"
         done=event in ("success","destroyed")
-        reward=-1.-.25*blocked+20*(event=="success")-60*(event=="destroyed")
+        reward=-1.-.25*blocked+20*(event=="success")-60*(event=="destroyed")+rules.shaping(s.cell[0],target[0])
         return Transition(State(target,rules.advance(s.clock,rng),history),reward,done,blocked,event,entered)
 
     def unsafe(self,cell,history):
@@ -357,7 +367,8 @@ class GodsCube(Building):
         else:
             event = "wait" if action == WAIT else "move"
         nxt = CubeState(cell,steps,roof_steps,budget,orientation,right,left)
-        return Transition(nxt, 19. if event == "success" else -1., event in ("success","step_limit"),False,event,entered)
+        reward = (19. if event == "success" else -1.) + rules.shaping(state.cell[0], cell[0])
+        return Transition(nxt, reward, event in ("success","step_limit"),False,event,entered)
 
 
 CUBE = GodsCube()

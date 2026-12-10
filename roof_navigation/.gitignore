@@ -8,3 +8,4 @@ mission_history.sqlite3
 experiment_history/
 auto_runs/
 experiments/runs/
+experiments/timed_runs/

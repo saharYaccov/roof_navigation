@@ -25,7 +25,7 @@ import auto_train
 
 from cube_rules import frame_motion
 from cube_view import cube_board
-from building import CUBE, BUILDINGS, DEFAULT, Building, Frame, Rules, MIN_SPAN, MAX_SPAN
+from building import CUBE, BUILDINGS, DEFAULT, FLOOR_BONUS, Building, Frame, Rules, MIN_SPAN, MAX_SPAN
 from missions import Attempt, LABELS, OUTCOMES, advance_frame, best_game_runs, outcome, score, last_result, export_history, game_statistics
 from navigation import frozen_policy, frozen_action, rollout
 from mcts import load_project_priors
@@ -710,14 +710,15 @@ def finish_live_comparison(session):
     session.comparison_summary = summary
 
 
-def visible_settings(config_file, building_name, span, random_stairs):
+def visible_settings(config_file, building_name, span, random_stairs, floor_bonus=False):
     if isinstance(config_file,auto_train.Settings):
         cfg = config_file
     else:
         data = orjson.loads(Path(config_file or auto_train.DEFAULT_CONFIG).read_bytes())
         cfg = auto_train.Settings.from_dict(data.get("config",data) if isinstance(data,dict) else data)
     return replace(cfg, building=building_name, stair_interval=5 if BUILDINGS[building_name] is CUBE else int(span),
-                   random_stairs=bool(random_stairs and BUILDINGS[building_name].stage in (3,4)))
+                   random_stairs=bool(random_stairs and BUILDINGS[building_name].stage in (3,4)),
+                   floor_bonus=bool(floor_bonus))
 
 
 def batch_progress_bar(percent, message):
@@ -836,6 +837,9 @@ def create_app():
                 mode=gr.Radio(PLAY_MODES,value="learn",label="מצב הסוכן",rtl=True)
                 interval=gr.Slider(MIN_SPAN,MAX_SPAN,value=5,step=1,label="צעדים בין פתיחת המדרגות לסגירתן")
                 random_clock=gr.Checkbox(value=False,visible=False,label="משך אקראי בכל החלפה · 4 עד 8 צעדים")
+                floor_bonus=gr.Checkbox(value=False,label=f"פרס קטן על עלייה בקומה · {FLOOR_BONUS:+g} לכל קומה",
+                                        info=f"ירידה או נפילה מורידות {FLOOR_BONUS:g}, כך שאין רווח מעלייה וירידה חוזרות. משפיע על התגמול באימון.",
+                                        elem_id="floor-bonus")
                 with gr.Group() as training_controls:
                     budget=gr.Slider(MIN_BUDGET,MAX_BUDGET,value=20_000,step=1,precision=0,
                                      label="מספר צעדים לאימון",
@@ -906,15 +910,17 @@ def create_app():
         budget.release(lambda s, n: append_activity("TRAINING_BUDGET_SELECTED", steps=int(n),
                                                      building=s.building.name, method=s.method),
                        [session,budget],outputs=[],api_name=False,show_progress="hidden")
-        inputs=[session,budget,azimuth,elevation,heat,interval,random_clock,picker,completed_batch,focus]
+        # floor_bonus is the last regular input: controls that append their own value still pass it as event_value.
+        inputs=[session,budget,azimuth,elevation,heat,interval,random_clock,picker,completed_batch,focus,floor_bonus]
         batch_outputs=[auto_message,*auto_files,auto_logs,batch_report,auto_chart,auto_results]
         outputs=[session,scene,cube_scene,readout,play,timer,position,previous,training_controls,mode,
-                 learning,chart,math_text,symbols,directions,budget,budget_text,interval,random_clock,header,
+                 learning,chart,math_text,symbols,directions,budget,budget_text,interval,random_clock,floor_bonus,header,
                  walking_controls,speed_label,*speed_buttons,picker,method,game_stats,live_chart,live_log,legend,
                  behavior_panel,behavior,download_chart,live_results,auto_group,*batch_outputs]
 
         def handler(event, multiplier=None):
-            def update(s,selected_budget,az,el,show_heat,span,randomize,building_name,batch=None,focus_action="all",event_value=None):
+            def update(s,selected_budget,az,el,show_heat,span,randomize,building_name,batch=None,focus_action="all",bonus=None,event_value=None):
+                bonus = s.rules.floor_bonus if bonus is None else bool(bonus)
                 if s.cube_motion_token and event in ("timer","next","seek","back","speed","view","focus"):
                     return tuple(gr.skip() for _ in outputs)
                 if event=="timer" and not s.playing:
@@ -924,13 +930,14 @@ def create_app():
                                     method=event_value if event == "method" else s.method,
                                     mode=event_value if event == "mode" else s.mode, seed=s.seed,
                                     steps=int(selected_budget), stair_interval=int(span),
-                                    random_stairs=bool(randomize),
+                                    random_stairs=bool(randomize), floor_bonus=bonus,
                                     walk_speed=multiplier if event == "speed" else None)
                 name=event_value if event=="method" and event_value in NAMES else s.method
                 selected_mode=event_value if event=="mode" else s.mode
                 effective="game" if selected_mode=="learn" and name not in RL_NAMES else selected_mode
                 world=BUILDINGS[building_name] if event=="building" else s.building
-                rules=Rules(5 if world is CUBE else int(span),bool(randomize and world.stage in (3,4))) if event in ("rules","building") else s.rules
+                rules=Rules(5 if world is CUBE else int(span),bool(randomize and world.stage in (3,4)),
+                            floor_bonus=bonus) if event in ("rules","building") else s.rules
                 from_report = False
                 if event=="config" and event_value:
                     try:
@@ -944,7 +951,7 @@ def create_app():
                         data = orjson.loads(Path(event_value).read_bytes()) if event_value else None
                         model_file = isinstance(data,dict) and "format" in data
                         template = auto_train.Settings.from_dict(data.get("config",data)) if isinstance(data,dict) else None
-                        cfg = visible_settings(template,world.name,rules.span,rules.random_clock)
+                        cfg = visible_settings(template,world.name,rules.span,rules.random_clock,rules.floor_bonus)
                         candidate = s.tested_batches.get((cfg.building,cfg.rules))
                         from_report = bool(not model_file and candidate and (not event_value or candidate["seed"]==cfg.seed))
                         if from_report:
@@ -1114,6 +1121,7 @@ def create_app():
                         gr.update(value=f"נבחרו **{count:,}** צעדים") if toggle else gr.skip(),
                         gr.update(value=rules.span,visible=world is not CUBE,interactive=not rules.random_clock) if new_run else gr.skip(),
                         gr.update(value=rules.random_clock,visible=world.stage in (3,4)) if new_run else gr.skip(),
+                        gr.update(value=rules.floor_bonus) if new_run else gr.skip(),
                         stage_header(world, rules) if new_run else gr.skip(),
                         gr.update(visible=not fitting) if new_run else gr.skip(),
                         f"**מהירות הליכה** · ×{s.walk_speed}" if speed_changed else gr.skip(),
@@ -1140,7 +1148,7 @@ def create_app():
                          concurrency_id="render",concurrency_limit=1)
         events=[(play.click,"play"),(forward.click,"next"),
                 (timer.tick,"timer"),(previous.click,"back"),(reset.click,"reset"),
-                (azimuth.release,"view"),(elevation.release,"view"),(heat.input,"view"),(interval.input,"rules"),(random_clock.input,"rules"),(picker.input,"building")]
+                (azimuth.release,"view"),(elevation.release,"view"),(heat.input,"view"),(interval.input,"rules"),(random_clock.input,"rules"),(floor_bonus.input,"rules"),(picker.input,"building")]
         for trigger,name in events:
             trigger(handler(name),inputs,outputs,api_name=False,show_progress="hidden",
                     concurrency_id="render",concurrency_limit=1)
@@ -1166,17 +1174,17 @@ def create_app():
 
         position.input(seek_position,[session,position,budget,azimuth,elevation,heat],outputs,preprocess=False,api_name=False,
                        show_progress="hidden",concurrency_id="render",concurrency_limit=1)
-        def prepare_auto(config_file, name, span, randomize):
+        def prepare_auto(config_file, name, span, randomize, bonus):
             append_activity("AUTOMATIC_TRAINING_REQUESTED", building=name,
                             stair_interval=int(span), random_stairs=bool(randomize),
-                            config_selected=bool(config_file))
+                            floor_bonus=bool(bonus), config_selected=bool(config_file))
             try:
-                cfg = visible_settings(config_file,name,span,randomize)
+                cfg = visible_settings(config_file,name,span,randomize,bonus)
             except (ValueError,OSError) as exc:
                 cfg = str(exc)
             return cfg,gr.update(interactive=False),batch_progress_bar(0,"מכין את המודלים לאימון")
 
-        started = auto_start.click(prepare_auto,[auto_config,picker,interval,random_clock],
+        started = auto_start.click(prepare_auto,[auto_config,picker,interval,random_clock,floor_bonus],
                                    [requested_config,auto_start,auto_toolbar],
                                    concurrency_id="render",concurrency_limit=1,api_name=False)
         finished = started.success(automatic_training,[requested_config],

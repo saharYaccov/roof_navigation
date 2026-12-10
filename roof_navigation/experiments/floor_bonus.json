@@ -1,0 +1,10 @@
+{
+  "name": "floor_bonus",
+  "buildings": ["Fern Gallery", "Cedar Atrium"],
+  "methods": ["Q", "Dyna"],
+  "seeds": [100, 101, 102, 103, 104],
+  "steps": 1500000,
+  "eval_every": 100000,
+  "base": {"guide": false},
+  "sweeps": {"floor_bonus": [false, true]}
+}

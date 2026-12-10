@@ -40,6 +40,10 @@ python train_policies.py --seed 7 --steps 80000
 python auto_train.py --all-models auto_train.json
 ```
 
+**אימון לפי זמן.** כדי לאמן כמה מודלים במקביל עד שהם מגיעים לגג או עד שנגמר הזמן, ולשמור טבלאות וגרפים לדוח: `python timed_training.py run experiments/timed_2h.json`. ההסבר המלא ב־[docs/TIMED_TRAINING_HE.md](docs/TIMED_TRAINING_HE.md). תוצאות שלוש ההרצות נמצאות ב־`results/timed_training/`, והסיכום והתובנות ב־[INSIGHTS.md](INSIGHTS.md).
+
+**פרס על עלייה בקומה.** תיבת הסימון "פרס קטן על עלייה בקומה" בממשק מוסיפה ‎+5 לתגמול על כל קומה שהסוכן עולה, ומורידה 5 על כל קומה שהוא יורד או נופל. כך עלייה וירידה חוזרות לא מרוויחות כלום. ההגדרה חלה על אימון בזמן אמת ועל האימון האוטומטי. בקובץ JSON של `auto_train.py` מפעילים אותה עם `"floor_bonus": true`. מודלים שאומנו עם הפרס נשמרים בנפרד. ניסוי השוואה: `python experiments.py run experiments/floor_bonus.json --plot`.
+
 תוצאות אימון, יומנים והיסטוריית המשחק נשמרים מקומית ונוצרים בעת הצורך תחת `auto_runs/`, `experiment_history/` וקובץ SQLite. הם אינם חלק מהגרסה הנקייה. קובצי המדיניות המצורפים מאפשרים לפתוח את ההדגמה מיד, בלי להעלות את יומני האימון והמודלים הזמניים.
 
 ## מבנה

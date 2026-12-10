@@ -1,0 +1,11 @@
+{
+  "name": "timed_2h",
+  "buildings": ["Fern Gallery", "Cedar Atrium", "Olympus Citadel"],
+  "methods": ["Q", "Sarsa", "Expected", "Double", "MC", "ReplayQ", "Dyna", "Plus"],
+  "seeds": [100],
+  "floor_bonus": [false, true],
+  "guide": [false],
+  "total_minutes": 120,
+  "eval_every_seconds": 20,
+  "stop_on": "success"
+}

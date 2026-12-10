@@ -1,8 +1,16 @@
 """English map rules shared by the live game and its standalone replay."""
-from building import Building, Rules
+from building import FLOOR_BONUS, Building, Rules
 
 
 def stage_details(world: Building, rules: Rules) -> dict[str, str]:
+    details = map_details(world, rules)
+    if rules.floor_bonus:
+        details["Floor bonus"] = (f"Each floor climbed adds {FLOOR_BONUS:+g} to the reward. "
+                                  f"Each floor lost, by stairs or a fall, adds {-FLOOR_BONUS:+g}.")
+    return details
+
+
+def map_details(world: Building, rules: Rules) -> dict[str, str]:
     if world.stage == 5:
         return {
             "Layers":"Three open 8 × 8 layers. Yellow and white are decorative. Coordinates start at 1.",

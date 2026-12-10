@@ -1,0 +1,11 @@
+{
+  "name": "timed_cedar_seeds",
+  "buildings": ["Cedar Atrium"],
+  "methods": ["Q", "Sarsa", "ReplayQ", "Dyna"],
+  "seeds": [100, 101, 102, 103, 104],
+  "floor_bonus": [false, true],
+  "guide": [false],
+  "total_minutes": 135,
+  "eval_every_seconds": 20,
+  "stop_on": "success"
+}

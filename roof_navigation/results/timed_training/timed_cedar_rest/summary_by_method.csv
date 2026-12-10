@@ -1,0 +1,9 @@
+﻿building,method,label,floor_bonus,guide,models,reached_roof,median_first_success_step,median_first_success_minutes,median_final_route,shortest_route,highest_floor_median,seeds
+Cedar Atrium,Double,Double Q-learning,False,False,3,3,101079552,75.04,271,185,3,100 101 102
+Cedar Atrium,Double,Double Q-learning,True,False,3,3,60599808,45.69,262,185,3,100 101 102
+Cedar Atrium,Expected,Expected SARSA,False,False,3,3,50430464,48.04,332,185,3,100 101 102
+Cedar Atrium,Expected,Expected SARSA,True,False,3,3,35302400,34.03,315,185,3,100 101 102
+Cedar Atrium,MC,Monte Carlo control,False,False,3,0,,,,185,1,100 101 102
+Cedar Atrium,MC,Monte Carlo control,True,False,3,0,,,,185,2,100 101 102
+Cedar Atrium,Plus,Dyna-Q+,False,False,3,0,,,,185,3,100 101 102
+Cedar Atrium,Plus,Dyna-Q+,True,False,3,0,,,,185,3,100 101 102

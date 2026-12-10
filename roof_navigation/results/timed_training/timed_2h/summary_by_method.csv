@@ -1,0 +1,49 @@
+﻿building,method,label,floor_bonus,guide,models,reached_roof,median_first_success_step,median_first_success_minutes,median_final_route,shortest_route,highest_floor_median,seeds
+Cedar Atrium,Double,Double Q-learning,False,False,1,0,,,,185,2,100
+Cedar Atrium,Double,Double Q-learning,True,False,1,0,,,,185,3,100
+Cedar Atrium,Dyna,Dyna-Q,False,False,1,1,3424256,16.4,322,185,3,100
+Cedar Atrium,Dyna,Dyna-Q,True,False,1,1,2631680,13.05,268,185,3,100
+Cedar Atrium,Expected,Expected SARSA,False,False,1,0,,,,185,3,100
+Cedar Atrium,Expected,Expected SARSA,True,False,1,0,,,,185,3,100
+Cedar Atrium,MC,Monte Carlo control,False,False,1,0,,,,185,1,100
+Cedar Atrium,MC,Monte Carlo control,True,False,1,0,,,,185,2,100
+Cedar Atrium,Plus,Dyna-Q+,False,False,1,0,,,,185,3,100
+Cedar Atrium,Plus,Dyna-Q+,True,False,1,0,,,,185,3,100
+Cedar Atrium,Q,Q-learning,False,False,1,0,,,,185,3,100
+Cedar Atrium,Q,Q-learning,True,False,1,1,33058816,26.02,286,185,3,100
+Cedar Atrium,ReplayQ,Experience Replay Q,False,False,1,0,,,,185,3,100
+Cedar Atrium,ReplayQ,Experience Replay Q,True,False,1,1,6976000,21.39,267,185,3,100
+Cedar Atrium,Sarsa,SARSA,False,False,1,0,,,,185,3,100
+Cedar Atrium,Sarsa,SARSA,True,False,1,1,36754944,26.68,277,185,3,100
+Fern Gallery,Double,Double Q-learning,False,False,1,1,8740352,7.34,84,83,3,100
+Fern Gallery,Double,Double Q-learning,True,False,1,1,5310976,4.34,114,83,3,100
+Fern Gallery,Dyna,Dyna-Q,False,False,1,1,355328,1.34,182,83,3,100
+Fern Gallery,Dyna,Dyna-Q,True,False,1,1,503808,2.01,93,83,3,100
+Fern Gallery,Expected,Expected SARSA,False,False,1,1,5381632,6.34,103,83,3,100
+Fern Gallery,Expected,Expected SARSA,True,False,1,1,2899456,3.34,103,83,3,100
+Fern Gallery,MC,Monte Carlo control,False,False,1,0,,,,83,2,100
+Fern Gallery,MC,Monte Carlo control,True,False,1,0,,,,83,3,100
+Fern Gallery,Plus,Dyna-Q+,False,False,1,1,814592,3.35,109,83,3,100
+Fern Gallery,Plus,Dyna-Q+,True,False,1,1,332800,1.34,132,83,3,100
+Fern Gallery,Q,Q-learning,False,False,1,1,5303296,4.34,84,83,3,100
+Fern Gallery,Q,Q-learning,True,False,1,1,2693632,2.33,105,83,3,100
+Fern Gallery,ReplayQ,Experience Replay Q,False,False,1,1,1026560,2.67,83,83,3,100
+Fern Gallery,ReplayQ,Experience Replay Q,True,False,1,1,521728,1.34,119,83,3,100
+Fern Gallery,Sarsa,SARSA,False,False,1,1,4280320,3.34,139,83,3,100
+Fern Gallery,Sarsa,SARSA,True,False,1,1,3914240,3.0,93,83,3,100
+Olympus Citadel,Double,Double Q-learning,False,False,1,0,,,,352,1,100
+Olympus Citadel,Double,Double Q-learning,True,False,1,0,,,,352,1,100
+Olympus Citadel,Dyna,Dyna-Q,False,False,1,0,,,,352,1,100
+Olympus Citadel,Dyna,Dyna-Q,True,False,1,0,,,,352,1,100
+Olympus Citadel,Expected,Expected SARSA,False,False,1,0,,,,352,1,100
+Olympus Citadel,Expected,Expected SARSA,True,False,1,0,,,,352,1,100
+Olympus Citadel,MC,Monte Carlo control,False,False,1,0,,,,352,1,100
+Olympus Citadel,MC,Monte Carlo control,True,False,1,0,,,,352,1,100
+Olympus Citadel,Plus,Dyna-Q+,False,False,1,0,,,,352,1,100
+Olympus Citadel,Plus,Dyna-Q+,True,False,1,0,,,,352,1,100
+Olympus Citadel,Q,Q-learning,False,False,1,0,,,,352,1,100
+Olympus Citadel,Q,Q-learning,True,False,1,0,,,,352,1,100
+Olympus Citadel,ReplayQ,Experience Replay Q,False,False,1,0,,,,352,1,100
+Olympus Citadel,ReplayQ,Experience Replay Q,True,False,1,0,,,,352,1,100
+Olympus Citadel,Sarsa,SARSA,False,False,1,0,,,,352,1,100
+Olympus Citadel,Sarsa,SARSA,True,False,1,0,,,,352,1,100
