@@ -1,0 +1,327 @@
+[
+ {
+  "building": "Moss Court",
+  "sweep": "observe",
+  "value": "full",
+  "method": "Q",
+  "runs": [
+   "Moss_Court-Q-seed100-62dd5f3c7c",
+   "Moss_Court-Q-seed101-991ecfe5f6",
+   "Moss_Court-Q-seed102-85edb1fdfa",
+   "Moss_Court-Q-seed103-c184c2c3eb",
+   "Moss_Court-Q-seed104-35244bd1ee"
+  ]
+ },
+ {
+  "building": "Moss Court",
+  "sweep": "observe",
+  "value": "full",
+  "method": "Sarsa",
+  "runs": [
+   "Moss_Court-Sarsa-seed100-a0e9580752",
+   "Moss_Court-Sarsa-seed101-5793d04b5f",
+   "Moss_Court-Sarsa-seed102-79ebce1ae5",
+   "Moss_Court-Sarsa-seed103-a205fcbfe1",
+   "Moss_Court-Sarsa-seed104-a9f7e656a2"
+  ]
+ },
+ {
+  "building": "Moss Court",
+  "sweep": "observe",
+  "value": "full",
+  "method": "Dyna",
+  "runs": [
+   "Moss_Court-Dyna-seed100-7da9742063",
+   "Moss_Court-Dyna-seed101-d1420ffa06",
+   "Moss_Court-Dyna-seed102-59d096b5a9",
+   "Moss_Court-Dyna-seed103-1e0f79c1bc",
+   "Moss_Court-Dyna-seed104-cb61dda10f"
+  ]
+ },
+ {
+  "building": "Moss Court",
+  "sweep": "observe",
+  "value": "full",
+  "method": "Plus",
+  "runs": [
+   "Moss_Court-Plus-seed100-b4923ae5f6",
+   "Moss_Court-Plus-seed101-f6b56eef7b",
+   "Moss_Court-Plus-seed102-e1324f9dd3",
+   "Moss_Court-Plus-seed103-baf625f2bf",
+   "Moss_Court-Plus-seed104-ba9a886217"
+  ]
+ },
+ {
+  "building": "Moss Court",
+  "sweep": "observe",
+  "value": "full",
+  "method": "ReplayQ",
+  "runs": [
+   "Moss_Court-ReplayQ-seed100-0786a32bee",
+   "Moss_Court-ReplayQ-seed101-2faf5a1992",
+   "Moss_Court-ReplayQ-seed102-58a4141cb2",
+   "Moss_Court-ReplayQ-seed103-2f56002e8f",
+   "Moss_Court-ReplayQ-seed104-62ae69d344"
+  ]
+ },
+ {
+  "building": "Moss Court",
+  "sweep": "observe",
+  "value": "gate",
+  "method": "Q",
+  "runs": [
+   "Moss_Court-Q-seed100-0e3d3869b4",
+   "Moss_Court-Q-seed101-7cdf6187f1",
+   "Moss_Court-Q-seed102-4593846649",
+   "Moss_Court-Q-seed103-9965b099b8",
+   "Moss_Court-Q-seed104-cc66cb6caa"
+  ]
+ },
+ {
+  "building": "Moss Court",
+  "sweep": "observe",
+  "value": "gate",
+  "method": "Sarsa",
+  "runs": [
+   "Moss_Court-Sarsa-seed100-2d3447a768",
+   "Moss_Court-Sarsa-seed101-e39c1b6a8b",
+   "Moss_Court-Sarsa-seed102-cb4dadcc99",
+   "Moss_Court-Sarsa-seed103-4ad7af74e6",
+   "Moss_Court-Sarsa-seed104-1b681fccfd"
+  ]
+ },
+ {
+  "building": "Moss Court",
+  "sweep": "observe",
+  "value": "gate",
+  "method": "Dyna",
+  "runs": [
+   "Moss_Court-Dyna-seed100-196f8659a7",
+   "Moss_Court-Dyna-seed101-d4c6cb2b6a",
+   "Moss_Court-Dyna-seed102-1d3336d076",
+   "Moss_Court-Dyna-seed103-3ecd7341dd",
+   "Moss_Court-Dyna-seed104-24c8f057e4"
+  ]
+ },
+ {
+  "building": "Moss Court",
+  "sweep": "observe",
+  "value": "gate",
+  "method": "Plus",
+  "runs": [
+   "Moss_Court-Plus-seed100-87dae034c5",
+   "Moss_Court-Plus-seed101-208202866a",
+   "Moss_Court-Plus-seed102-51fdddd32c",
+   "Moss_Court-Plus-seed103-05683c16a9",
+   "Moss_Court-Plus-seed104-9854b23a01"
+  ]
+ },
+ {
+  "building": "Moss Court",
+  "sweep": "observe",
+  "value": "gate",
+  "method": "ReplayQ",
+  "runs": [
+   "Moss_Court-ReplayQ-seed100-373ba786b1",
+   "Moss_Court-ReplayQ-seed101-13e3f3d161",
+   "Moss_Court-ReplayQ-seed102-adfa0a65eb",
+   "Moss_Court-ReplayQ-seed103-dcfa5748de",
+   "Moss_Court-ReplayQ-seed104-98435d081c"
+  ]
+ },
+ {
+  "building": "Moss Court",
+  "sweep": "observe",
+  "value": "none",
+  "method": "Q",
+  "runs": [
+   "Moss_Court-Q-seed100-a6dfe7b0a1",
+   "Moss_Court-Q-seed101-4d82cca0ca",
+   "Moss_Court-Q-seed102-262e17e7ab",
+   "Moss_Court-Q-seed103-e44c02b271",
+   "Moss_Court-Q-seed104-50d30c8ad9"
+  ]
+ },
+ {
+  "building": "Moss Court",
+  "sweep": "observe",
+  "value": "none",
+  "method": "Sarsa",
+  "runs": [
+   "Moss_Court-Sarsa-seed100-72a3860298",
+   "Moss_Court-Sarsa-seed101-3ea98cdaf9",
+   "Moss_Court-Sarsa-seed102-46d84a20dd",
+   "Moss_Court-Sarsa-seed103-26a3f3f17a",
+   "Moss_Court-Sarsa-seed104-e940bfba71"
+  ]
+ },
+ {
+  "building": "Moss Court",
+  "sweep": "observe",
+  "value": "none",
+  "method": "Dyna",
+  "runs": [
+   "Moss_Court-Dyna-seed100-042197fe54",
+   "Moss_Court-Dyna-seed101-ac2d4fe241",
+   "Moss_Court-Dyna-seed102-ab3fce6383",
+   "Moss_Court-Dyna-seed103-9e5908b0ab",
+   "Moss_Court-Dyna-seed104-0c3bab6af5"
+  ]
+ },
+ {
+  "building": "Moss Court",
+  "sweep": "observe",
+  "value": "none",
+  "method": "Plus",
+  "runs": [
+   "Moss_Court-Plus-seed100-51b40e912a",
+   "Moss_Court-Plus-seed101-5b8ce6195c",
+   "Moss_Court-Plus-seed102-9ab0b3157b",
+   "Moss_Court-Plus-seed103-48eb7e68dc",
+   "Moss_Court-Plus-seed104-c212b3ef58"
+  ]
+ },
+ {
+  "building": "Moss Court",
+  "sweep": "observe",
+  "value": "none",
+  "method": "ReplayQ",
+  "runs": [
+   "Moss_Court-ReplayQ-seed100-53f446c255",
+   "Moss_Court-ReplayQ-seed101-56a642f432",
+   "Moss_Court-ReplayQ-seed102-0b06bc6655",
+   "Moss_Court-ReplayQ-seed103-fd9d0395e1",
+   "Moss_Court-ReplayQ-seed104-3421a10533"
+  ]
+ },
+ {
+  "building": "Moss Court",
+  "sweep": "guide",
+  "value": false,
+  "method": "Q",
+  "runs": [
+   "Moss_Court-Q-seed100-62dd5f3c7c",
+   "Moss_Court-Q-seed101-991ecfe5f6",
+   "Moss_Court-Q-seed102-85edb1fdfa",
+   "Moss_Court-Q-seed103-c184c2c3eb",
+   "Moss_Court-Q-seed104-35244bd1ee"
+  ]
+ },
+ {
+  "building": "Moss Court",
+  "sweep": "guide",
+  "value": false,
+  "method": "Sarsa",
+  "runs": [
+   "Moss_Court-Sarsa-seed100-a0e9580752",
+   "Moss_Court-Sarsa-seed101-5793d04b5f",
+   "Moss_Court-Sarsa-seed102-79ebce1ae5",
+   "Moss_Court-Sarsa-seed103-a205fcbfe1",
+   "Moss_Court-Sarsa-seed104-a9f7e656a2"
+  ]
+ },
+ {
+  "building": "Moss Court",
+  "sweep": "guide",
+  "value": false,
+  "method": "Dyna",
+  "runs": [
+   "Moss_Court-Dyna-seed100-7da9742063",
+   "Moss_Court-Dyna-seed101-d1420ffa06",
+   "Moss_Court-Dyna-seed102-59d096b5a9",
+   "Moss_Court-Dyna-seed103-1e0f79c1bc",
+   "Moss_Court-Dyna-seed104-cb61dda10f"
+  ]
+ },
+ {
+  "building": "Moss Court",
+  "sweep": "guide",
+  "value": false,
+  "method": "Plus",
+  "runs": [
+   "Moss_Court-Plus-seed100-b4923ae5f6",
+   "Moss_Court-Plus-seed101-f6b56eef7b",
+   "Moss_Court-Plus-seed102-e1324f9dd3",
+   "Moss_Court-Plus-seed103-baf625f2bf",
+   "Moss_Court-Plus-seed104-ba9a886217"
+  ]
+ },
+ {
+  "building": "Moss Court",
+  "sweep": "guide",
+  "value": false,
+  "method": "ReplayQ",
+  "runs": [
+   "Moss_Court-ReplayQ-seed100-0786a32bee",
+   "Moss_Court-ReplayQ-seed101-2faf5a1992",
+   "Moss_Court-ReplayQ-seed102-58a4141cb2",
+   "Moss_Court-ReplayQ-seed103-2f56002e8f",
+   "Moss_Court-ReplayQ-seed104-62ae69d344"
+  ]
+ },
+ {
+  "building": "Moss Court",
+  "sweep": "guide",
+  "value": true,
+  "method": "Q",
+  "runs": [
+   "Moss_Court-Q-seed100-7f10b694d9",
+   "Moss_Court-Q-seed101-d10d082f1f",
+   "Moss_Court-Q-seed102-b1b4cac6f1",
+   "Moss_Court-Q-seed103-6ccc485198",
+   "Moss_Court-Q-seed104-660f7c8f06"
+  ]
+ },
+ {
+  "building": "Moss Court",
+  "sweep": "guide",
+  "value": true,
+  "method": "Sarsa",
+  "runs": [
+   "Moss_Court-Sarsa-seed100-2c52fc9104",
+   "Moss_Court-Sarsa-seed101-639c1f3691",
+   "Moss_Court-Sarsa-seed102-35882b1b5c",
+   "Moss_Court-Sarsa-seed103-fe55a31423",
+   "Moss_Court-Sarsa-seed104-3ae595f1f5"
+  ]
+ },
+ {
+  "building": "Moss Court",
+  "sweep": "guide",
+  "value": true,
+  "method": "Dyna",
+  "runs": [
+   "Moss_Court-Dyna-seed100-ed80e3c09f",
+   "Moss_Court-Dyna-seed101-9f4123e22d",
+   "Moss_Court-Dyna-seed102-4b83cc009f",
+   "Moss_Court-Dyna-seed103-236c1322af",
+   "Moss_Court-Dyna-seed104-9d58a37cd0"
+  ]
+ },
+ {
+  "building": "Moss Court",
+  "sweep": "guide",
+  "value": true,
+  "method": "Plus",
+  "runs": [
+   "Moss_Court-Plus-seed100-2a257f0498",
+   "Moss_Court-Plus-seed101-7637f0f4ca",
+   "Moss_Court-Plus-seed102-40c3d14137",
+   "Moss_Court-Plus-seed103-9ca1b70d76",
+   "Moss_Court-Plus-seed104-025d6a2645"
+  ]
+ },
+ {
+  "building": "Moss Court",
+  "sweep": "guide",
+  "value": true,
+  "method": "ReplayQ",
+  "runs": [
+   "Moss_Court-ReplayQ-seed100-da02785ebb",
+   "Moss_Court-ReplayQ-seed101-320e41523c",
+   "Moss_Court-ReplayQ-seed102-f7865942e8",
+   "Moss_Court-ReplayQ-seed103-b10924540b",
+   "Moss_Court-ReplayQ-seed104-96d40123fc"
+  ]
+ }
+]

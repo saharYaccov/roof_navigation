@@ -1,0 +1,26 @@
+building,sweep,value,method,seeds,success_rate,final_steps_mean,final_steps_sd,optimal_rate,first_optimal_mean,first_optimal_sd,runs_reaching_optimal,reference
+Moss Court,observe,"""full""",Q,5,1.000,31.10,2.07,0.200,220000,0,1,28.5
+Moss Court,observe,"""full""",Sarsa,5,1.000,29.30,1.30,0.600,231667,10408,3,28.5
+Moss Court,observe,"""full""",Dyna,5,1.000,29.30,1.30,0.600,143333,174666,3,28.5
+Moss Court,observe,"""full""",Plus,5,1.000,28.52,0.04,0.800,46000,5477,5,28.5
+Moss Court,observe,"""full""",ReplayQ,5,1.000,31.10,1.82,0.200,45000,0,1,28.5
+Moss Court,observe,"""gate""",Q,5,1.000,28.70,0.17,0.000,140000,39370,4,28.5
+Moss Court,observe,"""gate""",Sarsa,5,1.000,28.50,0.00,1.000,95000,41982,5,28.5
+Moss Court,observe,"""gate""",Dyna,5,1.000,28.50,0.00,1.000,16000,2236,5,28.5
+Moss Court,observe,"""gate""",Plus,5,1.000,29.70,2.68,0.800,25000,6124,5,28.5
+Moss Court,observe,"""gate""",ReplayQ,5,1.000,28.52,0.04,0.800,18000,4472,5,28.5
+Moss Court,observe,"""none""",Q,5,1.000,28.50,0.00,1.000,40000,0,5,28.5
+Moss Court,observe,"""none""",Sarsa,5,1.000,28.50,0.00,1.000,40000,3536,5,28.5
+Moss Court,observe,"""none""",Dyna,5,1.000,28.50,0.00,1.000,11000,5477,5,28.5
+Moss Court,observe,"""none""",Plus,5,0.600,61.90,45.73,0.600,14000,2236,5,28.5
+Moss Court,observe,"""none""",ReplayQ,5,1.000,28.50,0.00,1.000,13000,6708,5,28.5
+Moss Court,guide,false,Q,5,1.000,31.10,2.07,0.200,220000,0,1,28.5
+Moss Court,guide,false,Sarsa,5,1.000,29.30,1.30,0.600,231667,10408,3,28.5
+Moss Court,guide,false,Dyna,5,1.000,29.30,1.30,0.600,143333,174666,3,28.5
+Moss Court,guide,false,Plus,5,1.000,28.52,0.04,0.800,46000,5477,5,28.5
+Moss Court,guide,false,ReplayQ,5,1.000,31.10,1.82,0.200,45000,0,1,28.5
+Moss Court,guide,true,Q,5,1.000,28.50,0.00,1.000,164000,22472,5,28.5
+Moss Court,guide,true,Sarsa,5,0.980,30.48,3.42,0.600,212000,15248,5,28.5
+Moss Court,guide,true,Dyna,5,1.000,28.50,0.00,1.000,68000,2739,5,28.5
+Moss Court,guide,true,Plus,5,1.000,28.68,0.20,0.400,76000,2236,5,28.5
+Moss Court,guide,true,ReplayQ,5,1.000,28.50,0.00,1.000,80000,7906,5,28.5
