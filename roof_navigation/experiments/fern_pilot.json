@@ -1,0 +1,9 @@
+{
+  "name": "fern_pilot",
+  "buildings": ["Fern Gallery"],
+  "methods": ["Q", "Sarsa", "Dyna", "Plus", "ReplayQ"],
+  "seeds": [100],
+  "steps": 10000000,
+  "eval_every": 100000,
+  "base": {"random_phase": true, "observe": "full", "guide": false}
+}
