@@ -1,0 +1,32 @@
+{
+  "name": "final_fern",
+  "buildings": [
+    "Fern Gallery"
+  ],
+  "methods": [
+    "Q",
+    "Sarsa",
+    "Dyna",
+    "Plus",
+    "ReplayQ"
+  ],
+  "seeds": [
+    200,
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209
+  ],
+  "steps": 10000000,
+  "eval_every": 100000,
+  "base": {
+    "random_phase": true,
+    "observe": "full",
+    "guide": false
+  }
+}

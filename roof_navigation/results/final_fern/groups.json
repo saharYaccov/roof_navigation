@@ -1,0 +1,92 @@
+[
+ {
+  "building": "Fern Gallery",
+  "sweep": "baseline",
+  "value": null,
+  "method": "Q",
+  "runs": [
+   "Fern_Gallery-Q-seed200-4f60526a24",
+   "Fern_Gallery-Q-seed201-b5221e2129",
+   "Fern_Gallery-Q-seed202-4160862822",
+   "Fern_Gallery-Q-seed203-089f0a1cf0",
+   "Fern_Gallery-Q-seed204-6eac01729a",
+   "Fern_Gallery-Q-seed205-ad5f658229",
+   "Fern_Gallery-Q-seed206-13c71097fc",
+   "Fern_Gallery-Q-seed207-92f3f03ee8",
+   "Fern_Gallery-Q-seed208-e661441c5d",
+   "Fern_Gallery-Q-seed209-a67064b002"
+  ]
+ },
+ {
+  "building": "Fern Gallery",
+  "sweep": "baseline",
+  "value": null,
+  "method": "Sarsa",
+  "runs": [
+   "Fern_Gallery-Sarsa-seed200-658697843f",
+   "Fern_Gallery-Sarsa-seed201-a8d81c8544",
+   "Fern_Gallery-Sarsa-seed202-ae98e089e3",
+   "Fern_Gallery-Sarsa-seed203-d6fbcf5931",
+   "Fern_Gallery-Sarsa-seed204-fc92752112",
+   "Fern_Gallery-Sarsa-seed205-d86f5ad59b",
+   "Fern_Gallery-Sarsa-seed206-c63181e1a4",
+   "Fern_Gallery-Sarsa-seed207-c367e1c918",
+   "Fern_Gallery-Sarsa-seed208-d9698b11cc",
+   "Fern_Gallery-Sarsa-seed209-8fb840f345"
+  ]
+ },
+ {
+  "building": "Fern Gallery",
+  "sweep": "baseline",
+  "value": null,
+  "method": "Dyna",
+  "runs": [
+   "Fern_Gallery-Dyna-seed200-560110de73",
+   "Fern_Gallery-Dyna-seed201-6f66dfe3c5",
+   "Fern_Gallery-Dyna-seed202-948a6c6c34",
+   "Fern_Gallery-Dyna-seed203-40226cf26e",
+   "Fern_Gallery-Dyna-seed204-18416f1efe",
+   "Fern_Gallery-Dyna-seed205-72469432e4",
+   "Fern_Gallery-Dyna-seed206-537b85485c",
+   "Fern_Gallery-Dyna-seed207-87e2c39ae8",
+   "Fern_Gallery-Dyna-seed208-705af5aa6b",
+   "Fern_Gallery-Dyna-seed209-dceb3be4a6"
+  ]
+ },
+ {
+  "building": "Fern Gallery",
+  "sweep": "baseline",
+  "value": null,
+  "method": "Plus",
+  "runs": [
+   "Fern_Gallery-Plus-seed200-326023f536",
+   "Fern_Gallery-Plus-seed201-e2e9025c28",
+   "Fern_Gallery-Plus-seed202-797134e2a9",
+   "Fern_Gallery-Plus-seed203-a51050f69a",
+   "Fern_Gallery-Plus-seed204-13f76193a2",
+   "Fern_Gallery-Plus-seed205-479a4ee43e",
+   "Fern_Gallery-Plus-seed206-6a6c8153ac",
+   "Fern_Gallery-Plus-seed207-a507ade54d",
+   "Fern_Gallery-Plus-seed208-e1ae01e08a",
+   "Fern_Gallery-Plus-seed209-e8c9355492"
+  ]
+ },
+ {
+  "building": "Fern Gallery",
+  "sweep": "baseline",
+  "value": null,
+  "method": "ReplayQ",
+  "runs": [
+   "Fern_Gallery-ReplayQ-seed200-b4779e9e4d",
+   "Fern_Gallery-ReplayQ-seed201-51bbfe9a19",
+   "Fern_Gallery-ReplayQ-seed202-aa32c19e60",
+   "Fern_Gallery-ReplayQ-seed203-2623663199",
+   "Fern_Gallery-ReplayQ-seed204-4a03621090",
+   "Fern_Gallery-ReplayQ-seed205-e40a3ec7f0",
+   "Fern_Gallery-ReplayQ-seed206-b260fe9bbe",
+   "Fern_Gallery-ReplayQ-seed207-e6dbacaab3",
+   "Fern_Gallery-ReplayQ-seed208-e7dc774484",
+   "Fern_Gallery-ReplayQ-seed209-d93ac80a5d"
+  ]
+ }
+]

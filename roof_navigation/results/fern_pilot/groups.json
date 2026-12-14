@@ -1,0 +1,47 @@
+[
+ {
+  "building": "Fern Gallery",
+  "sweep": "baseline",
+  "value": null,
+  "method": "Q",
+  "runs": [
+   "Fern_Gallery-Q-seed100-95f8ac4db7"
+  ]
+ },
+ {
+  "building": "Fern Gallery",
+  "sweep": "baseline",
+  "value": null,
+  "method": "Sarsa",
+  "runs": [
+   "Fern_Gallery-Sarsa-seed100-198fe9069c"
+  ]
+ },
+ {
+  "building": "Fern Gallery",
+  "sweep": "baseline",
+  "value": null,
+  "method": "Dyna",
+  "runs": [
+   "Fern_Gallery-Dyna-seed100-48604cf070"
+  ]
+ },
+ {
+  "building": "Fern Gallery",
+  "sweep": "baseline",
+  "value": null,
+  "method": "Plus",
+  "runs": [
+   "Fern_Gallery-Plus-seed100-1498e26a46"
+  ]
+ },
+ {
+  "building": "Fern Gallery",
+  "sweep": "baseline",
+  "value": null,
+  "method": "ReplayQ",
+  "runs": [
+   "Fern_Gallery-ReplayQ-seed100-b53a5829ff"
+  ]
+ }
+]
