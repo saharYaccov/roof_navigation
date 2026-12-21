@@ -1,0 +1,7 @@
+﻿building,method,label,seed,floor_bonus,guide,status,steps,episodes,minutes,steps_per_second,top_floor_ever,roof_floor,first_train_success_step,first_greedy_success_step,first_greedy_success_minutes,first_optimal_step,final_greedy_success,final_greedy_steps,final_greedy_top_floor,shortest_route,q_states
+Cedar Atrium,Plus,Dyna-Q+,100,True,False,success,2472960,5596,7.02,5871,3,3,1661630,2472960,7.02,,True,293,3,185,31920
+Cedar Atrium,Plus,Dyna-Q+,100,False,False,success,4387328,9946,10.35,7062,3,3,2485896,4387328,10.35,,True,295,3,185,31920
+Cedar Atrium,Plus,Dyna-Q+,101,True,False,success,2313728,5216,6.69,5767,3,3,1701904,2313728,6.69,,True,270,3,185,31916
+Cedar Atrium,Plus,Dyna-Q+,101,False,False,success,6693888,16421,13.69,8148,3,3,2532946,6693888,13.69,,True,235,3,185,31920
+Cedar Atrium,Plus,Dyna-Q+,102,True,False,success,2186240,4918,6.35,5740,3,3,1670570,2186240,6.35,,True,306,3,185,31755
+Cedar Atrium,Plus,Dyna-Q+,102,False,False,success,4151296,9392,10.02,6903,3,3,2683943,4151296,10.02,,True,282,3,185,31920

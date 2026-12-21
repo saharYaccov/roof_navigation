@@ -1,0 +1,8 @@
+[2026-12-17T09:32:40] START 6 models, 6 workers, 90.0 min each
+[2026-12-17T09:39:03] [1/6] Cedar Atrium | Dyna-Q+ | floor bonus: success after 2,186,240 steps, 4,918 episodes, 6.3 min. Highest floor in training 3/3. Greedy route 306 steps (shortest 185)
+[2026-12-17T09:39:23] [2/6] Cedar Atrium | Dyna-Q+ | floor bonus: success after 2,313,728 steps, 5,216 episodes, 6.7 min. Highest floor in training 3/3. Greedy route 270 steps (shortest 185)
+[2026-12-17T09:39:43] [3/6] Cedar Atrium | Dyna-Q+ | floor bonus: success after 2,472,960 steps, 5,596 episodes, 7.0 min. Highest floor in training 3/3. Greedy route 293 steps (shortest 185)
+[2026-12-17T09:42:43] [4/6] Cedar Atrium | Dyna-Q+: success after 4,151,296 steps, 9,392 episodes, 10.0 min. Highest floor in training 3/3. Greedy route 282 steps (shortest 185)
+[2026-12-17T09:43:03] [5/6] Cedar Atrium | Dyna-Q+: success after 4,387,328 steps, 9,946 episodes, 10.4 min. Highest floor in training 3/3. Greedy route 295 steps (shortest 185)
+[2026-12-17T09:46:23] [6/6] Cedar Atrium | Dyna-Q+: success after 6,693,888 steps, 16,421 episodes, 13.7 min. Highest floor in training 3/3. Greedy route 235 steps (shortest 185)
+[2026-12-17T09:46:27] END. Summary: C:\Users\danie\git\roof_navigation\roof_navigation\experiments\timed_runs\timed_cedar_plus_k0\summary.md
