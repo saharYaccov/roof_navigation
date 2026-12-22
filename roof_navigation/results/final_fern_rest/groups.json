@@ -1,0 +1,56 @@
+[
+ {
+  "building": "Fern Gallery",
+  "sweep": "baseline",
+  "value": null,
+  "method": "Expected",
+  "runs": [
+   "Fern_Gallery-Expected-seed200-ed90a7c199",
+   "Fern_Gallery-Expected-seed201-d451bf0c7e",
+   "Fern_Gallery-Expected-seed202-96564ce914",
+   "Fern_Gallery-Expected-seed203-a660360b5e",
+   "Fern_Gallery-Expected-seed204-cac7ae75aa",
+   "Fern_Gallery-Expected-seed205-9124c0306f",
+   "Fern_Gallery-Expected-seed206-05367cdd5a",
+   "Fern_Gallery-Expected-seed207-2949f13d38",
+   "Fern_Gallery-Expected-seed208-be7f2943c4",
+   "Fern_Gallery-Expected-seed209-c631dc9847"
+  ]
+ },
+ {
+  "building": "Fern Gallery",
+  "sweep": "baseline",
+  "value": null,
+  "method": "Double",
+  "runs": [
+   "Fern_Gallery-Double-seed200-136e4b4a0d",
+   "Fern_Gallery-Double-seed201-b23c294f07",
+   "Fern_Gallery-Double-seed202-5ca0683872",
+   "Fern_Gallery-Double-seed203-b8febc1162",
+   "Fern_Gallery-Double-seed204-71c703c199",
+   "Fern_Gallery-Double-seed205-d3a53aff1f",
+   "Fern_Gallery-Double-seed206-756324c0af",
+   "Fern_Gallery-Double-seed207-a57dbbc0c6",
+   "Fern_Gallery-Double-seed208-84f8eff47b",
+   "Fern_Gallery-Double-seed209-d18a30598c"
+  ]
+ },
+ {
+  "building": "Fern Gallery",
+  "sweep": "baseline",
+  "value": null,
+  "method": "MC",
+  "runs": [
+   "Fern_Gallery-MC-seed200-d3cd0595ae",
+   "Fern_Gallery-MC-seed201-8761cf8594",
+   "Fern_Gallery-MC-seed202-1d4a3de1b7",
+   "Fern_Gallery-MC-seed203-930c6ab31e",
+   "Fern_Gallery-MC-seed204-8bcb3e4850",
+   "Fern_Gallery-MC-seed205-39281e1a42",
+   "Fern_Gallery-MC-seed206-7c3878e164",
+   "Fern_Gallery-MC-seed207-cd6770db14",
+   "Fern_Gallery-MC-seed208-48d1e5dbc7",
+   "Fern_Gallery-MC-seed209-c983fe4777"
+  ]
+ }
+]
