@@ -1,0 +1,9 @@
+{
+  "name": "final_cedar",
+  "buildings": ["Cedar Atrium"],
+  "methods": ["Q", "Dyna"],
+  "seeds": [200, 201, 202, 203, 204],
+  "steps": 80000000,
+  "eval_every": 250000,
+  "base": {"random_phase": true, "observe": "full", "guide": false}
+}

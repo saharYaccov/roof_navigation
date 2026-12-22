@@ -1,0 +1,3 @@
+building,sweep,value,method,seeds,success_rate,final_steps_mean,final_steps_sd,optimal_rate,first_optimal_mean,first_optimal_sd,runs_reaching_optimal,reference
+Cedar Atrium,baseline,null,Q,5,0.960,199.58,28.40,0.200,77000000,0,1,183.5
+Cedar Atrium,baseline,null,Dyna,5,1.000,183.50,0.00,1.000,13450000,3726594,5,183.5
