@@ -1,0 +1,7 @@
+building,sweep,value,method,seeds,success_rate,final_steps_mean,final_steps_sd,optimal_rate,first_optimal_mean,first_optimal_sd,runs_reaching_optimal,reference
+Cedar Atrium,baseline,null,ReplayQ,5,1.000,184.10,0.89,0.600,31833333,24090109,3,183.5
+Cedar Atrium,baseline,null,Sarsa,5,0.720,262.48,54.42,0.000,,,0,183.5
+Cedar Atrium,baseline,null,Expected,5,0.940,203.96,16.16,0.000,,,0,183.5
+Cedar Atrium,baseline,null,Plus,5,0.000,448.00,0.00,0.000,,,0,183.5
+Cedar Atrium,baseline,null,Double,5,0.000,448.00,0.00,0.000,,,0,183.5
+Cedar Atrium,baseline,null,MC,5,0.000,448.00,0.00,0.000,,,0,183.5

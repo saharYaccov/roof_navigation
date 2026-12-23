@@ -1,0 +1,80 @@
+[
+ {
+  "building": "Cedar Atrium",
+  "sweep": "baseline",
+  "value": null,
+  "method": "ReplayQ",
+  "runs": [
+   "Cedar_Atrium-ReplayQ-seed200-924b7d438d",
+   "Cedar_Atrium-ReplayQ-seed201-caac2d5b3e",
+   "Cedar_Atrium-ReplayQ-seed202-9ff779d183",
+   "Cedar_Atrium-ReplayQ-seed203-7e7403398a",
+   "Cedar_Atrium-ReplayQ-seed204-9762b3e8f5"
+  ]
+ },
+ {
+  "building": "Cedar Atrium",
+  "sweep": "baseline",
+  "value": null,
+  "method": "Sarsa",
+  "runs": [
+   "Cedar_Atrium-Sarsa-seed200-16df935f22",
+   "Cedar_Atrium-Sarsa-seed201-962d3e5ebc",
+   "Cedar_Atrium-Sarsa-seed202-534a22c56f",
+   "Cedar_Atrium-Sarsa-seed203-a4d15ad78b",
+   "Cedar_Atrium-Sarsa-seed204-5567736716"
+  ]
+ },
+ {
+  "building": "Cedar Atrium",
+  "sweep": "baseline",
+  "value": null,
+  "method": "Expected",
+  "runs": [
+   "Cedar_Atrium-Expected-seed200-558123ce63",
+   "Cedar_Atrium-Expected-seed201-814e50fa9d",
+   "Cedar_Atrium-Expected-seed202-02ea2b9a5f",
+   "Cedar_Atrium-Expected-seed203-4b75ae21f3",
+   "Cedar_Atrium-Expected-seed204-ea8b0899da"
+  ]
+ },
+ {
+  "building": "Cedar Atrium",
+  "sweep": "baseline",
+  "value": null,
+  "method": "Plus",
+  "runs": [
+   "Cedar_Atrium-Plus-seed200-b095d8566b",
+   "Cedar_Atrium-Plus-seed201-5f59a6a6ee",
+   "Cedar_Atrium-Plus-seed202-0b92889b3f",
+   "Cedar_Atrium-Plus-seed203-e11426c83d",
+   "Cedar_Atrium-Plus-seed204-80b35c51fb"
+  ]
+ },
+ {
+  "building": "Cedar Atrium",
+  "sweep": "baseline",
+  "value": null,
+  "method": "Double",
+  "runs": [
+   "Cedar_Atrium-Double-seed200-c2ebe8a0ca",
+   "Cedar_Atrium-Double-seed201-a9d0e0e919",
+   "Cedar_Atrium-Double-seed202-bf09699c80",
+   "Cedar_Atrium-Double-seed203-d2ccaed517",
+   "Cedar_Atrium-Double-seed204-dc8f034d2d"
+  ]
+ },
+ {
+  "building": "Cedar Atrium",
+  "sweep": "baseline",
+  "value": null,
+  "method": "MC",
+  "runs": [
+   "Cedar_Atrium-MC-seed200-99a47e2d5a",
+   "Cedar_Atrium-MC-seed201-1c5c01677c",
+   "Cedar_Atrium-MC-seed202-5e973d1a21",
+   "Cedar_Atrium-MC-seed203-39c91ca501",
+   "Cedar_Atrium-MC-seed204-2defccd428"
+  ]
+ }
+]
