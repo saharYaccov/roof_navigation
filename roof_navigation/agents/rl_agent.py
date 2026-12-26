@@ -1,4 +1,5 @@
 """One real environment action followed by zero or more Dyna planning backups."""
+
 from __future__ import annotations
 
 import math
@@ -10,22 +11,23 @@ from agents.mcts import search
 from agents.model_catalog import RL_NAMES
 from environment.building import ACTIONS, DEFAULT, Rules, State, Transition
 
-ALPHA, GAMMA, KAPPA = .20, .97, .002  # learning rate, discount, Dyna-Q+ exploration bonus
+ALPHA, GAMMA, KAPPA = 0.20, 0.97, 0.002  # learning rate, discount, Dyna-Q+ exploration bonus
 PLANNING_STEPS = 10  # extra updates after every real step (Dyna-Q, Dyna-Q+ and Experience Replay Q)
 REPLAY_CAPACITY = 2048  # transitions kept by Experience Replay Q
 
 # Epsilon falls linearly from EPS_START to EPS_END over the first EPS_DECAY steps.
-EPS_START, EPS_END, EPS_DECAY = .30, .05, 30000
+EPS_START, EPS_END, EPS_DECAY = 0.30, 0.05, 30000
 OBSERVATIONS = ("full", "gate", "none")
 
 
 def epsilon(ticks):
-    return .30 - .25 * min(ticks / 30000, 1)
+    return 0.30 - 0.25 * min(ticks / 30000, 1)
 
 
 @dataclass(frozen=True)
 class Hyper:
     """Learning hyperparameters. The defaults reproduce the project's original constants."""
+
     alpha: float = ALPHA
     gamma: float = GAMMA
     eps_start: float = EPS_START
@@ -91,6 +93,7 @@ class StateTable(dict):
 @dataclass(frozen=True)
 class PlannedBackup:
     """The last simulated or replayed update of a step, kept for display."""
+
     state: State
     action: int
     next_state: State
@@ -103,6 +106,7 @@ class PlannedBackup:
 @dataclass(frozen=True)
 class Update:
     """Everything that one real step changed, for the live training screen."""
+
     tick: int
     state: State
     action: int
@@ -126,19 +130,31 @@ class TabularLearner:
     Q-learning is the default rule. Double, Sarsa, Expected, MC, ReplayQ, Dyna and Plus (Dyna-Q+) change the
     target or add updates. MCTS plans with the simulator and is used only as a reference.
     """
-    def __init__(self, method, seed=7, building=DEFAULT, rules=Rules(), initial_q=0.,
-                 hyper=DEFAULT_HYPER, observe="full"):
+
+    def __init__(
+        self,
+        method,
+        seed=7,
+        building=DEFAULT,
+        rules=Rules(),
+        initial_q=0.0,
+        hyper=DEFAULT_HYPER,
+        observe="full",
+    ):
         self.building = building
         self.hp = hyper
         self.observe = observe
         view = observation_view(observe)
         if view is not None and building.stage == 5:
             raise ValueError("Clock ablations apply to the four stair-clock maps, not the Gods' Cube")
-        table = (lambda: defaultdict(lambda: [initial_q] * len(ACTIONS))) if view is None else \
-            (lambda: StateTable(lambda: [initial_q] * len(ACTIONS), view))
+        table = (
+            (lambda: defaultdict(lambda: [initial_q] * len(ACTIONS)))
+            if view is None
+            else (lambda: StateTable(lambda: [initial_q] * len(ACTIONS), view))
+        )
         self.rules = rules
-        self.environment = Random(seed+30000)
-        self.initial_q=initial_q
+        self.environment = Random(seed + 30000)
+        self.initial_q = initial_q
         if method not in RL_NAMES:
             raise ValueError(f"Unknown RL method {method}")
         self.method = method
@@ -176,11 +192,10 @@ class TabularLearner:
         """Epsilon-greedy action probabilities. Ties between the best actions are split evenly."""
         options = self.building.actions(s)
         greedy = [self.root_search(s).action] if self.method == "MCTS" else self.greedy(s)
-        return {a: eps/len(options) + ((1-eps)/len(greedy) if a in greedy else 0.)
-                for a in options}
+        return {a: eps / len(options) + ((1 - eps) / len(greedy) if a in greedy else 0.0) for a in options}
 
     def backup(self, s, a, nxt, reward, done):
-        """Q-learning update: Q(s,a) += alpha * (r + gamma * max Q(s',.) - Q(s,a)). No bootstrap after a terminal step."""
+        """Q-learning update: Q(s,a) += alpha * (r + gamma * max Q(s',.) - Q(s,a)). No bootstrap after the end."""
         target = reward
         if not done:
             target += self.hp.gamma * max(self.q[nxt][b] for b in self.building.actions(nxt))
@@ -193,16 +208,16 @@ class TabularLearner:
             self.modeled_states.append(s)
             self.modeled_actions[s], self.model[s] = [], {}
             if self.method == "Plus":
-                # Dyna-Q+ may also plan untried actions. Until tried, they are modelled as staying in place for reward 0.
-                idle = self.building.idle_model_state(s,hop.next_state)
+                # Dyna-Q+ may also plan untried actions. Until tried, they are taken as staying in place for reward 0.
+                idle = self.building.idle_model_state(s, hop.next_state)
                 for b in self.building.actions(s):
                     self.modeled_actions[s].append(b)
-                    self.model[s][b] = (idle, 0., False)
-                    self.last_real[s,b] = self.ticks
+                    self.model[s][b] = (idle, 0.0, False)
+                    self.last_real[s, b] = self.ticks
         if a not in self.model[s]:
             self.modeled_actions[s].append(a)
         self.model[s][a] = (hop.next_state, hop.reward, hop.done)
-        self.last_real[s,a] = self.ticks
+        self.last_real[s, a] = self.ticks
 
     def plan(self, capture):
         """Dyna planning: Q-learning updates on random pairs from the learned model."""
@@ -212,14 +227,16 @@ class TabularLearner:
             a = self.planner.choice(self.modeled_actions[s])
             nxt, reward, done = self.model[s][a]
             # Dyna-Q+ adds kappa * sqrt(steps since the pair was last tried) to the reward.
-            age = self.ticks - self.last_real[s,a]
-            bonus = self.hp.kappa*math.sqrt(age) if self.method == "Plus" else 0.
+            age = self.ticks - self.last_real[s, a]
+            bonus = self.hp.kappa * math.sqrt(age) if self.method == "Plus" else 0.0
             before = self.q[s][a]
-            target = self.backup(s,a,nxt,reward+bonus,done)
+            target = self.backup(s, a, nxt, reward + bonus, done)
             if self.trace is not None:
-                self.trace.record("PLAN",self.ticks,s,a,nxt,reward,age,bonus,target,before,self.q[s][a],done)
-            if capture and i == self.hp.planning_steps-1:
-                last = PlannedBackup(s,a,nxt,reward,age,bonus,target)
+                self.trace.record(
+                    "PLAN", self.ticks, s, a, nxt, reward, age, bonus, target, before, self.q[s][a], done
+                )
+            if capture and i == self.hp.planning_steps - 1:
+                last = PlannedBackup(s, a, nxt, reward, age, bonus, target)
         return last
 
     def choose(self, state, eps, guide=False):
@@ -235,14 +252,26 @@ class TabularLearner:
     def finish_episode(self):
         """Monte Carlo control: walk back over the episode and move each value towards its full return."""
         self.pending = None
-        total = 0.
+        total = 0.0
         for state, action, hop in reversed(self.mc_episode):
             total = hop.reward + self.hp.gamma * total
             before = self.q[state][action]
             self.q[state][action] += self.hp.alpha * (total - before)
             if self.trace:
-                self.trace.record("MC_RETURN", self.ticks, state, action, hop.next_state, hop.reward,
-                                  0, 0., total, before, self.q[state][action], hop.done)
+                self.trace.record(
+                    "MC_RETURN",
+                    self.ticks,
+                    state,
+                    action,
+                    hop.next_state,
+                    hop.reward,
+                    0,
+                    0.0,
+                    total,
+                    before,
+                    self.q[state][action],
+                    hop.done,
+                )
         self.mc_episode.clear()
 
     def experience_replay(self, state, action, hop, capture):
@@ -259,8 +288,10 @@ class TabularLearner:
             before = self.q[s][a]
             target = self.backup(s, a, nxt, reward, done)
             if self.trace:
-                self.trace.record("REPLAY", self.ticks, s, a, nxt, reward, 0, 0., target, before, self.q[s][a], done)
-        return PlannedBackup(s, a, nxt, reward, 0, 0., target) if capture and s is not None else None
+                self.trace.record(
+                    "REPLAY", self.ticks, s, a, nxt, reward, 0, 0.0, target, before, self.q[s][a], done
+                )
+        return PlannedBackup(s, a, nxt, reward, 0, 0.0, target) if capture and s is not None else None
 
     def direct_update(self, state, action, hop, guide):
         """Learn from the real transition, by the rule of the chosen method. Returns the update target."""
@@ -275,17 +306,29 @@ class TabularLearner:
         if self.method == "Double":
             # One table chooses the best next action and the other values it. The agent acts on their mean.
             index = self.planner.randrange(2)
-            selected, other = self.tables[index], self.tables[1-index]
+            selected, other = self.tables[index], self.tables[1 - index]
             if not hop.done:
                 options = self.building.actions(nxt)
                 best = max(options, key=selected[nxt].__getitem__)
                 target += self.hp.gamma * other[nxt][best]
             old = selected[state][action]
-            selected[state][action] += self.hp.alpha * (target-old)
-            self.q[state][action] = (selected[state][action]+other[state][action])/2
+            selected[state][action] += self.hp.alpha * (target - old)
+            self.q[state][action] = (selected[state][action] + other[state][action]) / 2
             if self.trace:
-                self.trace.record(f"TABLE_{index}", self.ticks, state, action, nxt, hop.reward,
-                                  0, 0., target, old, selected[state][action], hop.done)
+                self.trace.record(
+                    f"TABLE_{index}",
+                    self.ticks,
+                    state,
+                    action,
+                    nxt,
+                    hop.reward,
+                    0,
+                    0.0,
+                    target,
+                    old,
+                    selected[state][action],
+                    hop.done,
+                )
             return target
         if not hop.done:
             if self.method == "Sarsa":
@@ -295,8 +338,8 @@ class TabularLearner:
             else:
                 # Expected SARSA: average over the epsilon-greedy policy instead of sampling one action.
                 probs = self.policy(nxt, self.hp.epsilon(self.ticks))
-                target += self.hp.gamma * sum(p*self.q[nxt][b] for b,p in probs.items())
-        self.q[state][action] += self.hp.alpha * (target-self.q[state][action])
+                target += self.hp.gamma * sum(p * self.q[nxt][b] for b, p in probs.items())
+        self.q[state][action] += self.hp.alpha * (target - self.q[state][action])
         return target
 
     def interact(self, state, capture=True, guide=False, last_step=False):
@@ -316,15 +359,28 @@ class TabularLearner:
         self.pending = None
         hop = self.building.step(state, a, self.rules, self.environment)
         self.ticks += 1
-        self.visits[state,a] += 1
+        self.visits[state, a] += 1
         q_old = self.q[state][a]
         target = self.direct_update(state, a, hop, guide)
         direct = self.q[state][a]
         if tracing:
-            self.trace.record("REAL",self.ticks,state,a,hop.next_state,hop.reward,hop.blocked,0.,target,q_old,direct,hop.done)
+            self.trace.record(
+                "REAL",
+                self.ticks,
+                state,
+                a,
+                hop.next_state,
+                hop.reward,
+                hop.blocked,
+                0.0,
+                target,
+                q_old,
+                direct,
+                hop.done,
+            )
         last = None
-        if self.method in ("Dyna","Plus"):
-            self.update_model(state,a,hop)
+        if self.method in ("Dyna", "Plus"):
+            self.update_model(state, a, hop)
             last = self.plan(capture)
         elif self.method == "ReplayQ":
             last = self.experience_replay(state, a, hop, capture)
@@ -333,11 +389,31 @@ class TabularLearner:
         if not capture and not tracing:
             return a, hop, None
         next_eps = self.hp.epsilon(self.ticks)
-        update = Update(self.ticks,state,a,hop,exploring,eps,next_eps,before,tuple(self.q[state]),
-                        prob_before,self.policy(state,next_eps),target,direct,self.visits[state,a],last)
+        update = Update(
+            self.ticks,
+            state,
+            a,
+            hop,
+            exploring,
+            eps,
+            next_eps,
+            before,
+            tuple(self.q[state]),
+            prob_before,
+            self.policy(state, next_eps),
+            target,
+            direct,
+            self.visits[state, a],
+            last,
+        )
         if tracing:
             if self.method == "MCTS":
-                self.trace.event("UCT_ROOT", tick=self.ticks, visits=searched.visits,
-                                 mean_search_returns=searched.means, recommended=searched.action)
+                self.trace.event(
+                    "UCT_ROOT",
+                    tick=self.ticks,
+                    visits=searched.visits,
+                    mean_search_returns=searched.means,
+                    recommended=searched.action,
+                )
             self.trace.decision(update, guide, self.pending)
         return a, hop, update if capture else None

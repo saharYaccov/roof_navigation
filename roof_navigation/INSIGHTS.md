@@ -39,7 +39,7 @@
 
 ### 3.1 פרס על עלייה בקומה (reward shaping)
 - **מה:** תוספת של ‎+5 לתגמול על כל קומה שהסוכן עולה, ו־‎−5 על כל קומה שהוא יורד או נופל. זו צורה של reward shaping מבוסס פוטנציאל, עם Φ(s) = 5 × קומה. עלייה וירידה חוזרות מתקזזות, ולכן אי אפשר "לחלוב" את הפרס.
-- **איפה:** `building.py` (‏`FLOOR_BONUS`,‏ `Rules.floor_bonus`,‏ `Rules.shaping`). בממשק יש תיבת סימון: "פרס קטן על עלייה בקומה". באימון האוטומטי: `"floor_bonus": true` בקובץ ה־JSON. בניסויים: `experiments.py` תומך בהשוואה עם ובלי פרס.
+- **איפה:** `environment/building.py` (‏`FLOOR_BONUS`,‏ `Rules.floor_bonus`,‏ `Rules.shaping`). בממשק יש תיבת סימון: "פרס קטן על עלייה בקומה". באימון האוטומטי: `"floor_bonus": true` בקובץ ה־JSON. בניסויים: `experiments.py` תומך בהשוואה עם ובלי פרס.
 - **בדיקות:** `tests/test_floor_bonus.py`.
 
 ### 3.2 אימון לפי זמן: `timed_training.py`
@@ -311,7 +311,7 @@
 
 **חלק א׳:** ענף `prizes_addition` (כבר מוזג ל־`main`): הפרס על קומה, `timed_training.py`, ניסויי האימון לפי זמן, והתוצאות ב־`results/timed_training/`. הרצה 3ב (Dyna-Q+ עם κ = 0) נוספה אחר כך לענף `moss-sweep-results`: ‏`experiments/timed_cedar_plus_k0.json` ו־`results/timed_training/timed_cedar_plus_k0/`.
 
-**חלק ב׳:** ענף **`moss-sweep-results`** (עוד לא מוזג ל־`main`). הקוד (`experiments.py`,‏ `experiment_plots.py`, ‏`random_phase`, ‏`observe`) כבר ב־`main`. בענף הזה יש את קובצי ההגדרות ואת התוצאות:
+**חלק ב׳:** ענף **`moss-sweep-results`** (עוד לא מוזג ל־`main`). הקוד (`experiments.py`,‏ `training/experiment_plots.py`, ‏`random_phase`, ‏`observe`) כבר ב־`main`. בענף הזה יש את קובצי ההגדרות ואת התוצאות:
 
 | תיקייה | ניסוי |
 | --- | --- |
@@ -343,7 +343,7 @@
 
 | בדוח | בקובץ הזה |
 | --- | --- |
-| E1 | המודלים המוכנים, שאומנו עם המורה (`post_training_results.tsv`), בלי Random Forest והרשת הנוירונית: 26 מתוך 36 |
+| E1 | המודלים המוכנים, שאומנו עם המורה (`results/post_training_results.tsv`), בלי Random Forest והרשת הנוירונית: 26 מתוך 36 |
 | E2 | ניסוי 4 |
 | E3 | ניסוי 0 |
 | E4, E5, E6, E7 | הרצות 1, 2, 3, 3ב |

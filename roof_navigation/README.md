@@ -2,7 +2,7 @@
 
 סימולטור ניווט תלת־ממדי וסביבת למידת חיזוקים. הפרויקט כולל חמש מפות, משחק, שחזור מסלולים, אימון והשוואת מודלים.
 
-![sonexaII navigating the multi-floor building](sonexII_preview.gif)
+![sonexaII navigating the multi-floor building](docs/sonexII_preview.gif)
 
 ## הפעלה
 
@@ -33,14 +33,14 @@ python train_policies.py --seed 7 --steps 80000
 לאימון מקובץ ההגדרות המצורף:
 
 ```bash
-python auto_train.py --all-models auto_train.json
+python -m training.auto_train --all-models auto_train.json
 ```
 
 **עמוד הניסויים.** בראש האפליקציה יש קישור **ניסויים**. בעמוד הזה בוחרים אחד מניסויי הדוח (E1 עד E9) או ניסוי חופשי, מריצים, ומקבלים את אותם גרפים וטבלאות. "הצגת תוצאות שמורות" מציירת את גרפי הדוח מהתוצאות השמורות, בלי אימון. ההסבר המלא ב־[docs/EXPERIMENTS_HE.md](docs/EXPERIMENTS_HE.md#עמוד-הניסויים-בממשק).
 
 **אימון לפי זמן.** כדי לאמן כמה מודלים במקביל עד שהם מגיעים לגג או עד שנגמר הזמן, ולשמור טבלאות וגרפים לדוח: `python timed_training.py run experiments/timed_2h.json`. ההסבר המלא ב־[docs/TIMED_TRAINING_HE.md](docs/TIMED_TRAINING_HE.md). תוצאות שלוש ההרצות נמצאות ב־`results/timed_training/`, והסיכום והתובנות ב־[INSIGHTS.md](INSIGHTS.md).
 
-**פרס על עלייה בקומה.** תיבת הסימון "פרס קטן על עלייה בקומה" בממשק מוסיפה ‎+5 לתגמול על כל קומה שהסוכן עולה, ומורידה 5 על כל קומה שהוא יורד או נופל. כך עלייה וירידה חוזרות לא מרוויחות כלום. ההגדרה חלה על אימון בזמן אמת ועל האימון האוטומטי. בקובץ JSON של `auto_train.py` מפעילים אותה עם `"floor_bonus": true`. מודלים שאומנו עם הפרס נשמרים בנפרד. ניסוי השוואה: `python experiments.py run experiments/floor_bonus.json --plot`.
+**פרס על עלייה בקומה.** תיבת הסימון "פרס קטן על עלייה בקומה" בממשק מוסיפה ‎+5 לתגמול על כל קומה שהסוכן עולה, ומורידה 5 על כל קומה שהוא יורד או נופל. כך עלייה וירידה חוזרות לא מרוויחות כלום. ההגדרה חלה על אימון בזמן אמת ועל האימון האוטומטי. בקובץ JSON של האימון האוטומטי מפעילים אותה עם `"floor_bonus": true`. מודלים שאומנו עם הפרס נשמרים בנפרד. ניסוי השוואה: `python experiments.py run experiments/floor_bonus.json --plot`.
 
 תוצאות אימון, יומנים והיסטוריית המשחק נשמרים מקומית ונוצרים בעת הצורך תחת `auto_runs/`, `experiment_history/` וקובץ SQLite. הם אינם חלק מהגרסה הנקייה. קובצי המדיניות המצורפים מאפשרים לפתוח את ההדגמה מיד, בלי להעלות את יומני האימון והמודלים הזמניים.
 
@@ -63,14 +63,21 @@ python auto_train.py --all-models auto_train.json
 
 ## מבנה
 
-- `start.py` — התקנה והפעלה.
-- `app.py` — ממשק Gradio.
-- `building.py`, `missions.py`, `navigation.py` — מפות, משחק ומשימות.
-- `experiment_page.py`, `experiment_runner.py`, `report_figures.py` — עמוד הניסויים, הרצת ניסוי בתהליך נפרד וגרפי הדוח.
-- `experiments.py`, `timed_training.py` — ניסויים לפי צעדים ולפי זמן.
-- `rl_agent.py`, `auto_train.py`, `train_policies.py` — מודלים ואימון.
-- `course_policies.json`, `cube_policies.json` וקובצי המדיניות האחרים — מדיניות לדוגמה.
-- `tests/` — בדיקות הפרויקט.
-- `docs/EXPERIMENTS_HE.md` — תיעוד ניסויים בעברית.
+בתיקייה הראשית נמצאים רק הקבצים שמריצים. כל השאר מחולק לפי תפקיד:
 
-מידע נוסף על המשחק והאלגוריתמים נמצא ב־`implementation_he.txt`, `implementation_en.txt` ובתיעוד שבתיקיית `docs/`.
+| קובץ או תיקייה | תוכן |
+| --- | --- |
+| `start.py` | התקנה והפעלה |
+| `app.py` | הפעלת ממשק Gradio |
+| `experiments.py`, `timed_training.py`, `report_figures.py` | ניסויים לפי צעדים, ניסויים לפי זמן, גרפי הדוח |
+| `train_policies.py` | אימון המודלים המצורפים |
+| `environment/` | הסביבה: מפות, כללי תנועה ותגמול (`building.py`), קוביית האלים, משימות וניקוד |
+| `agents/` | הסוכנים: שמונת אלגוריתמי ה־RL (`rl_agent.py`), ‏MCTS, הרשת הנוירונית וניווט לפי מדיניות |
+| `training/` | לולאות אימון, בדיקת התכנסות, מדדים, יומנים וגרפי ניסויים |
+| `ui/` | הממשק. `simulator_page.py` ו־`experiment_page.py` הם הפריסה, `simulator_events.py` התגובה לכל פעולה, `session.py` מצב המשתמש |
+| `policies/` | מודלים מאומנים לדוגמה |
+| `experiments/`, `results/` | קובצי ההגדרות של הניסויים והתוצאות שלהם |
+| `tests/` | בדיקות |
+| `docs/` | תיעוד |
+
+מידע נוסף: [docs/EXPERIMENTS_HE.md](docs/EXPERIMENTS_HE.md), [docs/TIMED_TRAINING_HE.md](docs/TIMED_TRAINING_HE.md), [docs/implementation_he.txt](docs/implementation_he.txt), [docs/implementation_en.txt](docs/implementation_en.txt).

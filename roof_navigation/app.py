@@ -1,4 +1,5 @@
 """sonexaII building lab. Start with python app.py and open the local Gradio URL."""
+
 import argparse
 import os
 
@@ -11,6 +12,7 @@ except ModuleNotFoundError:
         raise
     # A computer without the packages: start.py installs them into .venv and opens the app from there.
     import start
+
     raise SystemExit(start.main(package_missing=True)) from None
 
 from ui import experiment_page, simulator_page
@@ -31,7 +33,13 @@ if __name__ == "__main__":
     parser.add_argument("--port", type=int, default=None)
     parser.add_argument("--open-browser", action="store_true")
     args = parser.parse_args()
-    create_app().launch(server_name="127.0.0.1", server_port=args.port, share=False, inbrowser=args.open_browser,
-                        css=SIMULATOR_CSS + EXPERIMENTS_CSS,
-                        theme=gr.themes.Soft(primary_hue="teal", neutral_hue="slate"),
-                        footer_links=[], show_error=True)
+    create_app().launch(
+        server_name="127.0.0.1",
+        server_port=args.port,
+        share=False,
+        inbrowser=args.open_browser,
+        css=SIMULATOR_CSS + EXPERIMENTS_CSS,
+        theme=gr.themes.Soft(primary_hue="teal", neutral_hue="slate"),
+        footer_links=[],
+        show_error=True,
+    )

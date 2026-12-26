@@ -3,6 +3,7 @@
 Every event goes through respond(): find the settings the user asked for, apply the event to the session, and
 collect the changes of the page by component name. A component that is not mentioned stays as it is.
 """
+
 from __future__ import annotations
 
 import secrets
@@ -42,27 +43,67 @@ from ui.result_panels import result_table, rl_game_panel, stage_header, status
 from ui.session import SAVED, WALK_SPEEDS, Session
 
 PLAY_MODES = [("אימון בזמן אמת", "learn"), ("משחק אמיתי", "game"), ("שחזור מסלול", "replay")]
-LIVE_REFRESH = .24
-WALK_REFRESH = .10
+LIVE_REFRESH = 0.24
+WALK_REFRESH = 0.10
 # Events that wait while the cube animation is on screen.
 PAUSED_BY_ANIMATION = ("timer", "next", "seek", "back", "speed", "view", "focus")
 
-BATCH_OUTPUTS = ("auto_message", *(f"auto_file_{i}" for i in range(len(auto_train.MODELS))),
-                 "auto_logs", "batch_report", "auto_chart", "auto_results")
+BATCH_OUTPUTS = (
+    "auto_message",
+    *(f"auto_file_{i}" for i in range(len(auto_train.MODELS))),
+    "auto_logs",
+    "batch_report",
+    "auto_chart",
+    "auto_results",
+)
 # The components an event can change, by their names in simulator_page.py.
-OUTPUTS = ("session", "scene", "cube_scene", "readout", "play", "timer", "position", "previous", "training_controls",
-           "mode", "learning", "chart", "math_text", "symbols", "directions", "budget", "budget_text", "interval",
-           "random_clock", "floor_bonus", "header", "walking_controls", "speed_label",
-           *(f"speed_{speed}" for speed in WALK_SPEEDS), "picker", "method", "game_stats", "live_chart", "live_log",
-           "legend", "behavior_panel", "behavior", "download_chart", "live_results", "auto_group", *BATCH_OUTPUTS)
+OUTPUTS = (
+    "session",
+    "scene",
+    "cube_scene",
+    "readout",
+    "play",
+    "timer",
+    "position",
+    "previous",
+    "training_controls",
+    "mode",
+    "learning",
+    "chart",
+    "math_text",
+    "symbols",
+    "directions",
+    "budget",
+    "budget_text",
+    "interval",
+    "random_clock",
+    "floor_bonus",
+    "header",
+    "walking_controls",
+    "speed_label",
+    *(f"speed_{speed}" for speed in WALK_SPEEDS),
+    "picker",
+    "method",
+    "game_stats",
+    "live_chart",
+    "live_log",
+    "legend",
+    "behavior_panel",
+    "behavior",
+    "download_chart",
+    "live_results",
+    "auto_group",
+    *BATCH_OUTPUTS,
+)
 
 
 @dataclass(frozen=True)
 class Request:
     """One event, with the values of the controls at that moment."""
+
     event: str
-    value: object            # the new value of the control that raised the event, when it has one
-    multiplier: int | None   # walking speed of the pressed speed button
+    value: object  # the new value of the control that raised the event, when it has one
+    multiplier: int | None  # walking speed of the pressed speed button
     budget: int
     azimuth: float
     elevation: float
@@ -82,17 +123,19 @@ class Request:
 @dataclass
 class Target:
     """The settings the session should have after the event."""
+
     method: str
     mode: str
     world: Building
     rules: Rules
-    batch: dict | None = None     # play the models of this finished automatic training
-    models: dict | None = None    # or these saved models: method -> (settings, policy, steps, best)
+    batch: dict | None = None  # play the models of this finished automatic training
+    models: dict | None = None  # or these saved models: method -> (settings, policy, steps, best)
 
 
 @dataclass(frozen=True)
 class Before:
     """What the page showed before the event."""
+
     new_run: bool
     playing: bool
     finished: bool
@@ -101,11 +144,41 @@ class Before:
 
 def make_handler(event, multiplier=None):
     """The Gradio callback of one event. The arguments follow the `inputs` list of the page."""
-    def update(session, budget, azimuth, elevation, show_heat, span, random_stairs, building_name,
-               batch=None, focus="all", floor_bonus=None, event_value=None):
+
+    def update(
+        session,
+        budget,
+        azimuth,
+        elevation,
+        show_heat,
+        span,
+        random_stairs,
+        building_name,
+        batch=None,
+        focus="all",
+        floor_bonus=None,
+        event_value=None,
+    ):
         bonus = session.rules.floor_bonus if floor_bonus is None else bool(floor_bonus)
-        return respond(session, Request(event, event_value, multiplier, budget, azimuth, elevation, show_heat, span,
-                                        random_stairs, building_name, batch, focus, bonus))
+        return respond(
+            session,
+            Request(
+                event,
+                event_value,
+                multiplier,
+                budget,
+                azimuth,
+                elevation,
+                show_heat,
+                span,
+                random_stairs,
+                building_name,
+                batch,
+                focus,
+                bonus,
+            ),
+        )
+
     return update
 
 
@@ -125,10 +198,17 @@ def respond(session, request):
     target = requested_settings(session, request)
     if event == "batch_ready" and request.batch:
         take_finished_batch(session, request.batch)
-    changed = (target.rules != session.rules or target.world is not session.building
-               or (target.method, target.mode) != (session.method, session.mode))
-    before = Before(new_run=changed or event in ("reset", "load_auto"), playing=session.playing,
-                    finished=session.mode == "game" and session.attempt.finished is not None, cursor=session.cursor)
+    changed = (
+        target.rules != session.rules
+        or target.world is not session.building
+        or (target.method, target.mode) != (session.method, session.mode)
+    )
+    before = Before(
+        new_run=changed or event in ("reset", "load_auto"),
+        playing=session.playing,
+        finished=session.mode == "game" and session.attempt.finished is not None,
+        cursor=session.cursor,
+    )
     session = apply_event(session, request, target, before)
     if session.mode == "learn" and session.run and not session.run.active:
         session.playing = False
@@ -138,12 +218,18 @@ def respond(session, request):
 
 def log_request(session, request):
     event = request.event
-    append_activity(event.upper(), building=request.building_name,
-                    method=request.value if event == "method" else session.method,
-                    mode=request.value if event == "mode" else session.mode, seed=session.seed,
-                    steps=int(request.budget), stair_interval=int(request.span),
-                    random_stairs=bool(request.random_stairs), floor_bonus=request.floor_bonus,
-                    walk_speed=request.multiplier if event == "speed" else None)
+    append_activity(
+        event.upper(),
+        building=request.building_name,
+        method=request.value if event == "method" else session.method,
+        mode=request.value if event == "mode" else session.mode,
+        seed=session.seed,
+        steps=int(request.budget),
+        stair_interval=int(request.span),
+        random_stairs=bool(request.random_stairs),
+        floor_bonus=request.floor_bonus,
+        walk_speed=request.multiplier if event == "speed" else None,
+    )
 
 
 # ---------------------------------------------------------------- the requested settings
@@ -156,8 +242,11 @@ def requested_settings(session, request):
     world = BUILDINGS[request.building_name] if event == "building" else session.building
     rules = session.rules
     if event in ("rules", "building"):
-        rules = Rules(5 if world is CUBE else int(request.span), bool(request.random_stairs and world.stage in (3, 4)),
-                      floor_bonus=request.floor_bonus)
+        rules = Rules(
+            5 if world is CUBE else int(request.span),
+            bool(request.random_stairs and world.stage in (3, 4)),
+            floor_bonus=request.floor_bonus,
+        )
     target = Target(method, mode, world, rules)
     if event == "config" and request.value:
         use_settings_file(target, request.value)
@@ -182,15 +271,21 @@ def find_saved_training(session, target, path):
         data = orjson.loads(Path(path).read_bytes()) if path else None
         is_model = isinstance(data, dict) and "format" in data
         template = auto_train.Settings.from_dict(data.get("config", data)) if isinstance(data, dict) else None
-        cfg = visible_settings(template, target.world.name, target.rules.span, target.rules.random_clock,
-                               target.rules.floor_bonus)
+        cfg = visible_settings(
+            template,
+            target.world.name,
+            target.rules.span,
+            target.rules.random_clock,
+            target.rules.floor_bonus,
+        )
         batch = session.tested_batches.get((cfg.building, cfg.rules))
         if not is_model and batch and (not path or batch["seed"] == cfg.seed):
             target.batch, target.method = batch, batch["method"]
             return
         target.models = {
             cfg.method: (cfg, saved["policy"], saved["steps"], auto_train.minimum_success_steps(saved))
-            for cfg, saved in auto_train.load_game_models(data if is_model else cfg)}
+            for cfg, saved in auto_train.load_game_models(data if is_model else cfg)
+        }
     except (ValueError, OSError) as exc:
         raise gr.Error(str(exc)) from exc
     cfg = next(iter(target.models.values()))[0]
@@ -241,7 +336,7 @@ def play_saved_models(session, target):
     network_path = auto_train.neural_checkpoint(cfg)
     if network_path.is_file():
         network = NeuralPolicy.from_record(orjson.loads(network_path.read_bytes()))
-        session.checkpoints[(cfg.building, "Neural", cfg.rules)] = network
+        session.checkpoints[cfg.building, "Neural", cfg.rules] = network
     session.start_frozen_policy()
     session.remember_final_test(compare_playable_policies(session), "loaded")
     session.pin_final_test()
@@ -275,10 +370,19 @@ def start_training(session, budget):
     def finish(run):
         if not session.journal:
             return
-        reason = ("error" if run.error else "converged" if session.converged
-                  else "budget" if run.completed == run.budget else "paused")
-        session.learner.trace.event("RUN_END", reason=reason, completed=run.completed, elapsed=run.elapsed,
-                                    budget=run.budget, error=run.error)
+        reason = (
+            "error"
+            if run.error
+            else "converged" if session.converged else "budget" if run.completed == run.budget else "paused"
+        )
+        session.learner.trace.event(
+            "RUN_END",
+            reason=reason,
+            completed=run.completed,
+            elapsed=run.elapsed,
+            budget=run.budget,
+            error=run.error,
+        )
         if reason in ("converged", "budget"):
             finish_live_comparison(session)
         session.journal.commit()
@@ -299,15 +403,19 @@ def page_changes(session: Session, request, target, before):
     changes |= live_training_changes(session, request, before, toggled)
     changes |= batch_changes(session)
     changes |= final_test_changes(session, request, before, toggled)
-    changes |= {"readout": status(view, progress),
-                "play": "עצירה" if session.playing else play_label(session),
-                "symbols": course_readout(view, SAVED["buildings"][target.world.name]),
-                "directions": direction_table(view)}
+    changes |= {
+        "readout": status(view, progress),
+        "play": "עצירה" if session.playing else play_label(session),
+        "symbols": course_readout(view, SAVED["buildings"][target.world.name]),
+        "directions": direction_table(view),
+    }
     changes |= walking_changes(session, view, request, before, toggled)
     changes |= game_changes(session, view, request, before)
     if toggled:
-        changes |= {"budget": gr.update(value=request.steps, interactive=not session.playing),
-                    "budget_text": gr.update(value=f"נבחרו **{request.steps:,}** צעדים")}
+        changes |= {
+            "budget": gr.update(value=request.steps, interactive=not session.playing),
+            "budget_text": gr.update(value=f"נבחרו **{request.steps:,}** צעדים"),
+        }
     if before.new_run:
         changes |= new_run_changes(session, target, learning)
     if request.event in ("load_auto", "config"):
@@ -324,7 +432,9 @@ def new_run_changes(session, target, learning):
         "training_controls": gr.update(visible=learning),
         "mode": gr.update(value=session.mode, choices=PLAY_MODES if has_values else PLAY_MODES[1:]),
         "math_text": gr.update(value=equations(method) if has_values else "", visible=has_values),
-        "interval": gr.update(value=rules.span, visible=world is not CUBE, interactive=not rules.random_clock),
+        "interval": gr.update(
+            value=rules.span, visible=world is not CUBE, interactive=not rules.random_clock
+        ),
         "random_clock": gr.update(value=rules.random_clock, visible=world.stage in (3, 4)),
         "floor_bonus": gr.update(value=rules.floor_bonus),
         "header": stage_header(world, rules),
@@ -350,8 +460,14 @@ def board_changes(session, view, request, target, before):
         return changes
     changes = {"cube_scene": gr.update(visible="hidden", value="")} if before.new_run else {}
     if request.event != "timer" or learning or moved:
-        drawing = draw_scene(view.frames, view.cursor, *camera, building=target.world, visual_seed=view.visual_seed,
-                             frame_id=view.learner.ticks if learning else view.cursor)
+        drawing = draw_scene(
+            view.frames,
+            view.cursor,
+            *camera,
+            building=target.world,
+            visual_seed=view.visual_seed,
+            frame_id=view.learner.ticks if learning else view.cursor,
+        )
         changes["scene"] = gr.update(value=drawing, visible=True) if before.new_run else drawing
     return changes
 
@@ -364,7 +480,9 @@ def learning_changes(session, view, target):
     else:
         info = f'<p dir="rtl">{policy_note(session, target.method)}</p>'
     show_chart = session.mode == "learn" and bool(view.updates)
-    chart = gr.Plot(value=history_plot(view.updates), visible=True) if show_chart else gr.update(visible=False)
+    chart = (
+        gr.Plot(value=history_plot(view.updates), visible=True) if show_chart else gr.update(visible=False)
+    )
     return {"learning": info, "chart": chart}
 
 
@@ -392,8 +510,11 @@ def play_label(session):
 
 def batch_replaced_live(session, request):
     """A finished automatic training took the place of the comparison made after live training."""
-    return (request.event == "batch_ready" and session.showing_batch(request.batch)
-            and not session.comparison_summary)
+    return (
+        request.event == "batch_ready"
+        and session.showing_batch(request.batch)
+        and not session.comparison_summary
+    )
 
 
 def training_ended(session):
@@ -416,7 +537,9 @@ def live_training_changes(session, request, before, toggled):
     if not session.comparison_ready and training_ended(session):
         if not session.comparison_summary:
             finish_live_comparison(session)
-        changes["live_chart"] = gr.update(value=comparison_plot(session.comparison_summary["runs"]), visible=True)
+        changes["live_chart"] = gr.update(
+            value=comparison_plot(session.comparison_summary["runs"]), visible=True
+        )
         changes["live_log"] = gr.update(value=str(session.journal.path), visible=True)
         session.comparison_ready = True
     elif not session.playing and (before.playing or request.event == "next") and session.journal:
@@ -457,7 +580,9 @@ def walking_changes(session, view, request, before, toggled):
     changes = {"previous": gr.update(visible=replay, interactive=view.cursor > 0)}
     speed_changed = request.event == "speed" or before.new_run
     if toggled or (speed_changed and session.playing):
-        changes["timer"] = gr.Timer(LIVE_REFRESH if session.mode == "learn" else WALK_REFRESH, active=session.playing)
+        changes["timer"] = gr.Timer(
+            LIVE_REFRESH if session.mode == "learn" else WALK_REFRESH, active=session.playing
+        )
     if replay:
         changes["position"] = gr.update(maximum=max(1, len(view.frames) - 1), value=view.cursor, visible=True)
     elif before.new_run:
@@ -465,7 +590,9 @@ def walking_changes(session, view, request, before, toggled):
     if speed_changed:
         changes["speed_label"] = f"**מהירות הליכה** · ×{session.walk_speed}"
         for speed in WALK_SPEEDS:
-            changes[f"speed_{speed}"] = gr.update(variant="primary" if speed == session.walk_speed else "secondary")
+            changes[f"speed_{speed}"] = gr.update(
+                variant="primary" if speed == session.walk_speed else "secondary"
+            )
     return changes
 
 

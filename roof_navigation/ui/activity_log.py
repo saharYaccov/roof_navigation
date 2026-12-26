@@ -1,4 +1,5 @@
 """Append-only, human-readable activity log for the Gradio application."""
+
 from __future__ import annotations
 
 import json
@@ -16,8 +17,11 @@ _LOCK = Lock()
 def append_activity(action: str, **details) -> None:
     """Append one timestamped action. Values are JSON encoded to keep each action on one line."""
     timestamp = datetime.now().astimezone().isoformat(timespec="seconds")
-    fields = " ".join(f"{key}={json.dumps(value, ensure_ascii=False, sort_keys=True)}"
-                      for key, value in details.items() if value is not None)
+    fields = " ".join(
+        f"{key}={json.dumps(value, ensure_ascii=False, sort_keys=True)}"
+        for key, value in details.items()
+        if value is not None
+    )
     line = f"[{timestamp}] {action}" + (f" {fields}" if fields else "") + "\n"
     with _LOCK:
         ACTIVITY_LOG.parent.mkdir(parents=True, exist_ok=True)

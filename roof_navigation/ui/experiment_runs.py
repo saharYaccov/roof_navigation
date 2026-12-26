@@ -1,4 +1,5 @@
 """Run one experiment in a separate process (training/experiment_runner.py), and show the results of finished runs."""
+
 from __future__ import annotations
 
 import atexit
@@ -41,7 +42,7 @@ class Runner:
     def __init__(self):
         self.lock = RLock()
         self.process = self.folder = self.record = self.log = None
-        self.started = self.elapsed = 0.
+        self.started = self.elapsed = 0.0
         self.total = 0
         self.stopped = self.failed = False
         self.finished_id = None
@@ -63,22 +64,44 @@ class Runner:
 
     def _launch(self, *extra):
         self.log = (self.folder / "ui_output.log").open("a" if extra else "w", encoding="utf-8")
-        options = dict(start_new_session=True) if os.name != "nt" else dict(creationflags=subprocess.CREATE_NO_WINDOW)
-        self.process = subprocess.Popen([sys.executable, "-u", "-m", "training.experiment_runner", str(self.folder), *extra],
-                                        cwd=ROOT, stdout=self.log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
-                                        env=dict(os.environ, PYTHONUTF8="1", MPLBACKEND="Agg"), **options)
+        options = (
+            dict(start_new_session=True)
+            if os.name != "nt"
+            else dict(creationflags=subprocess.CREATE_NO_WINDOW)
+        )
+        self.process = subprocess.Popen(
+            [sys.executable, "-u", "-m", "training.experiment_runner", str(self.folder), *extra],
+            cwd=ROOT,
+            stdout=self.log,
+            stderr=subprocess.STDOUT,
+            stdin=subprocess.DEVNULL,
+            env=dict(os.environ, PYTHONUTF8="1", MPLBACKEND="Agg"),
+            **options,
+        )
 
     def start(self, name, label, kind, cfg, workers, total):
         with self.lock:
             if self.running:
                 raise ValueError("ניסוי אחר עדיין רץ. עצרו אותו או חכו שיסתיים.")
             # The same step-budget experiment returns to its folder and continues; other runs get a new one.
-            mark = sha1(json.dumps(cfg, sort_keys=True).encode()).hexdigest()[:8] if kind == STEPS else f"{datetime.now():%Y%m%d_%H%M%S}"
+            mark = (
+                sha1(json.dumps(cfg, sort_keys=True).encode()).hexdigest()[:8]
+                if kind == STEPS
+                else f"{datetime.now():%Y%m%d_%H%M%S}"
+            )
             self.folder = RUNS / f"ui_{name}_{mark}"
             self.folder.mkdir(parents=True, exist_ok=True)
-            self.record = dict(kind=kind, label=label, preset=name, config=dict(cfg, name=self.folder.name), workers=workers,
-                               started=datetime.now().isoformat(timespec="seconds"))
-            (self.folder / RUN_FILE).write_text(json.dumps(self.record, ensure_ascii=False, indent=1), encoding="utf-8")
+            self.record = dict(
+                kind=kind,
+                label=label,
+                preset=name,
+                config=dict(cfg, name=self.folder.name),
+                workers=workers,
+                started=datetime.now().isoformat(timespec="seconds"),
+            )
+            (self.folder / RUN_FILE).write_text(
+                json.dumps(self.record, ensure_ascii=False, indent=1), encoding="utf-8"
+            )
             self.total, self.stopped, self.started = total, False, monotonic()
             self._launch()
 
@@ -86,8 +109,11 @@ class Runner:
         if self.process is None or self.process.poll() is not None:
             return
         if os.name == "nt":
-            subprocess.run(["taskkill", "/T", "/F", "/PID", str(self.process.pid)], capture_output=True,
-                           creationflags=subprocess.CREATE_NO_WINDOW)
+            subprocess.run(
+                ["taskkill", "/T", "/F", "/PID", str(self.process.pid)],
+                capture_output=True,
+                creationflags=subprocess.CREATE_NO_WINDOW,
+            )
         else:
             os.killpg(self.process.pid, signal.SIGKILL)
         self.process.wait(timeout=20)
@@ -108,7 +134,9 @@ class Runner:
 
     def output(self):
         path = self.folder / "ui_output.log" if self.folder else None
-        return path.read_text(encoding="utf-8", errors="replace").splitlines() if path and path.is_file() else []
+        return (
+            path.read_text(encoding="utf-8", errors="replace").splitlines() if path and path.is_file() else []
+        )
 
     def status(self):
         with self.lock:
@@ -120,19 +148,40 @@ class Runner:
             if self.record["kind"] == STEPS:
                 done = len(list((self.folder / "runs").glob("*.json")))
             else:
-                done = max([int(m[1]) for line in lines if (m := re.search(r"\[(\d+)/\d+\]", line))], default=0)
+                done = max(
+                    [int(m[1]) for line in lines if (m := re.search(r"\[(\d+)/\d+\]", line))], default=0
+                )
             percent = 100 * done / max(1, self.total)
             if self.record["kind"] == TIME and running:
                 percent = max(percent, min(97, 100 * elapsed / (60 * self.record["config"]["total_minutes"])))
             counted = f"{done} מתוך {self.total} הרצות הסתיימו · {clock(elapsed)}"
             title = self.record["label"]
             if running:
-                step = "נעצר, מצייר את מה שנאסף" if self.stopped else "מצייר גרפים" if done >= self.total else "מתאמן"
-                return progress_html(min(99, percent), f"{title} · {step} · {counted}", lines[-1:] if done and not self.stopped else [])
+                step = (
+                    "נעצר, מצייר את מה שנאסף"
+                    if self.stopped
+                    else "מצייר גרפים" if done >= self.total else "מתאמן"
+                )
+                return progress_html(
+                    min(99, percent),
+                    f"{title} · {step} · {counted}",
+                    lines[-1:] if done and not self.stopped else [],
+                )
             if self.failed:
-                return progress_html(percent, f"{title} · " + ("נעצר לפני שהסתיימה הרצה אחת" if self.stopped and not done
-                                                               else f"נעצר בשגיאה · {counted}"), [] if self.stopped else lines[-6:])
-            return progress_html(percent if self.stopped else 100, f"{title} · {'נעצר' if self.stopped else 'הסתיים'} · {counted}")
+                return progress_html(
+                    percent,
+                    f"{title} · "
+                    + (
+                        "נעצר לפני שהסתיימה הרצה אחת"
+                        if self.stopped and not done
+                        else f"נעצר בשגיאה · {counted}"
+                    ),
+                    [] if self.stopped else lines[-6:],
+                )
+            return progress_html(
+                percent if self.stopped else 100,
+                f"{title} · {'נעצר' if self.stopped else 'הסתיים'} · {counted}",
+            )
 
 
 def clock(seconds):
@@ -143,9 +192,11 @@ def clock(seconds):
 def progress_html(percent, message, details=()):
     percent = int(percent)
     extra = "".join(f'<code dir="ltr">{escape(line[:400])}</code>' for line in details)
-    return (f'<div dir="rtl" class="batch-progress"><div><strong>התקדמות הניסוי</strong><bdi>{percent}%</bdi></div>'
-            f'<progress aria-label="התקדמות הניסוי" max="100" value="{percent}"></progress>'
-            f'<span role="status">{escape(message)}</span>{extra}</div>')
+    return (
+        '<div dir="rtl" class="batch-progress"><div><strong>התקדמות'
+        f' הניסוי</strong><bdi>{percent}%</bdi></div><progress aria-label="התקדמות הניסוי" max="100"'
+        f' value="{percent}"></progress><span role="status">{escape(message)}</span>{extra}</div>'
+    )
 
 
 RUNNER = Runner()
@@ -195,9 +246,18 @@ def results(title, folders, extra=()):
     folders = [Path(f) for f in folders]
     figures = [*extra, *(p for f in folders for p in sorted((f / "figures").glob("*.png")))]
     if not figures and not summary_text(folders):
-        return f"### {title}\nאין עדיין תוצאות להצגה.", gr.update(value=[], visible=False), "", gr.update(value=None, visible=False)
-    return (f"### {title}", gr.update(value=gallery_items(figures), visible=True), summary_text(folders),
-            gr.update(value=data_files(folders) or None, visible=bool(data_files(folders))))
+        return (
+            f"### {title}\nאין עדיין תוצאות להצגה.",
+            gr.update(value=[], visible=False),
+            "",
+            gr.update(value=None, visible=False),
+        )
+    return (
+        f"### {title}",
+        gr.update(value=gallery_items(figures), visible=True),
+        summary_text(folders),
+        gr.update(value=data_files(folders) or None, visible=bool(data_files(folders))),
+    )
 
 
 def message(text):
@@ -212,9 +272,18 @@ def saved_results(key):
     preset = PRESETS[key]
     append_activity("EXPERIMENT_REPORT_RESULTS", experiment=key)
     if not preset.saved:
-        reason = ("התוצאות של E1 נמצאות בקובץ results/post_training_results.tsv. לחצו על \"הרצת הניסוי\" כדי לחשב אותן שוב, זה לוקח פחות מדקה."
-                  if key == "E1" else "קובצי התוצאות של הניסוי הזה לא נשמרו בפרויקט. לחצו על \"הרצת הניסוי\" כדי ליצור אותם.")
-        return f"### {preset.title}\n{reason}", gr.update(value=[], visible=False), "", gr.update(value=None, visible=False)
+        reason = (
+            'התוצאות של E1 נמצאות בקובץ results/post_training_results.tsv. לחצו על "הרצת הניסוי" כדי לחשב'
+            " אותן שוב, זה לוקח פחות מדקה."
+            if key == "E1"
+            else 'קובצי התוצאות של הניסוי הזה לא נשמרו בפרויקט. לחצו על "הרצת הניסוי" כדי ליצור אותם.'
+        )
+        return (
+            f"### {preset.title}\n{reason}",
+            gr.update(value=[], visible=False),
+            "",
+            gr.update(value=None, visible=False),
+        )
     folders = [RESULTS_DIR / name for name in preset.saved]
     out = RUNS / "ui_saved" / key
     shutil.rmtree(out, ignore_errors=True)
@@ -226,7 +295,13 @@ def run_choices():
     found = []
     for path in RUNS.glob(f"ui_*/{RUN_FILE}"):
         record = json.loads(path.read_text(encoding="utf-8"))
-        found.append((record["started"], f"{record['label']} · {record['started'].replace('T', ' ')[:16]}", path.parent.name))
+        found.append(
+            (
+                record["started"],
+                f"{record['label']} · {record['started'].replace('T', ' ')[:16]}",
+                path.parent.name,
+            )
+        )
     return [(label, name) for _, label, name in sorted(found, reverse=True)]
 
 

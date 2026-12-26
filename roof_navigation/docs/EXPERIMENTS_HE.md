@@ -78,7 +78,7 @@ python experiments.py plot experiments/runs/moss_sweep         # ציור מחד
 ## הערות לדוח
 
 - אימון **בלי** `guide` הוא RL טהור: הסוכן לא רואה את המורה. כך גם `auto_train.py` מאמן.
-- המודלים המצורפים ב־`models/course_policies.json` אומנו ב־`train_policies.py` **עם** הנחיית המורה ועם אתחול Q מההדגמות (`MC_INIT`). צריך לציין את זה כשמציגים אותם.
+- המודלים המצורפים ב־`policies/course_policies.json` אומנו ב־`train_policies.py` **עם** הנחיית המורה ועם אתחול Q מההדגמות (`MC_INIT`). צריך לציין את זה כשמציגים אותם.
 - הזרעים 100–104 משמשים לכוונון. להערכה הסופית כדאי להריץ את ההגדרות שנבחרו על זרעים אחרים (למשל 200–209), כדי לא לכוונן ולבדוק על אותם נתונים.
 - `clock_teacher.json` משווה Q-learning, SARSA, Dyna-Q, Dyna-Q+ ו־Experience Replay עם מופעי שעון אקראיים, תצפית `full/gate/none` ועם/בלי מורה.
 - ההערכה הסופית מפוצלת לקבצים לפי מפה: `final_moss`, `final_fern`, `final_cedar`, ולכל אחד קובץ `_rest` עם שאר השיטות.

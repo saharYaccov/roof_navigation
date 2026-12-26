@@ -1,4 +1,5 @@
 """The experiments page builds the same runs as the configuration files behind the report."""
+
 import tempfile
 import time
 import unittest
@@ -38,7 +39,9 @@ class ReportExperimentTests(unittest.TestCase):
             if preset.kind != presets.POLICIES:
                 with self.subTest(experiment=key):
                     full = forms.check(*forms.build_config(forms.form_values(*presets.preset_config(key))), 4)
-                    demo = forms.check(*forms.build_config(forms.form_values(*presets.preset_config(key, True))), 4)
+                    demo = forms.check(
+                        *forms.build_config(forms.form_values(*presets.preset_config(key, True))), 4
+                    )
                     self.assertLess(demo[0] * demo[1], full[0] * full[1])
 
     def test_run_sizes_show_their_real_values(self):
@@ -51,8 +54,13 @@ class ReportExperimentTests(unittest.TestCase):
                 self.assertNotEqual(full[0].split(":")[1], short[0].split(":")[1])
 
     def test_saved_results_have_the_report_figures(self):
-        expected = {"E2": ["report_sweep"], "E4": ["report_bonus_Cedar_Atrium", "report_bonus_Fern_Gallery", "report_table_size"],
-                    "E5": ["report_bonus_Cedar_Atrium"], "E8": ["report_clock"], "E9F": ["report_curves", "report_gap", "report_speed"]}
+        expected = {
+            "E2": ["report_sweep"],
+            "E4": ["report_bonus_Cedar_Atrium", "report_bonus_Fern_Gallery", "report_table_size"],
+            "E5": ["report_bonus_Cedar_Atrium"],
+            "E8": ["report_clock"],
+            "E9F": ["report_curves", "report_gap", "report_speed"],
+        }
         for key, names in expected.items():
             preset = presets.PRESETS[key]
             folders = [runs.RESULTS_DIR / f for f in preset.figures or preset.saved]
@@ -63,7 +71,9 @@ class ReportExperimentTests(unittest.TestCase):
 class CaptionTests(unittest.TestCase):
     def test_main_figures_come_first_with_their_captions(self):
         items = runs.gallery_items([Path("curves_x.png"), Path("report_clock.png")])
-        self.assertEqual([text for _, text in items], [runs.CAPTIONS["report_clock"], runs.CAPTIONS["curves"]])
+        self.assertEqual(
+            [text for _, text in items], [runs.CAPTIONS["report_clock"], runs.CAPTIONS["curves"]]
+        )
 
 
 class FormTests(unittest.TestCase):
@@ -71,54 +81,89 @@ class FormTests(unittest.TestCase):
         return forms.form_values(presets.STEPS, presets.CUSTOM_CONFIG) | changes
 
     def test_comparison_values_and_seeds(self):
-        _, cfg = forms.build_config(self.form(
-            compare=["alpha", "observe", "guide"], alpha_compare="0.1, 0.5", observe_compare=["none", "full"], seeds="5-7, 9"))
-        self.assertEqual(cfg["sweeps"], {"alpha": [.1, .5], "observe": ["full", "none"], "guide": [False, True]})
+        _, cfg = forms.build_config(
+            self.form(
+                compare=["alpha", "observe", "guide"],
+                alpha_compare="0.1, 0.5",
+                observe_compare=["none", "full"],
+                seeds="5-7, 9",
+            )
+        )
+        self.assertEqual(
+            cfg["sweeps"], {"alpha": [0.1, 0.5], "observe": ["full", "none"], "guide": [False, True]}
+        )
         self.assertEqual(cfg["seeds"], [5, 6, 7, 9])
 
     def test_invalid_forms_explain_the_problem(self):
-        for changes in (dict(buildings=[]), dict(methods=[]), dict(seeds="a"), dict(steps=0), dict(alpha=2), dict(compare=["alpha"], alpha_compare="x"),
-                        dict(compare=["alpha"], alpha_compare="0.1"), dict(compare=["alpha"], alpha_compare=""),
-                        dict(compare=["planning_steps"], planning_steps_compare="1.5, 2"), dict(eval_every=10**9), dict(stair_interval=99),
-                        dict(methods=["Q"], compare=["kappa"]), dict(kind=presets.TIME, compare=["alpha"]),
-                        dict(kind=presets.TIME, random_phase=True)):
+        for changes in (
+            dict(buildings=[]),
+            dict(methods=[]),
+            dict(seeds="a"),
+            dict(steps=0),
+            dict(alpha=2),
+            dict(compare=["alpha"], alpha_compare="x"),
+            dict(compare=["alpha"], alpha_compare="0.1"),
+            dict(compare=["alpha"], alpha_compare=""),
+            dict(compare=["planning_steps"], planning_steps_compare="1.5, 2"),
+            dict(eval_every=10**9),
+            dict(stair_interval=99),
+            dict(methods=["Q"], compare=["kappa"]),
+            dict(kind=presets.TIME, compare=["alpha"]),
+            dict(kind=presets.TIME, random_phase=True),
+        ):
             with self.subTest(changes=changes), self.assertRaises(ValueError):
                 forms.check(*forms.build_config(self.form(**changes)), 2)
 
-
     def test_a_setting_that_is_not_compared_keeps_its_base_value(self):
-        _, cfg = forms.build_config(self.form(alpha=.4, alpha_compare="0.1, 0.5"))
-        self.assertEqual((cfg["sweeps"], cfg["base"]["alpha"]), ({}, .4))
+        _, cfg = forms.build_config(self.form(alpha=0.4, alpha_compare="0.1, 0.5"))
+        self.assertEqual((cfg["sweeps"], cfg["base"]["alpha"]), ({}, 0.4))
 
     def test_timed_training_shows_only_what_it_supports(self):
-        form = forms.for_kind(self.form(kind=presets.TIME, compare=["alpha", "guide"], observe="none", random_phase=True, initial_q=5))
+        form = forms.for_kind(
+            self.form(
+                kind=presets.TIME, compare=["alpha", "guide"], observe="none", random_phase=True, initial_q=5
+            )
+        )
         self.assertEqual(form["compare"], ["guide"])
         forms.check(*forms.build_config(form), 2)
         updates = dict(zip(presets.FORM, forms.field_updates(form)))
-        self.assertEqual([k for k in ("steps", "minutes", "observe", "alpha_compare") if updates[k]["visible"]], ["minutes"])
+        self.assertEqual(
+            [k for k in ("steps", "minutes", "observe", "alpha_compare") if updates[k]["visible"]],
+            ["minutes"],
+        )
         self.assertEqual({k for _, k in updates["compare"]["choices"]}, {"guide", "floor_bonus"})
 
     def test_the_plan_card_tells_what_runs_or_what_to_fix(self):
         card = forms.describe("E2", "full", forms.form_values(*presets.preset_config("E2")))
         self.assertIn("335 הרצות", card)
         self.assertNotIn("שיניתם", card)
-        self.assertIn("שיניתם", forms.describe("E2", "full", forms.form_values(*presets.preset_config("E2")) | {"steps": 9_000}))
+        self.assertIn(
+            "שיניתם",
+            forms.describe("E2", "full", forms.form_values(*presets.preset_config("E2")) | {"steps": 9_000}),
+        )
         self.assertIn("בחרו לפחות מפה אחת", forms.describe(presets.CUSTOM, "full", self.form(buildings=[])))
         for key in presets.PRESETS:
             for size in ("full", "demo"):
-                self.assertNotIn("invalid", forms.describe(key, size, forms.form_values(*presets.preset_config(key, size == "demo"))))
+                self.assertNotIn(
+                    "invalid",
+                    forms.describe(key, size, forms.form_values(*presets.preset_config(key, size == "demo"))),
+                )
 
 
 class RunnerTests(unittest.TestCase):
     def finish(self, runner, seconds=60):
         end = time.monotonic() + seconds
         while runner.running and time.monotonic() < end:
-            time.sleep(.2)
+            time.sleep(0.2)
         self.assertFalse(runner.running)
 
     def test_run_draws_results_and_a_stopped_run_continues(self):
-        cfg = forms.build_config(forms.form_values(presets.STEPS, dict(
-            buildings=["Moss Court"], methods=["Q", "Dyna"], seeds=[1], steps=4000, eval_every=1000)))[1]
+        cfg = forms.build_config(
+            forms.form_values(
+                presets.STEPS,
+                dict(buildings=["Moss Court"], methods=["Q", "Dyna"], seeds=[1], steps=4000, eval_every=1000),
+            )
+        )[1]
         with tempfile.TemporaryDirectory() as root, patch.object(runs, "RUNS", Path(root)):
             runner = runs.Runner()
             runner.start("custom", "test", presets.STEPS, cfg, 2, 2)
@@ -137,8 +182,19 @@ class RunnerTests(unittest.TestCase):
             self.assertEqual(list((runner.folder / "runs").glob("*.json")), [])
 
     def test_timed_run_draws_results(self):
-        cfg = forms.build_config(forms.form_values(presets.TIME, dict(
-            buildings=["Moss Court"], methods=["Dyna"], seeds=[1], floor_bonus=[False, True], total_minutes=.2, eval_every_seconds=1)))[1]
+        cfg = forms.build_config(
+            forms.form_values(
+                presets.TIME,
+                dict(
+                    buildings=["Moss Court"],
+                    methods=["Dyna"],
+                    seeds=[1],
+                    floor_bonus=[False, True],
+                    total_minutes=0.2,
+                    eval_every_seconds=1,
+                ),
+            )
+        )[1]
         with tempfile.TemporaryDirectory() as root, patch.object(runs, "RUNS", Path(root)):
             runner = runs.Runner()
             runner.start("custom", "timed", presets.TIME, cfg, 2, 2)

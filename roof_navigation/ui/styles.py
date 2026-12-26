@@ -1,4 +1,5 @@
 """The style sheets of both pages. The colours of the action filter follow the lines of the behaviour chart."""
+
 from pathlib import Path
 
 from ui.game_behavior import LINE_STYLES
@@ -12,7 +13,10 @@ def action_filter_css():
     for index, (action, _) in enumerate(DIRECTIONS, start=2):
         color, pattern = LINE_STYLES[action]
         style = {"solid": "solid", "dot": "dotted"}.get(pattern, "dashed")
-        rules.append(f"#behavior-filter label:nth-of-type({index}):has(input){{--line-style:{style};--line-color:{color}}}\n")
+        rules.append(
+            "#behavior-filter"
+            f" label:nth-of-type({index}):has(input){{--line-style:{style};--line-color:{color}}}\n"
+        )
     return "".join(rules)
 
 

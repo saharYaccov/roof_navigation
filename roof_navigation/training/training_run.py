@@ -1,4 +1,5 @@
 """Pace real environment actions independently of the Gradio render timer."""
+
 from threading import Event, Lock, Thread
 from time import monotonic
 
@@ -7,18 +8,19 @@ BATCH_STEPS = 100
 MIN_BUDGET = 1000
 MAX_BUDGET = 10_000_000_000_000
 
+
 class TrainingRun:
     def __init__(self, budget):
         self.budget = budget
         self.completed = 0
-        self.elapsed = 0.
+        self.elapsed = 0.0
         self.error = None
         self.lock = Lock()
         self._stop = Event()
         self._thread = None
 
     def start(self, step, on_finish=None):
-        self._thread = Thread(target=self._work, args=(step,on_finish), name="roof-training", daemon=True)
+        self._thread = Thread(target=self._work, args=(step, on_finish), name="roof-training", daemon=True)
         self._thread.start()
 
     @property
@@ -37,7 +39,7 @@ class TrainingRun:
                 # Short batches keep camera snapshots and stop requests responsive.
                 end = min(self.budget, self.completed + BATCH_STEPS)
                 delay = start + end / STEPS_PER_SECOND - monotonic()
-                if self._stop.wait(max(0., delay)):
+                if self._stop.wait(max(0.0, delay)):
                     break
                 with self.lock:
                     while self.completed < end and not self._stop.is_set():

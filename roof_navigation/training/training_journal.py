@@ -1,4 +1,5 @@
 """A stream of gzip members. A model checkpoint commits an exact byte offset."""
+
 import os
 from gzip import compress
 from io import StringIO
@@ -18,16 +19,16 @@ class Journal:
         if size > committed:
             # Keep the interrupted attempt separate from the deterministic resumed trajectory.
             self.file.seek(committed)
-            interrupted = self.path.with_name(self.path.stem+f".interrupted-{uuid4().hex}.gz")
+            interrupted = self.path.with_name(self.path.stem + f".interrupted-{uuid4().hex}.gz")
             with interrupted.open("xb") as archive:
-                copyfileobj(self.file,archive)
+                copyfileobj(self.file, archive)
             self.file.truncate(committed)
             self.file.seek(committed)
         self.buffer = StringIO()
 
     def write(self, text):
         self.buffer.write(text)
-        if self.buffer.tell() >= 256*1024:
+        if self.buffer.tell() >= 256 * 1024:
             self.flush()
 
     def flush(self):

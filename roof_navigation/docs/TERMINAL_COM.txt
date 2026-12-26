@@ -40,7 +40,7 @@ python /Users/shryqb/PycharmProjects/Msc/y1_semester_2/teddy_rf/roof_navigation/
 # Setting
 
 # Open the 2D building heatmap in the default browser
-open building_heatmap.html
+open docs/building_heatmap.html
 
 -----------------------------------------------------------------------------------------------------------------------------
 
@@ -82,4 +82,4 @@ python app.py --open-browser
 # Setting
 
 # Open the 2D building heatmap in the default browser
-start building_heatmap.html
+start docs\building_heatmap.html
