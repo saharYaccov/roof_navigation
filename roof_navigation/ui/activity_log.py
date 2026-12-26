@@ -7,7 +7,8 @@ from datetime import datetime
 from pathlib import Path
 from threading import Lock
 
-ROOT = Path(__file__).resolve().parent
+from paths import ROOT
+
 ACTIVITY_LOG = Path(os.environ.get("SONEXA_ACTIVITY_LOG", ROOT / "experiment_history" / "user_activity.log"))
 _LOCK = Lock()
 

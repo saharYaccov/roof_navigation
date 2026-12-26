@@ -7,16 +7,17 @@ from unittest.mock import patch
 
 import numpy as np
 
-from building import ACTIONS, BUILDINGS, DEFAULT, Rules, State
-from model_catalog import NAMES
-from navigation import key, rollout
-from neural_policy import BUNDLE, HIDDEN, NeuralPolicy, inputs
-from training_metrics import sequential_comparison, weighted_scores, mean_rl_score, score_explanation
+from paths import POLICY_DIR
+from environment.building import ACTIONS, BUILDINGS, DEFAULT, Rules, State
+from agents.model_catalog import NAMES
+from agents.navigation import key, rollout
+from agents.neural_policy import BUNDLE, HIDDEN, NeuralPolicy, inputs
+from training.training_metrics import sequential_comparison, weighted_scores, mean_rl_score, score_explanation
 
 
 class NavigationResultsTests(TestCase):
     def test_network_uses_five_hidden_layers_and_a_legal_frozen_decision(self):
-        record = json.loads((Path(__file__).resolve().parents[1] / BUNDLE).read_bytes())[DEFAULT.name]
+        record = json.loads((POLICY_DIR / BUNDLE).read_bytes())[DEFAULT.name]
         model = NeuralPolicy.from_record(record)
         state = DEFAULT.initial(Rules(), Random(7))
         layers = model.forward(np.asarray(inputs(DEFAULT,state),dtype=np.float32))
@@ -59,9 +60,9 @@ class NavigationResultsTests(TestCase):
         self.assertIsNone(weighted_scores(stats, {})["Q"])
 
     def test_uct_samples_children_and_keeps_the_real_clock_separate(self):
-        from mcts import search, SIMULATIONS
-        from rl_agent import TabularLearner
-        from navigation import frozen_action
+        from agents.mcts import search, SIMULATIONS
+        from agents.rl_agent import TabularLearner
+        from agents.navigation import frozen_action
         world = BUILDINGS["Cedar Atrium"]
         rules = Rules(5,True)
         learner = TabularLearner("MCTS",7,world,rules)

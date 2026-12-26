@@ -5,11 +5,12 @@ from time import perf_counter
 from statistics import mean
 import json
 import orjson
-from building import ACTIONS, COURSE_BUILDINGS as BUILDINGS, Rules, State
-from missions import encode_frames, falls, outcome, OUTCOMES
-from navigation import key,rollout
+from environment.building import ACTIONS, COURSE_BUILDINGS as BUILDINGS, Rules, State
+from environment.missions import encode_frames, falls, outcome, OUTCOMES
+from agents.navigation import key,rollout
 
-from model_catalog import NAMES
+from agents.model_catalog import NAMES
+from paths import POLICY_DIR
 ARCHIVE="course_training_records.zip"
 REPORT="course_report.txt"
 POLICIES="course_policies.json"
@@ -19,11 +20,9 @@ REAL and PLAN are individual backups. EPISODE records give the outcome, elapsed 
 An unfinished training-budget tail is identified as in_progress and has no score.
 """
 def bundled_policies():
-    from pathlib import Path
-    from building import CUBE
-    folder = Path(__file__).resolve().parent
-    project = orjson.loads((folder/POLICIES).read_bytes())
-    project["buildings"][CUBE.name] = orjson.loads((folder/"cube_policies.json").read_bytes())["policy"]
+    from environment.building import CUBE
+    project = orjson.loads((POLICY_DIR/POLICIES).read_bytes())
+    project["buildings"][CUBE.name] = orjson.loads((POLICY_DIR/"cube_policies.json").read_bytes())["policy"]
     return project
 
 state_code=key

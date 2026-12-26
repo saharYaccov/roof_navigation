@@ -1,7 +1,7 @@
 """One experiment in its own process, so the app stays responsive and a run can be stopped.
 
-    python experiment_runner.py <folder>            # train what is missing, then draw
-    python experiment_runner.py <folder> --draw     # tables and figures from what was saved so far
+    python -m training.experiment_runner <folder>            # train what is missing, then draw
+    python -m training.experiment_runner <folder> --draw     # tables and figures from what was saved so far
 
 The folder holds ui_run.json with {"kind": "steps" | "time" | "policies", "config": {...}, "workers": n}.
 """
@@ -20,11 +20,11 @@ def test_policies(out):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    from building import COURSE_BUILDINGS, Rules
-    from mcts import load_project_priors
-    from model_catalog import RL_LABELS
-    from reports import bundled_policies
-    from training_metrics import sequential_comparison
+    from environment.building import COURSE_BUILDINGS, Rules
+    from agents.mcts import load_project_priors
+    from agents.model_catalog import RL_LABELS
+    from training.reports import bundled_policies
+    from training.training_metrics import sequential_comparison
 
     saved = bundled_policies()["buildings"]
     rows = []
@@ -79,7 +79,7 @@ def execute(folder, draw_only=False):
         config.write_text(json.dumps(record["config"], indent=2, ensure_ascii=False), encoding="utf-8")
     if kind == "steps":
         import experiments
-        from experiment_plots import plot_all
+        from training.experiment_plots import plot_all
         if draw_only:
             experiments.write_tables(out)
         else:

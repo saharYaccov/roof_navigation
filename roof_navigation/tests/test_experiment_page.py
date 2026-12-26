@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-import experiment_page as page
+from ui import experiment_page as page
 import experiments
 import timed_training
 from report_figures import draw_report

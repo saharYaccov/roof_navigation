@@ -28,31 +28,31 @@ except ModuleNotFoundError:
     # A computer without the packages: start.py installs them into .venv and opens the app from there.
     import start
     raise SystemExit(start.main(package_missing=True)) from None
-import auto_train
+from training import auto_train
 
-from cube_rules import frame_motion
-from cube_view import cube_board
-from building import CUBE, BUILDINGS, DEFAULT, FLOOR_BONUS, Building, Frame, Rules, MIN_SPAN, MAX_SPAN
-from missions import Attempt, LABELS, OUTCOMES, advance_frame, best_game_runs, outcome, score, last_result, export_history, game_statistics
-from navigation import frozen_policy, frozen_action, rollout
-from mcts import load_project_priors
-from model_catalog import NAMES, SUPERVISED_LABELS
-from neural_policy import NeuralPolicy, load_project_networks
-from training_metrics import convergence_check, sequential_comparison, weighted_scores, explain_run, score_explanation, MAX_WALK_SPEED, WALK_INTERVAL
-from training_journal import Journal
-from notation import course_readout
-from learning_view import ACTION_HE, DIRECTIONS, diagnostics, direction_table, equations, history_plot, comparison_plot
-from game_behavior import LINE_STYLES, behavior_plot
-from reports import bundled_policies, ARCHIVE, REPORT, POLICIES, TRACE_GUIDE, TrainingTrace, fitted_rl, state_code
-from render_3d import draw_scene
-from map_legend import game_legend
-from stage_details import stage_details
-from rl_agent import RL_NAMES, TabularLearner
-from training_run import MIN_BUDGET, MAX_BUDGET, STEPS_PER_SECOND, TrainingRun
-from activity_log import append_activity, read_activity, clear_activity
-import experiment_page
+from environment.cube_rules import frame_motion
+from ui.cube_view import cube_board
+from environment.building import CUBE, BUILDINGS, DEFAULT, FLOOR_BONUS, Building, Frame, Rules, MIN_SPAN, MAX_SPAN
+from environment.missions import Attempt, LABELS, OUTCOMES, advance_frame, best_game_runs, outcome, score, last_result, export_history, game_statistics
+from agents.navigation import frozen_policy, frozen_action, rollout
+from agents.mcts import load_project_priors
+from agents.model_catalog import NAMES, SUPERVISED_LABELS
+from agents.neural_policy import NeuralPolicy, load_project_networks
+from training.training_metrics import convergence_check, sequential_comparison, weighted_scores, explain_run, score_explanation, MAX_WALK_SPEED, WALK_INTERVAL
+from training.training_journal import Journal
+from ui.notation import course_readout
+from ui.learning_view import ACTION_HE, DIRECTIONS, diagnostics, direction_table, equations, history_plot, comparison_plot
+from ui.game_behavior import LINE_STYLES, behavior_plot
+from training.reports import bundled_policies, ARCHIVE, REPORT, POLICIES, TRACE_GUIDE, TrainingTrace, fitted_rl, state_code
+from ui.render_3d import draw_scene
+from ui.map_legend import game_legend
+from ui.stage_details import stage_details
+from agents.rl_agent import RL_NAMES, TabularLearner
+from training.training_run import MIN_BUDGET, MAX_BUDGET, STEPS_PER_SECOND, TrainingRun
+from ui.activity_log import append_activity, read_activity, clear_activity
+from ui import experiment_page
+from paths import RESULTS_DIR, ROOT
 
-ROOT = Path(__file__).resolve().parent
 SAVED = bundled_policies()
 # Older course exports predate the neural model. Preserve their fitted policies.
 if any("Neural" not in profile for profile in SAVED["buildings"].values()):
@@ -824,7 +824,7 @@ def create_app():
             with gr.Column(scale=7,min_width=305):
                 with gr.Group(elem_classes=["game-board"]):
                     scene=gr.Plot(draw_scene(init.frames,0,building=init.building,visual_seed=init.visual_seed),format="png",show_label=False,elem_id="scene")
-                    cube_scene=gr.HTML(visible="hidden",elem_id="cube-scene",js_on_load=(ROOT/"cube_view.js").read_text())
+                    cube_scene=gr.HTML(visible="hidden",elem_id="cube-scene",js_on_load=(ROOT/"ui"/"cube_view.js").read_text())
                     legend=gr.HTML(game_legend(init.building))
                 directions=gr.HTML(direction_table(init))
                 readout=gr.HTML(status(init),elem_id="clockread")
@@ -901,7 +901,7 @@ def create_app():
                     ("תוצאות 11 המודלים בארבע המפות · TSV", "post_training_results.tsv"),
                     ("רשומות האימון המלאות · ZIP של קובצי TXT", ARCHIVE),
                 ):
-                    report_path = ROOT / filename
+                    report_path = RESULTS_DIR / filename
                     if report_path.is_file():
                         gr.DownloadButton(label, value=str(report_path))
             export = gr.Button("הפקת סיכום להרצה הנוכחית")
@@ -1173,7 +1173,7 @@ def create_app():
         focus.input(set_behavior_focus,
                     [session,focus],behavior,api_name=False,show_progress="hidden",concurrency_id="render",concurrency_limit=1)
         download_chart.click(fn=None,inputs=behavior,outputs=[],queue=False,
-                             js=(ROOT/"download_game_chart.js").read_text(encoding="utf-8"))
+                             js=(ROOT/"ui"/"download_game_chart.js").read_text(encoding="utf-8"))
         # Only seek submits the cursor. A queued seek can refer to an earlier, longer route.
         def seek_position(s, requested, selected_budget, az, el, show_heat):
             if s.mode!="replay":

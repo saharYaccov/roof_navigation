@@ -6,11 +6,12 @@ from pathlib import Path
 from time import monotonic
 from uuid import uuid4
 
-from building import CUBE, Frame
-from cube_rules import LAYOUT_VERSION
-from rl_agent import RL_NAMES
+from environment.building import CUBE, Frame
+from environment.cube_rules import LAYOUT_VERSION
+from agents.model_catalog import RL_NAMES
+from paths import ROOT
 
-DB=Path(os.environ.get("SONEXA_HISTORY",Path(__file__).with_name("mission_history.sqlite3")))
+DB=Path(os.environ.get("SONEXA_HISTORY",ROOT / "mission_history.sqlite3"))
 OUTCOMES={"success":2,"destroyed":-2,"step_limit":-2,"abandoned":-2}
 LABELS={"success":"הצלחה","destroyed":"הושמד","step_limit":"מכסת צעדים","abandoned":"הופסקה","running":"במהלך המשימה"}
 

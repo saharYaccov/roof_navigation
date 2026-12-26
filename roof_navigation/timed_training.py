@@ -29,14 +29,14 @@ from pathlib import Path
 from random import Random
 from time import perf_counter
 
-from building import ACTIONS, BUILDINGS, Rules
+from environment.building import ACTIONS, BUILDINGS, Rules
 from experiments import METHODS, greedy_action
-from model_catalog import RL_LABELS
-from navigation import frozen_policy
-from rl_agent import Hyper, TabularLearner
-from training_metrics import reference_steps
+from agents.model_catalog import RL_LABELS
+from agents.navigation import frozen_policy
+from agents.rl_agent import Hyper, TabularLearner
+from training.training_metrics import reference_steps
+from paths import ROOT
 
-ROOT = Path(__file__).resolve().parent
 STOP_RULES = ("success", "optimal", "time")
 CONFIG_FIELDS = {"name", "buildings", "methods", "seeds", "floor_bonus", "guide", "total_minutes",
                  "workers", "eval_every_seconds", "stop_on", "stair_interval", "max_q_states", "memory_gb",

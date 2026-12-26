@@ -6,9 +6,9 @@ from tempfile import TemporaryDirectory
 from unittest import TestCase
 from unittest.mock import patch
 
-from building import COURSE_BUILDINGS, BUILDINGS, WAIT, Rules, State, destination
-from missions import advance_frame, record, score
-from navigation import rollout
+from environment.building import COURSE_BUILDINGS, BUILDINGS, WAIT, Rules, State, destination
+from environment.missions import advance_frame, record, score
+from agents.navigation import rollout
 
 
 def route_to_hazard(world, target):
@@ -36,13 +36,13 @@ def route_to_hazard(world, target):
 class MissionTests(TestCase):
     def test_sidebar_uses_shortest_success_and_its_time(self):
         from app import MODEL_LABELS, Session, rl_game_panel
-        from rl_agent import RL_NAMES
-        from missions import best_game_runs, game_statistics
+        from agents.rl_agent import RL_NAMES
+        from environment.missions import best_game_runs, game_statistics
         world=BUILDINGS["Moss Court"]
         rules=Rules()
         session=Session.new("Q",0,"game",world)
         frames=rollout(world,"BFS",{},rules,7)
-        with TemporaryDirectory() as root, patch("missions.DB",Path(root)/"history.sqlite3"):
+        with TemporaryDirectory() as root, patch("environment.missions.DB",Path(root)/"history.sqlite3"):
             def run(key, steps, seconds, mode="game", result="success", method="Q", schedule=rules):
                 record(key,world,method,mode,7,schedule,result,frames[:steps+1],seconds)
             run("slow",10,8.)
@@ -63,13 +63,13 @@ class MissionTests(TestCase):
             run("search",20,5.,method="DFS")
             self.assertEqual(best_game_runs(world.name,rules),{m:{"Q":(10,7.),"Plus":(12,2.)}.get(m) for m in RL_NAMES})
             self.assertEqual(best_game_runs(world.name,Rules(8,True))["Q"],(3,.3))
-            with patch("missions.monotonic",return_value=10.):
+            with patch("environment.missions.monotonic",return_value=10.):
                 session.start_walking()
-            with patch("missions.monotonic",return_value=12.):
+            with patch("environment.missions.monotonic",return_value=12.):
                 session.advance()
                 self.assertEqual(session.attempt.elapsed(),2.)
                 session.attempt.finish(session,"step_limit",session.frames)
-            with patch("missions.monotonic",return_value=90.):
+            with patch("environment.missions.monotonic",return_value=90.):
                 panel=rl_game_panel(session)
             self.assertIn("2.000",panel)
             self.assertIn("<td>10</td><td>7.000</td>",panel)
@@ -113,7 +113,7 @@ class MissionTests(TestCase):
         import asyncio
         from app import Session, create_app
         from gradio.state_holder import SessionState
-        with TemporaryDirectory() as root, patch("missions.DB",Path(root)/"history.sqlite3"):
+        with TemporaryDirectory() as root, patch("environment.missions.DB",Path(root)/"history.sqlite3"):
             demo=create_app()
             seek=next(fn for fn in demo.fns.values() if fn.fn and fn.fn.__name__=="seek_position")
             cursor=seek.inputs[1]
@@ -213,7 +213,7 @@ class MissionTests(TestCase):
     def test_scores_survive_reopening_and_double_delivery(self):
         world = BUILDINGS["Olympus Citadel"]
         frames = rollout(world, "BFS", {}, Rules(), 7)
-        with TemporaryDirectory() as root, patch("missions.DB", Path(root)/"history.sqlite3"):
+        with TemporaryDirectory() as root, patch("environment.missions.DB", Path(root)/"history.sqlite3"):
             def save(mission, result):
                 record(mission, world, "BFS", "game", 7, Rules(), result, frames, 1.25)
             save("a","running")
@@ -227,10 +227,10 @@ class MissionTests(TestCase):
 
     def test_training_and_replay_never_score_including_old_records(self):
         from io import StringIO
-        from missions import connect, export_history, last_result
+        from environment.missions import connect, export_history, last_result
         world=BUILDINGS["Moss Court"]
         frames=rollout(world,"BFS",{},Rules(),7)
-        with TemporaryDirectory() as root, patch("missions.DB",Path(root)/"history.sqlite3"):
+        with TemporaryDirectory() as root, patch("environment.missions.DB",Path(root)/"history.sqlite3"):
             for mode in ("learn","replay"):
                 for result in ("success","destroyed","step_limit","abandoned"):
                     record(mode+result,world,"Q",mode,7,Rules(),result,frames,1)
@@ -250,7 +250,7 @@ class MissionTests(TestCase):
     def test_live_step_counter_and_policy_handoff(self):
         from app import Session, status
         world=BUILDINGS["Moss Court"]
-        with TemporaryDirectory() as root, patch("missions.DB",Path(root)/"history.sqlite3"):
+        with TemporaryDirectory() as root, patch("environment.missions.DB",Path(root)/"history.sqlite3"):
             training=Session.new("Plus",0,"learn",world)
             for _ in range(world.limit+1):
                 training.advance()
@@ -271,7 +271,7 @@ class MissionTests(TestCase):
     def test_walk_speed_counts_real_actions_and_handles_live_changes(self):
         from app import Session, WALK_SPEEDS, WALK_STEP_NS
         world=BUILDINGS["Moss Court"]
-        with TemporaryDirectory() as root, patch("missions.DB",Path(root)/"history.sqlite3"), patch("app.monotonic_ns") as clock:
+        with TemporaryDirectory() as root, patch("environment.missions.DB",Path(root)/"history.sqlite3"), patch("app.monotonic_ns") as clock:
             for mode in ("game","replay"):
                 for speed in WALK_SPEEDS:
                     with self.subTest(mode=mode,speed=speed):

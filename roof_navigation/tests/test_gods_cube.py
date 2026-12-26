@@ -7,12 +7,12 @@ from tempfile import TemporaryDirectory
 from unittest import TestCase
 from unittest.mock import Mock, patch
 
-from auto_train import DEFAULT_CONFIG, Settings, Training, decode_state, train_all
-from building import CUBE, Frame, Rules, WAIT
-from cube_rules import CubeState, WHITE, YELLOW, frame_motion, paired_tiles, swap_pairs, tile_color, tile_layout, turn
-from missions import advance_frame, outcome
-from navigation import key, rollout
-from training_metrics import measure_run
+from training.auto_train import DEFAULT_CONFIG, Settings, Training, decode_state, train_all
+from environment.building import CUBE, Frame, Rules, WAIT
+from environment.cube_rules import CubeState, WHITE, YELLOW, frame_motion, paired_tiles, swap_pairs, tile_color, tile_layout, turn
+from environment.missions import advance_frame, outcome
+from agents.navigation import key, rollout
+from training.training_metrics import measure_run
 
 
 class GodsCubeTests(TestCase):
@@ -84,8 +84,8 @@ class GodsCubeTests(TestCase):
         self.assertEqual(frame_motion(frame).pairs,swap_pairs(1))
 
     def test_old_cube_records_keep_points_but_do_not_set_current_route_records(self):
-        from missions import best_game_runs, connect, game_statistics, last_result, record, score
-        with TemporaryDirectory() as temp, patch("missions.DB",Path(temp)/"games.sqlite3"):
+        from environment.missions import best_game_runs, connect, game_statistics, last_result, record, score
+        with TemporaryDirectory() as temp, patch("environment.missions.DB",Path(temp)/"games.sqlite3"):
             frames = [Frame(CubeState(CUBE.goal))]
             record("legacy",CUBE,"Q","game",7,Rules(),"success",frames,.1)
             with connect() as db:
@@ -101,8 +101,8 @@ class GodsCubeTests(TestCase):
 
     def test_policy_table_displays_frame_budget_separately_from_probabilities(self):
         from types import SimpleNamespace
-        from learning_view import direction_table
-        from building import DEFAULT
+        from ui.learning_view import direction_table
+        from environment.building import DEFAULT
         frames = [Frame(CubeState(CUBE.start,steps=19)),
                   Frame(CubeState(CUBE.stairs[-1][1],steps=20,roof_budget=10)),
                   Frame(CubeState(CUBE.goal,steps=30,roof_steps=10,roof_budget=10),event="success")]
@@ -149,7 +149,7 @@ class GodsCubeTests(TestCase):
         self.assertEqual(decode_state(key(seed_state)),seed_state)
         b=Training(cfg,json.loads(json.dumps(a.snapshot()))); a.advance(49); b.advance(49)
         self.assertEqual((a.state,a.actions,a.agent.q),(b.state,b.actions,b.agent.q))
-        with TemporaryDirectory() as d, patch("missions.DB",Path(d)/"missions.sqlite3"):
+        with TemporaryDirectory() as d, patch("environment.missions.DB",Path(d)/"missions.sqlite3"):
             for method in ("Forest","Q","Neural","MCTS"):
                 game=Session.new(method,0,"game",CUBE,seed=7)
                 measured=measure_run(CUBE,method,SAVED["buildings"][CUBE.name],Rules(),7,transfer=True)
@@ -165,9 +165,9 @@ class GodsCubeTests(TestCase):
 
     def test_automatic_evaluation_and_all_eleven_scored_games_agree(self):
         from app import Session
-        from model_catalog import NAMES
+        from agents.model_catalog import NAMES
         cfg=replace(Settings.read(DEFAULT_CONFIG),building=CUBE.name,total_steps=130,checkpoint_every=100)
-        with TemporaryDirectory() as temp, patch("missions.DB",Path(temp)/"games.sqlite3"):
+        with TemporaryDirectory() as temp, patch("environment.missions.DB",Path(temp)/"games.sqlite3"):
             trained=train_all(cfg,root=temp)
             report=Path(next(iter(trained.values()))["comparison_file"])
             data=json.loads(report.read_bytes())

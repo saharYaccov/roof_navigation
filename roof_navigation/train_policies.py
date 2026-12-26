@@ -9,18 +9,18 @@ import os
 from zipfile import ZipFile, ZIP_DEFLATED
 import numpy as np
 from sklearn.ensemble import RandomForestClassifier
-from cube_rules import CubeState, LAYOUT_VERSION, PERIOD
-from model_catalog import RL_NAMES, SUPERVISED_LABELS
-from neural_policy import fit_neural
-from building import ACTIONS, CUBE, COURSE_BUILDINGS as BUILDINGS, Rules, State
-from navigation import frozen_policy, features,key
-from reports import ARCHIVE,REPORT,POLICIES,TRACE_GUIDE,TrainingTrace,archive_trace,fitted_rl,write_report
-from rl_agent import TabularLearner,GAMMA
-from training_metrics import convergence_check, sequential_comparison
-from stage_details import stage_details
-from map_legend import legend_items
+from environment.cube_rules import CubeState, LAYOUT_VERSION, PERIOD
+from agents.model_catalog import RL_NAMES, SUPERVISED_LABELS
+from agents.neural_policy import fit_neural
+from environment.building import ACTIONS, CUBE, COURSE_BUILDINGS as BUILDINGS, Rules, State
+from agents.navigation import frozen_policy, features,key
+from training.reports import ARCHIVE,REPORT,POLICIES,TRACE_GUIDE,TrainingTrace,archive_trace,fitted_rl,write_report
+from agents.rl_agent import TabularLearner,GAMMA
+from training.training_metrics import convergence_check, sequential_comparison
+from ui.stage_details import stage_details
+from ui.map_legend import legend_items
+from paths import DOCS_DIR, POLICY_DIR, RESULTS_DIR, ROOT
 
-ROOT=Path(__file__).resolve().parent
 
 def train_rl(method,b,seed,budget,trace):
     agent=TabularLearner(method,seed,b,initial_q=-1/(1-GAMMA))
@@ -77,7 +77,7 @@ def supervised(b,seed):
     clocks=(-5,-3,-1,1,3,5)
     samples=[b.example_state(c,k) for c in chosen for k in clocks]
     # Include decision states on real safe routes across the entire building.
-    from navigation import rollout
+    from agents.navigation import rollout
     for f in rollout(b,'BFS',{},Rules(),seed)[:-1]: samples.append(f.state)
     if b is CUBE:
         top_stair = b.stairs[-1][0]
@@ -125,7 +125,7 @@ def main(seed,steps):
                     result = {True:"PASS", False:"FAIL", None:"NOT RUN"}[row["passed"]]
                     seconds = "NA" if row["seconds"] is None else f"{row['seconds']:.6f}"
                     out.write(f"{name}\t{row['label']}\t{result}\t{row['outcome']}\t{row['steps']}\t{seconds}\n")
-        html=(ROOT/"building_heatmap.html").read_text()
+        html=(DOCS_DIR/"building_heatmap.html").read_text()
         tag='<script type="application/json" id="dataset">'
         i=html.index(tag)+len(tag);j=html.index("</script>",i)
         data={}
@@ -134,7 +134,9 @@ def main(seed,steps):
             data[name]=dict(maps=b.floors,start=b.start,goal=b.goal,stairs=b.stairs,lava=list(b.lava_index),
                             paths=paths,stage=b.stage,details=stage_details(b, Rules()),legend=legend_items(b,replay=True))
         (stage/"building_heatmap.html").write_text(html[:i]+json.dumps(dict(seed=seed,period=10,buildings=data),separators=(",",":"))+html[j:])
-        for name in (ARCHIVE,REPORT,POLICIES,"building_heatmap.html"): (stage/name).replace(ROOT/name)
+        targets = {ARCHIVE:RESULTS_DIR, REPORT:RESULTS_DIR, POLICIES:POLICY_DIR, "building_heatmap.html":DOCS_DIR}
+        for name, folder in targets.items(): (stage/name).replace(folder/name)
+
 def train_cube(seed, steps):
     profile,_ = supervised(CUBE,seed)
     observed = {}
@@ -144,8 +146,8 @@ def train_cube(seed, steps):
             profile[method] = frozen_policy(agent)
             observed[method] = agent.ticks
     summary = sequential_comparison(CUBE,Rules(),seed,{m:(p,"cube training",True) for m,p in profile.items()})
-    from auto_train import publish
-    publish(ROOT/"cube_policies.json",dict(layout=LAYOUT_VERSION,goal=CUBE.goal,seed=seed,steps=steps,trained_steps=observed,
+    from training.auto_train import publish
+    publish(POLICY_DIR/"cube_policies.json",dict(layout=LAYOUT_VERSION,goal=CUBE.goal,seed=seed,steps=steps,trained_steps=observed,
             policy=profile,results=summary["results"]))
 
 

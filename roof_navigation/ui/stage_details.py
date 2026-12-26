@@ -1,5 +1,5 @@
 """English map rules shared by the live game and its standalone replay."""
-from building import FLOOR_BONUS, Building, Rules
+from environment.building import FLOOR_BONUS, Building, Rules
 
 
 def stage_details(world: Building, rules: Rules) -> dict[str, str]:

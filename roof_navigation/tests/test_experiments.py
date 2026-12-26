@@ -4,9 +4,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from building import COURSE_BUILDINGS, Rules, State
+from environment.building import COURSE_BUILDINGS, Rules, State
 from experiments import RunSpec, plan, read_config, run_experiment, train_run
-from rl_agent import ALPHA, GAMMA, DEFAULT_HYPER, Hyper, TabularLearner, epsilon
+from agents.rl_agent import ALPHA, GAMMA, DEFAULT_HYPER, Hyper, TabularLearner, epsilon
 
 MOSS = COURSE_BUILDINGS["Moss Court"]
 
@@ -95,7 +95,7 @@ class ExperimentTests(unittest.TestCase):
                                               steps=400, eval_every=200, base={}, sweeps={"guide": [False, True]})))
             read_config(config)
             out = run_experiment(config, Path(d) / "out", workers=1)
-            from experiment_plots import plot_all
+            from training.experiment_plots import plot_all
             made = plot_all(out)
             self.assertTrue(all(Path(p).exists() for p in made))
             self.assertTrue((out / "summary.csv").read_text().count("\n") == 3)

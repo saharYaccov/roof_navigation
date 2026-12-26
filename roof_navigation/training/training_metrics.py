@@ -4,15 +4,15 @@ from functools import lru_cache
 from random import Random
 from time import perf_counter_ns, sleep
 
-from model_catalog import NAMES, RL_NAMES
-from neural_policy import NeuralPolicy
+from agents.model_catalog import NAMES, RL_NAMES
+from agents.neural_policy import NeuralPolicy
 
 WALK_INTERVAL = .55
 MAX_WALK_SPEED = 1000
 
-from building import Frame, GodsCube, destination, roof_distances
-from missions import advance_frame, outcome
-from navigation import frozen_action, rollout
+from environment.building import Frame, GodsCube, destination, roof_distances
+from environment.missions import advance_frame, outcome
+from agents.navigation import frozen_action, rollout
 
 
 @lru_cache(maxsize=256)
@@ -33,7 +33,7 @@ def convergence_check(agent, seed):
             options = world.actions(state)
             row = agent.q.get(state)
             if agent.method == "MCTS":
-                from mcts import search
+                from agents.mcts import search
                 prior = agent.greedy(state)[0] if row and any(v != agent.initial_q for v in row) else None
                 action = search(world, state, rules, case, prior).action
             else:

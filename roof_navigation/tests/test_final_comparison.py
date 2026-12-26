@@ -8,10 +8,10 @@ from unittest.mock import patch
 from xml.etree import ElementTree as ET
 
 from app import Session, finish_live_comparison, result_table, rl_game_panel, visible_settings
-from auto_train import DEFAULT_CONFIG, Settings, train, train_all
-from building import BUILDINGS, DEFAULT, Rules
-from model_catalog import NAMES
-from missions import record
+from training.auto_train import DEFAULT_CONFIG, Settings, train, train_all
+from environment.building import BUILDINGS, DEFAULT, Rules
+from agents.model_catalog import NAMES
+from environment.missions import record
 
 
 def visible_verdicts(panel):
@@ -32,7 +32,7 @@ class FinalComparisonTests(TestCase):
     def test_every_test_row_matches_actual_game_at_a_nondefault_seed(self):
         cfg = replace(Settings.read(DEFAULT_CONFIG),building="Cedar Atrium",stair_interval=9,
                       random_stairs=True, seed=93,total_steps=250,checkpoint_every=200)
-        with TemporaryDirectory() as folder, patch("missions.DB",Path(folder)/"games.sqlite3"):
+        with TemporaryDirectory() as folder, patch("environment.missions.DB",Path(folder)/"games.sqlite3"):
             progress = []
             def observe(done, total, message):
                 if done == total:
@@ -48,7 +48,7 @@ class FinalComparisonTests(TestCase):
             report = json.loads(path.read_bytes())
             batch = {"id":path.stem, "comparison_file":str(path)}
             ui = Session.new("Q",0,"game",cfg.world,cfg.rules,seed=1)
-            with patch("auto_train.load_for_game",side_effect=AssertionError("Mutable checkpoint used")):
+            with patch("training.auto_train.load_for_game",side_effect=AssertionError("Mutable checkpoint used")):
                 ui.use_completed_batch(batch)
             self.assertTrue(ui.showing_batch(batch))
             another_seed = ui.switch("Q","game",cfg.world,cfg.rules,seed=1)
@@ -98,7 +98,7 @@ class FinalComparisonTests(TestCase):
             self.assertEqual(old_model.read_bytes(),before)
 
     def test_finished_game_without_a_test_and_live_to_game_handoff(self):
-        with TemporaryDirectory() as folder, patch("missions.DB",Path(folder)/"games.sqlite3"), patch("app.LIVE_LOG_ROOT",Path(folder)):
+        with TemporaryDirectory() as folder, patch("environment.missions.DB",Path(folder)/"games.sqlite3"), patch("app.LIVE_LOG_ROOT",Path(folder)):
             game = Session.new("Q",0,"game")
             self.assertEqual(set(visible_verdicts(rl_game_panel(game)).values()),{"—"})
             while game.next_action is not None:

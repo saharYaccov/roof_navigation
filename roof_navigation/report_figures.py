@@ -24,11 +24,11 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.lines import Line2D  # noqa: E402
 
-from building import BUILDINGS  # noqa: E402
-from model_catalog import PLANNERS  # noqa: E402
+from environment.building import BUILDINGS  # noqa: E402
+from agents.model_catalog import PLANNERS  # noqa: E402
+from paths import RESULTS_DIR  # noqa: E402
 
-ROOT = Path(__file__).resolve().parent
-RESULTS = ROOT / "results"
+RESULTS = RESULTS_DIR
 INK, SUB, GRID, GRAY, BLUE, ORANGE = "#191919", "#555555", "#e6e6e6", "#b9b9b9", "#257de0", "#f47230"
 NAMES = {"Q": "Q-learning", "Sarsa": "SARSA", "Dyna": "Dyna-Q", "Plus": "Dyna-Q+", "ReplayQ": "Replay Q",
          "Expected": "Expected SARSA", "Double": "Double Q-learning", "MC": "Monte Carlo"}

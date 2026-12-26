@@ -3,15 +3,15 @@ from tempfile import TemporaryDirectory
 from unittest import TestCase
 from unittest.mock import patch
 
-from building import Frame, State
-from game_behavior import WINDOW, behavior_plot
-from learning_view import DIRECTIONS
+from environment.building import Frame, State
+from ui.game_behavior import WINDOW, behavior_plot
+from ui.learning_view import DIRECTIONS
 
 
 class GameBehaviorTests(TestCase):
     def test_signal_matches_every_recorded_action_at_100x(self):
         from app import Session, WALK_STEP_NS
-        with TemporaryDirectory() as root, patch("missions.DB", Path(root)/"test.sqlite3"), patch("app.monotonic_ns") as clock:
+        with TemporaryDirectory() as root, patch("environment.missions.DB", Path(root)/"test.sqlite3"), patch("app.monotonic_ns") as clock:
             game = Session.new("BFS", 0, "game")
             self.assertFalse(behavior_plot(game).data[0].x)
             clock.return_value = 0

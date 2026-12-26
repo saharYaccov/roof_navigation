@@ -1,7 +1,7 @@
 """Build one replayable board snapshot for the animated cube renderer."""
 import json
 from html import escape
-from cube_rules import frame_motion, tile_color, tile_layout
+from environment.cube_rules import frame_motion, tile_color, tile_layout
 
 
 def cube_board(session, token=None, azimuth=-58, elevation=20, heat=True):

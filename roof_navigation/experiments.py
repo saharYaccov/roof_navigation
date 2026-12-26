@@ -27,13 +27,13 @@ from pathlib import Path
 from random import Random
 from time import perf_counter
 
-from building import ACTIONS, COURSE_BUILDINGS, Rules
-from model_catalog import RL_LABELS, PLANNERS
-from navigation import rollout
-from rl_agent import OBSERVATIONS, Hyper, TabularLearner
-from training_metrics import reference_steps
+from environment.building import ACTIONS, COURSE_BUILDINGS, Rules
+from agents.model_catalog import RL_LABELS, PLANNERS
+from agents.navigation import rollout
+from agents.rl_agent import OBSERVATIONS, Hyper, TabularLearner
+from training.training_metrics import reference_steps
+from paths import ROOT
 
-ROOT = Path(__file__).resolve().parent
 METHODS = tuple(m for m in RL_LABELS if m != "MCTS")
 HYPER_FIELDS = tuple(f.name for f in fields(Hyper))
 RUN_FIELDS = ("guide", "observe", "stair_interval", "random_stairs", "random_phase", "initial_q", "floor_bonus")
@@ -388,11 +388,11 @@ def main():
     if args.command == "run":
         out = run_experiment(args.config, args.out, args.workers)
         if args.plot:
-            from experiment_plots import plot_all
+            from training.experiment_plots import plot_all
             plot_all(out)
     else:
         write_tables(args.folder)
-        from experiment_plots import plot_all
+        from training.experiment_plots import plot_all
         plot_all(args.folder)
 
 

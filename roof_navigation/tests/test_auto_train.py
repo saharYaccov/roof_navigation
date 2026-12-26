@@ -6,15 +6,15 @@ from tempfile import TemporaryDirectory
 from unittest import TestCase
 from unittest.mock import patch
 
-from auto_train import (Settings, DEFAULT_CONFIG, MODELS, exclusive_run, load_for_game,
+from training.auto_train import (Settings, DEFAULT_CONFIG, MODELS, exclusive_run, load_for_game,
                         load_game_models, minimum_success_steps, read_model, train, train_all)
-from training_run import MAX_BUDGET
+from training.training_run import MAX_BUDGET
 
 
 class AutomaticTrainingTests(TestCase):
     def test_batch_gives_each_model_its_target_and_reuses_older_checkpoints(self):
         cfg = replace(Settings.read(DEFAULT_CONFIG), algorithm="Dyna-Q", total_steps=600, checkpoint_every=250)
-        with TemporaryDirectory() as folder, patch("auto_train.ROOT", Path(folder)):
+        with TemporaryDirectory() as folder, patch("training.auto_train.ROOT", Path(folder)):
             from dataclasses import asdict
             config = Path(folder)/"settings.json"
             config.write_text(json.dumps(asdict(cfg)))
@@ -22,7 +22,7 @@ class AutomaticTrainingTests(TestCase):
             train(replace(cfg, algorithm="Dyna-Q+", total_steps=200))
             batch = train_all(cfg)
             report = json.loads(Path(batch["Q-learning"]["comparison_file"]).read_bytes())
-            from model_catalog import NAMES
+            from agents.model_catalog import NAMES
             self.assertEqual([row["method"] for row in report["results"]],list(NAMES))
             for row in report["results"]:
                 if row["passed"] is False:

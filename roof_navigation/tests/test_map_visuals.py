@@ -5,9 +5,10 @@ from unittest import TestCase
 import numpy as np
 from matplotlib.colors import to_rgb
 
-from building import COURSE_BUILDINGS, BUILDINGS, Frame, State
-from map_legend import legend_items
-from render_3d import LAVA_COLORS, TRAP_COLOR, draw_scene, geometry
+from paths import DOCS_DIR
+from environment.building import COURSE_BUILDINGS, BUILDINGS, Frame, State
+from ui.map_legend import legend_items
+from ui.render_3d import LAVA_COLORS, TRAP_COLOR, draw_scene, geometry
 
 
 class MapVisualTests(TestCase):
@@ -31,7 +32,7 @@ class MapVisualTests(TestCase):
             fig.clear()
 
     def test_bundled_replay_has_the_english_key_for_each_map(self):
-        page = (Path(__file__).resolve().parents[1] / "building_heatmap.html").read_text(encoding="utf-8")
+        page = (DOCS_DIR / "building_heatmap.html").read_text(encoding="utf-8")
         data = json.loads(page.split('id="dataset">',1)[1].split("</script>",1)[0])
         for name, world in COURSE_BUILDINGS.items():
             self.assertEqual(data["buildings"][name]["legend"],

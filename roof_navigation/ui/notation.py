@@ -1,8 +1,8 @@
 """Course diagnostics for the actual transition, including stochastic clock changes."""
 from random import Random
-from navigation import rollout
-from building import ACTIONS
-from rl_agent import GAMMA,epsilon
+from agents.navigation import rollout
+from environment.building import ACTIONS
+from agents.rl_agent import GAMMA,epsilon
 
 def course_readout(session,saved=None):
     b=session.building
@@ -39,7 +39,7 @@ def course_readout(session,saved=None):
             hop=b.step(prev.state,a,rules,Random(0))
             r_mean+=prob*hop.reward
             if cube and hop.event=="cube_turn":
-                from cube_rules import turn
+                from environment.cube_rules import turn
                 states=[hop.next_state._replace(cell=turn(hop.entered,r-l),orientation=(prev.state.orientation+r-l)%4,right=r,left=l)
                         for r in range(1,7) for l in range(1,7)]
             elif rules.random_clock and abs(prev.phase)==1:

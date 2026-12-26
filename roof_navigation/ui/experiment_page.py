@@ -28,15 +28,15 @@ import gradio as gr
 
 import experiments
 import timed_training
-from activity_log import append_activity
-from building import COURSE_BUILDINGS, FLOOR_BONUS, MAX_SPAN, MIN_SPAN
-from experiment_runner import RUN_FILE
-from model_catalog import PLANNERS, RL_LABELS
+from ui.activity_log import append_activity
+from environment.building import COURSE_BUILDINGS, FLOOR_BONUS, MAX_SPAN, MIN_SPAN
+from training.experiment_runner import RUN_FILE
+from agents.model_catalog import PLANNERS, RL_LABELS
 from report_figures import draw_report
-from rl_agent import Hyper
+from agents.rl_agent import Hyper
+from paths import RESULTS_DIR, ROOT
 
-ROOT = Path(__file__).resolve().parent
-CONFIGS, RESULTS = ROOT / "experiments", ROOT / "results"
+CONFIGS, RESULTS = ROOT / "experiments", RESULTS_DIR
 RUNS = Path(os.environ.get("SONEXA_EXPERIMENT_RUNS", CONFIGS / "runs"))
 CORES = os.cpu_count() or 2
 STEPS, TIME, POLICIES = "steps", "time", "policies"
@@ -351,7 +351,7 @@ class Runner:
     def _launch(self, *extra):
         self.log = (self.folder / "ui_output.log").open("a" if extra else "w", encoding="utf-8")
         options = dict(start_new_session=True) if os.name != "nt" else dict(creationflags=subprocess.CREATE_NO_WINDOW)
-        self.process = subprocess.Popen([sys.executable, "-u", str(ROOT / "experiment_runner.py"), str(self.folder), *extra],
+        self.process = subprocess.Popen([sys.executable, "-u", "-m", "training.experiment_runner", str(self.folder), *extra],
                                         cwd=ROOT, stdout=self.log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
                                         env=dict(os.environ, PYTHONUTF8="1", MPLBACKEND="Agg"), **options)
 
@@ -500,7 +500,7 @@ def saved_results(key):
     preset = PRESETS[key]
     append_activity("EXPERIMENT_REPORT_RESULTS", experiment=key)
     if not preset.saved:
-        reason = ("התוצאות של E1 נמצאות בקובץ post_training_results.tsv. לחצו על \"הרצת הניסוי\" כדי לחשב אותן שוב, זה לוקח פחות מדקה."
+        reason = ("התוצאות של E1 נמצאות בקובץ results/post_training_results.tsv. לחצו על \"הרצת הניסוי\" כדי לחשב אותן שוב, זה לוקח פחות מדקה."
                   if key == "E1" else "קובצי התוצאות של הניסוי הזה לא נשמרו בפרויקט. לחצו על \"הרצת הניסוי\" כדי ליצור אותם.")
         return f"### {preset.title}\n{reason}", gr.update(value=[], visible=False), "", gr.update(value=None, visible=False)
     folders = [RESULTS / name for name in preset.saved]

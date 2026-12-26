@@ -1,10 +1,10 @@
 """Hebrew telemetry and KaTeX descriptions for actual online updates."""
 from matplotlib.figure import Figure
 
-from building import ACTIONS
-from cube_rules import CubeState
-from model_catalog import PLANNERS
-from rl_agent import ALPHA, GAMMA, KAPPA, PLANNING_STEPS, epsilon
+from environment.building import ACTIONS
+from environment.cube_rules import CubeState
+from agents.model_catalog import PLANNERS
+from agents.rl_agent import ALPHA, GAMMA, KAPPA, PLANNING_STEPS, epsilon
 
 ACTION_HE = ("עלייה", "מזרחה", "צפונה", "דרומה", "מערבה", "ירידה", "המתנה")
 DIRECTIONS = ((2,"↑ למעלה"),(3,"↓ למטה"),(1,"→ ימינה"),(4,"← שמאלה"),
@@ -15,7 +15,7 @@ def number(value):
     return f'<bdi dir="ltr">{value}</bdi>'
 
 
-from mcts import SIMULATIONS, HORIZON, EXPLORATION
+from agents.mcts import SIMULATIONS, HORIZON, EXPLORATION
 
 
 def diagnostics(method, update, episode_reward):
@@ -200,7 +200,7 @@ def direction_table(session):
 
 
 def comparison_plot(runs):
-    from model_catalog import NAMES, RL_NAMES, SUPERVISED_LABELS
+    from agents.model_catalog import NAMES, RL_NAMES, SUPERVISED_LABELS
     fig = Figure(figsize=(11,5.5),dpi=100,layout="constrained")
     axes = fig.subplots(2,2,sharex="col",sharey="row",gridspec_kw={"width_ratios":[3,1]})
     for column, methods in enumerate((RL_NAMES, SUPERVISED_LABELS)):

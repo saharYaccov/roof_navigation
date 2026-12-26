@@ -4,12 +4,12 @@ import unittest
 from dataclasses import asdict
 from random import Random
 
-import auto_train
-from building import COURSE_BUILDINGS, CUBE, FLOOR_BONUS, Rules, State, destination
-from cube_rules import CubeState
+from training import auto_train
+from environment.building import COURSE_BUILDINGS, CUBE, FLOOR_BONUS, Rules, State, destination
+from environment.cube_rules import CubeState
 from experiments import RunSpec, read_config, train_run
-from rl_agent import Hyper
-from stage_details import stage_details
+from agents.rl_agent import Hyper
+from ui.stage_details import stage_details
 
 MOSS = COURSE_BUILDINGS["Moss Court"]
 CEDAR = COURSE_BUILDINGS["Cedar Atrium"]

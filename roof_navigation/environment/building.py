@@ -6,7 +6,7 @@ from functools import cache, lru_cache
 from random import Random
 from typing import NamedTuple
 
-from cube_rules import CubeState, Motion, PERIOD, SIZE, swap_pairs, turn
+from environment.cube_rules import CubeState, Motion, PERIOD, SIZE, swap_pairs, turn
 
 Cell = tuple[int,int,int]
 ACTIONS = ("UP","E","N","S","W","DOWN","WAIT")

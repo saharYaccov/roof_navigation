@@ -16,20 +16,20 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 from time import perf_counter, sleep
 
-from cube_rules import CubeState, LAYOUT_VERSION
-from building import CUBE, BUILDINGS, FLOOR_BONUS, Rules, State, Transition
-from navigation import frozen_policy, key, rollout
-from rl_agent import ALPHA, GAMMA, KAPPA, PLANNING_STEPS, TabularLearner, epsilon
-from training_run import MAX_BUDGET
-from model_catalog import NAMES, RL_LABELS, PLANNERS
-from training_metrics import convergence_check, measure_run, weighted_scores, mean_rl_score, score_explanation, sequential_comparison
-from mcts import EXPLORATION, HORIZON, SIMULATIONS, load_project_priors
-from neural_policy import fit_neural, load_project_networks
-from training_journal import Journal
-from reports import bundled_policies, TrainingTrace, POLICIES
+from environment.cube_rules import CubeState, LAYOUT_VERSION
+from environment.building import CUBE, BUILDINGS, FLOOR_BONUS, Rules, State, Transition
+from agents.navigation import frozen_policy, key, rollout
+from agents.rl_agent import ALPHA, GAMMA, KAPPA, PLANNING_STEPS, TabularLearner, epsilon
+from training.training_run import MAX_BUDGET
+from agents.model_catalog import NAMES, RL_LABELS, PLANNERS
+from training.training_metrics import convergence_check, measure_run, weighted_scores, mean_rl_score, score_explanation, sequential_comparison
+from agents.mcts import EXPLORATION, HORIZON, SIMULATIONS, load_project_priors
+from agents.neural_policy import fit_neural, load_project_networks
+from training.training_journal import Journal
+from training.reports import bundled_policies, TrainingTrace, POLICIES
+from paths import ROOT
 from uuid import uuid4
 
-ROOT = Path(__file__).resolve().parent
 DEFAULT_CONFIG = ROOT / "auto_train.json"
 MODELS = {label: method for method, label in RL_LABELS.items()}
 MAX_SPEED = 2_000_000

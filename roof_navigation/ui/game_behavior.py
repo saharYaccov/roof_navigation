@@ -1,10 +1,10 @@
 """Rolling action frequencies for one scored game's recorded transitions."""
 import plotly.graph_objects as go
 
-from building import ACTIONS
-from learning_view import ACTION_HE, DIRECTIONS
-from missions import LABELS
-from model_catalog import NAMES
+from environment.building import ACTIONS
+from ui.learning_view import ACTION_HE, DIRECTIONS
+from environment.missions import LABELS
+from agents.model_catalog import NAMES
 
 
 WINDOW = 20

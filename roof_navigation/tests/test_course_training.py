@@ -8,12 +8,12 @@ from tempfile import TemporaryDirectory
 from unittest import TestCase
 from unittest.mock import patch
 
-from auto_train import Settings, DEFAULT_CONFIG, train, read_model
-from building import DEFAULT, Rules, Transition
-from learning_view import comparison_plot
-from model_catalog import NAMES
-from rl_agent import ALPHA, GAMMA, TabularLearner, epsilon
-from training_metrics import convergence_check, measure_run, weighted_scores
+from training.auto_train import Settings, DEFAULT_CONFIG, train, read_model
+from environment.building import DEFAULT, Rules, Transition
+from ui.learning_view import comparison_plot
+from agents.model_catalog import NAMES
+from agents.rl_agent import ALPHA, GAMMA, TabularLearner, epsilon
+from training.training_metrics import convergence_check, measure_run, weighted_scores
 
 
 class CourseTrainingTests(TestCase):
@@ -68,7 +68,7 @@ class CourseTrainingTests(TestCase):
             committed=file.stat().st_size
             with file.open("ab") as stream:
                 stream.write(b"uncommitted tail")
-            with patch("auto_train.convergence_check",return_value=(True,[{"seed":cfg.seed}])):
+            with patch("training.auto_train.convergence_check",return_value=(True,[{"seed":cfg.seed}])):
                 result=train(replace(cfg,total_steps=1000),root)
             saved=read_model(cfg,root)
             self.assertTrue(saved["converged"])
@@ -86,7 +86,7 @@ class CourseTrainingTests(TestCase):
     def test_policy_validation_and_time_series(self):
         agent=TabularLearner("Q",rules=Rules())
         self.assertFalse(convergence_check(agent,7)[0])
-        from navigation import rollout, key
+        from agents.navigation import rollout, key
         oracle=rollout(DEFAULT,"BFS",{},Rules(),7)
         for prev,nxt in zip(oracle,oracle[1:]):
             agent.q[prev.state][nxt.action]=2
