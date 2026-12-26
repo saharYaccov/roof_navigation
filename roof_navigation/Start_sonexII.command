@@ -1,10 +1,8 @@
 #!/bin/zsh
-set -u
+# Double-click to install what is missing and open the app.
 cd -- "${0:A:h}" || exit 1
-for interpreter in "./.venv/bin/python" "$HOME/PycharmProjects/.venv/bin/python3" "python3"; do
-    if "$interpreter" -c 'from importlib.metadata import version; assert version("gradio").split(".")[0] == "6"; import matplotlib' >/dev/null 2>&1; then
-        exec "$interpreter" -B app.py --open-browser
-    fi
-done
-echo 'Install the dependencies described in RUN_HE.txt, then run this launcher again.'
-exit 1
+if ! command -v python3 >/dev/null; then
+    echo 'Install Python 3.13 from https://www.python.org/downloads/ and run this launcher again.'
+    exit 1
+fi
+exec python3 start.py "$@"

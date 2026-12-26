@@ -4,27 +4,23 @@
 
 ![sonexaII navigating the multi-floor building](sonexII_preview.gif)
 
-## הפעלה ב-macOS / Linux
+## הפעלה
 
-נדרשים Python 3.10 ומעלה ו־Git.
+בלי התקנה: [ההדגמה ב־Hugging Face](https://huggingface.co/spaces/sahar-yaccov/roof-navigation).
+
+על המחשב נדרש **Python 3.11 עד 3.14** (מומלץ [3.13](https://www.python.org/downloads/)). החבילות עוד לא תומכות ב־3.15. פותחים מסוף בתיקייה הזו ומריצים:
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python app.py --open-browser
+python3 start.py    # macOS / Linux
 ```
-
-אפשר גם ללחוץ פעמיים על `Start_sonexII.command` ב־macOS. השאירו את המסוף פתוח בזמן השימוש ולחצו `Ctrl+C` כדי לעצור.
-
-## הפעלה ב-Windows
 
 ```powershell
-py -3 -m venv .venv
-.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python app.py --open-browser
+py start.py         # Windows
 ```
+
+בפעם הראשונה `start.py` יוצר סביבה בתיקייה `.venv`, מתקין את `requirements.txt` (דרוש אינטרנט, כמה דקות) ופותח את הדפדפן. בפעמים הבאות האפליקציה נפתחת מיד. אפשר גם בלחיצה כפולה: `Start_sonexII.bat` ב־Windows, `Start_sonexII.command` ב־macOS. אם macOS חוסם את הקובץ, הריצו את הפקודה מהמסוף. השאירו את המסוף פתוח בזמן השימוש ולחצו `Ctrl+C` כדי לעצור.
+
+התקנה ידנית: `python -m venv .venv`, הפעלת הסביבה (`source .venv/bin/activate` או `.venv\Scripts\Activate.ps1`), `python -m pip install -r requirements.txt` ואז `python app.py --open-browser`.
 
 ## אימון ושמירת נתונים
 
@@ -40,16 +36,38 @@ python train_policies.py --seed 7 --steps 80000
 python auto_train.py --all-models auto_train.json
 ```
 
+**עמוד הניסויים.** בראש האפליקציה יש קישור **ניסויים**. בעמוד הזה בוחרים אחד מניסויי הדוח (E1 עד E9) או ניסוי חופשי, מריצים, ומקבלים את אותם גרפים וטבלאות. "הצגת תוצאות שמורות" מציירת את גרפי הדוח מהתוצאות השמורות, בלי אימון. ההסבר המלא ב־[docs/EXPERIMENTS_HE.md](docs/EXPERIMENTS_HE.md#עמוד-הניסויים-בממשק).
+
 **אימון לפי זמן.** כדי לאמן כמה מודלים במקביל עד שהם מגיעים לגג או עד שנגמר הזמן, ולשמור טבלאות וגרפים לדוח: `python timed_training.py run experiments/timed_2h.json`. ההסבר המלא ב־[docs/TIMED_TRAINING_HE.md](docs/TIMED_TRAINING_HE.md). תוצאות שלוש ההרצות נמצאות ב־`results/timed_training/`, והסיכום והתובנות ב־[INSIGHTS.md](INSIGHTS.md).
 
 **פרס על עלייה בקומה.** תיבת הסימון "פרס קטן על עלייה בקומה" בממשק מוסיפה ‎+5 לתגמול על כל קומה שהסוכן עולה, ומורידה 5 על כל קומה שהוא יורד או נופל. כך עלייה וירידה חוזרות לא מרוויחות כלום. ההגדרה חלה על אימון בזמן אמת ועל האימון האוטומטי. בקובץ JSON של `auto_train.py` מפעילים אותה עם `"floor_bonus": true`. מודלים שאומנו עם הפרס נשמרים בנפרד. ניסוי השוואה: `python experiments.py run experiments/floor_bonus.json --plot`.
 
 תוצאות אימון, יומנים והיסטוריית המשחק נשמרים מקומית ונוצרים בעת הצורך תחת `auto_runs/`, `experiment_history/` וקובץ SQLite. הם אינם חלק מהגרסה הנקייה. קובצי המדיניות המצורפים מאפשרים לפתוח את ההדגמה מיד, בלי להעלות את יומני האימון והמודלים הזמניים.
 
+## שחזור תוצאות הדוח
+
+הדרך הקלה היא עמוד הניסויים באפליקציה. אפשר גם מהמסוף, כשהסביבה `.venv` פעילה (`source .venv/bin/activate` או `.venv\Scripts\activate`):
+
+| ניסוי | פקודה |
+| --- | --- |
+| כל גרפי הדוח, מהתוצאות השמורות ובלי אימון | `python report_figures.py` |
+| E1 מדיניות מוכנה | בעמוד הניסויים |
+| E2 סריקת היפר־פרמטרים | `python experiments.py run experiments/moss_sweep.json --plot` |
+| E3 תקציב קטן | `python experiments.py run experiments/floor_bonus.json --plot` |
+| E4 לפי זמן, שלוש מפות | `python timed_training.py run experiments/timed_2h.json` |
+| E5, E6, E7 לפי זמן, Cedar | `python timed_training.py run experiments/timed_cedar_seeds.json`, ובאותה צורה `timed_cedar_rest`, `timed_cedar_plus_k0` |
+| E8 שעון ומורה | `python experiments.py run experiments/clock_teacher.json --plot` |
+| E9 הערכה סופית | `python experiments.py run experiments/final_moss.json --plot`, ובאותה צורה `final_moss_rest`, `final_fern`, `final_fern_rest`, `final_cedar`, `final_cedar_rest` |
+
+בדיקות: `python -m unittest discover -s tests`
+
 ## מבנה
 
+- `start.py` — התקנה והפעלה.
 - `app.py` — ממשק Gradio.
 - `building.py`, `missions.py`, `navigation.py` — מפות, משחק ומשימות.
+- `experiment_page.py`, `experiment_runner.py`, `report_figures.py` — עמוד הניסויים, הרצת ניסוי בתהליך נפרד וגרפי הדוח.
+- `experiments.py`, `timed_training.py` — ניסויים לפי צעדים ולפי זמן.
 - `rl_agent.py`, `auto_train.py`, `train_policies.py` — מודלים ואימון.
 - `course_policies.json`, `cube_policies.json` וקובצי המדיניות האחרים — מדיניות לדוגמה.
 - `tests/` — בדיקות הפרויקט.

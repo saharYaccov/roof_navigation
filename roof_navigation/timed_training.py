@@ -273,13 +273,13 @@ def output_folder(parent, name):
     return out
 
 
-def run(config_path, dry_run=False, workers=None):
+def run(config_path, dry_run=False, workers=None, out=None):
     cfg = read_config(config_path)
     if workers:
         cfg["workers"] = workers
     jobs, workers, waves = plan(cfg)
     name = cfg.get("name") or Path(config_path).stem
-    out = output_folder(ROOT / "experiments" / "timed_runs", name)
+    out = Path(out) if out else output_folder(ROOT / "experiments" / "timed_runs", name)
     print(f"{len(jobs)} models, {workers} in parallel, {waves} wave(s). Each model trains up to "
           f"{jobs[0].seconds / 60:.1f} minutes. Total about {cfg['total_minutes']} minutes. "
           f"Table limit {jobs[0].max_q_states:,} states per model (memory_gb={cfg['memory_gb']}). Output: {out}")

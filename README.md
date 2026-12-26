@@ -8,17 +8,14 @@ A 3D navigation simulator and reinforcement learning project. sonexaII explores 
 
 ## Run locally
 
-See [`roof_navigation/README.md`](roof_navigation/README.md) for setup and gameplay instructions. Quick start on macOS or Linux:
+Python 3.11 to 3.14 is required (3.13 recommended; the pinned packages do not support 3.15 yet).
 
 ```bash
 cd roof_navigation
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python app.py --open-browser
+python3 start.py    # Windows: py start.py
 ```
 
-On Windows, create and activate the environment with `py -3 -m venv .venv` and `.venv\\Scripts\\Activate.ps1`, then install the same requirements and run `python app.py --open-browser`.
+The first run creates `.venv`, installs `requirements.txt` and opens the browser. Later runs open the app at once. See [`roof_navigation/README.md`](roof_navigation/README.md) for manual setup and gameplay instructions.
 
 Training outputs and local game history are generated at runtime and are intentionally excluded from the source repository. The demonstration policy files are included.
 
