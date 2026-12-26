@@ -1,8 +1,18 @@
 """English labels for the colors visible in the live map and standalone replay."""
 from html import escape
 
-from ui.render_3d import (AGENT, AGENT_NAME, FLAG_GREEN, FLOOR_COLORS, LAVA_COLORS,
-                       STAIR_RED, TRAIL, TRAP_COLOR, VISITS, WALK)
+from ui.render_3d import (
+    AGENT,
+    AGENT_NAME,
+    FLAG_GREEN,
+    FLOOR_COLORS,
+    LAVA_COLORS,
+    STAIR_RED,
+    TRAIL,
+    TRAP_COLOR,
+    VISITS,
+    WALK,
+)
 
 
 def legend_items(world, *, replay=False):

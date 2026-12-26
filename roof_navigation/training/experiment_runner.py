@@ -20,9 +20,10 @@ def test_policies(out):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    from environment.building import COURSE_BUILDINGS, Rules
+
     from agents.mcts import load_project_priors
     from agents.model_catalog import RL_LABELS
+    from environment.building import COURSE_BUILDINGS, Rules
     from training.reports import bundled_policies
     from training.training_metrics import sequential_comparison
 

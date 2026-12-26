@@ -7,11 +7,13 @@ from unittest import TestCase
 from unittest.mock import patch
 from xml.etree import ElementTree as ET
 
-from app import Session, finish_live_comparison, result_table, rl_game_panel, visible_settings
-from training.auto_train import DEFAULT_CONFIG, Settings, train, train_all
-from environment.building import BUILDINGS, DEFAULT, Rules
 from agents.model_catalog import NAMES
+from environment.building import DEFAULT, Rules
 from environment.missions import record
+from training.auto_train import DEFAULT_CONFIG, Settings, train, train_all
+from ui.automatic_training import finish_live_comparison, visible_settings
+from ui.result_panels import result_table, rl_game_panel
+from ui.session import Session
 
 
 def visible_verdicts(panel):
@@ -98,7 +100,7 @@ class FinalComparisonTests(TestCase):
             self.assertEqual(old_model.read_bytes(),before)
 
     def test_finished_game_without_a_test_and_live_to_game_handoff(self):
-        with TemporaryDirectory() as folder, patch("environment.missions.DB",Path(folder)/"games.sqlite3"), patch("app.LIVE_LOG_ROOT",Path(folder)):
+        with TemporaryDirectory() as folder, patch("environment.missions.DB",Path(folder)/"games.sqlite3"), patch("ui.session.LIVE_LOG_ROOT",Path(folder)):
             game = Session.new("Q",0,"game")
             self.assertEqual(set(visible_verdicts(rl_game_panel(game)).values()),{"—"})
             while game.next_action is not None:

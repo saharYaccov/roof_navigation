@@ -1,13 +1,23 @@
 """Resume must reproduce the uninterrupted experiment, including Dyna planning."""
-from dataclasses import replace
 import json
+from dataclasses import replace
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 from unittest.mock import patch
 
-from training.auto_train import (Settings, DEFAULT_CONFIG, MODELS, exclusive_run, load_for_game,
-                        load_game_models, minimum_success_steps, read_model, train, train_all)
+from training.auto_train import (
+    DEFAULT_CONFIG,
+    MODELS,
+    Settings,
+    exclusive_run,
+    load_for_game,
+    load_game_models,
+    minimum_success_steps,
+    read_model,
+    train,
+    train_all,
+)
 from training.training_run import MAX_BUDGET
 
 

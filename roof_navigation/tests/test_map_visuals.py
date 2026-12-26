@@ -1,12 +1,11 @@
 import json
-from pathlib import Path
 from unittest import TestCase
 
 import numpy as np
 from matplotlib.colors import to_rgb
 
+from environment.building import BUILDINGS, COURSE_BUILDINGS, Frame, State
 from paths import DOCS_DIR
-from environment.building import COURSE_BUILDINGS, BUILDINGS, Frame, State
 from ui.map_legend import legend_items
 from ui.render_3d import LAVA_COLORS, TRAP_COLOR, draw_scene, geometry
 

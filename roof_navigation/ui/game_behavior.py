@@ -1,11 +1,10 @@
 """Rolling action frequencies for one scored game's recorded transitions."""
 import plotly.graph_objects as go
 
-from environment.building import ACTIONS
-from ui.learning_view import ACTION_HE, DIRECTIONS
-from environment.missions import LABELS
 from agents.model_catalog import NAMES
-
+from environment.building import ACTIONS
+from environment.missions import LABELS
+from ui.learning_view import ACTION_HE, DIRECTIONS
 
 WINDOW = 20
 # Indexed by the environment's action ID, independently of legend order.

@@ -4,7 +4,7 @@ from math import log, sqrt
 from random import Random
 from typing import NamedTuple
 
-from environment.building import ACTIONS, destination, roof_distances, GodsCube
+from environment.building import ACTIONS, GodsCube, destination, roof_distances
 
 SIMULATIONS = 24
 HORIZON = 10
@@ -85,6 +85,7 @@ def search(world, state, rules, seed, prior=None):
 
 def load_project_priors():
     import orjson
+
     from paths import POLICY_DIR
     records = orjson.loads((POLICY_DIR / "mcts_policies.json").read_bytes())
     return {name:record["policy"] for name,record in records.items()}

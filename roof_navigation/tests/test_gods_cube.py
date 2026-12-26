@@ -1,17 +1,33 @@
 """Physical permutations, budget boundaries and the integrated scored/training paths."""
-from dataclasses import replace
 import json
+from dataclasses import replace
 from pathlib import Path
 from random import Random
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 from unittest.mock import Mock, patch
 
-from training.auto_train import DEFAULT_CONFIG, Settings, Training, decode_state, train_all
-from environment.building import CUBE, Frame, Rules, WAIT
-from environment.cube_rules import CubeState, WHITE, YELLOW, frame_motion, paired_tiles, swap_pairs, tile_color, tile_layout, turn
-from environment.missions import advance_frame, outcome
 from agents.navigation import key, rollout
+from environment.building import CUBE, WAIT, Frame, Rules
+from environment.cube_rules import (
+    WHITE,
+    YELLOW,
+    CubeState,
+    frame_motion,
+    paired_tiles,
+    swap_pairs,
+    tile_color,
+    tile_layout,
+    turn,
+)
+from environment.missions import advance_frame, outcome
+from training.auto_train import (
+    DEFAULT_CONFIG,
+    Settings,
+    Training,
+    decode_state,
+    train_all,
+)
 from training.training_metrics import measure_run
 
 
@@ -84,7 +100,14 @@ class GodsCubeTests(TestCase):
         self.assertEqual(frame_motion(frame).pairs,swap_pairs(1))
 
     def test_old_cube_records_keep_points_but_do_not_set_current_route_records(self):
-        from environment.missions import best_game_runs, connect, game_statistics, last_result, record, score
+        from environment.missions import (
+            best_game_runs,
+            connect,
+            game_statistics,
+            last_result,
+            record,
+            score,
+        )
         with TemporaryDirectory() as temp, patch("environment.missions.DB",Path(temp)/"games.sqlite3"):
             frames = [Frame(CubeState(CUBE.goal))]
             record("legacy",CUBE,"Q","game",7,Rules(),"success",frames,.1)
@@ -101,8 +124,9 @@ class GodsCubeTests(TestCase):
 
     def test_policy_table_displays_frame_budget_separately_from_probabilities(self):
         from types import SimpleNamespace
-        from ui.learning_view import direction_table
+
         from environment.building import DEFAULT
+        from ui.learning_view import direction_table
         frames = [Frame(CubeState(CUBE.start,steps=19)),
                   Frame(CubeState(CUBE.stairs[-1][1],steps=20,roof_budget=10)),
                   Frame(CubeState(CUBE.goal,steps=30,roof_steps=10,roof_budget=10),event="success")]
@@ -142,7 +166,7 @@ class GodsCubeTests(TestCase):
         self.assertFalse(CUBE.actions(lost.next_state))
 
     def test_train_resume_and_real_game_match_the_frozen_policy_run(self):
-        from app import Session, SAVED
+        from ui.session import SAVED, Session
         cfg=replace(Settings.read(DEFAULT_CONFIG),building=CUBE.name,algorithm="Dyna-Q+",total_steps=78)
         a=Training(cfg); a.advance(29)
         seed_state=a.state
@@ -164,8 +188,8 @@ class GodsCubeTests(TestCase):
             self.assertLessEqual(route[-1].state.roof_steps,route[-1].state.roof_budget)
 
     def test_automatic_evaluation_and_all_eleven_scored_games_agree(self):
-        from app import Session
         from agents.model_catalog import NAMES
+        from ui.session import Session
         cfg=replace(Settings.read(DEFAULT_CONFIG),building=CUBE.name,total_steps=130,checkpoint_every=100)
         with TemporaryDirectory() as temp, patch("environment.missions.DB",Path(temp)/"games.sqlite3"):
             trained=train_all(cfg,root=temp)

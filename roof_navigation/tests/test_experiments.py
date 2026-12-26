@@ -4,9 +4,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from agents.rl_agent import ALPHA, DEFAULT_HYPER, GAMMA, Hyper, TabularLearner, epsilon
 from environment.building import COURSE_BUILDINGS, Rules, State
 from experiments import RunSpec, plan, read_config, run_experiment, train_run
-from agents.rl_agent import ALPHA, GAMMA, DEFAULT_HYPER, Hyper, TabularLearner, epsilon
 
 MOSS = COURSE_BUILDINGS["Moss Court"]
 

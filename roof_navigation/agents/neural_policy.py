@@ -1,14 +1,13 @@
 """Supervised, seven-action navigation policy. The route teacher is used only during fitting."""
 from dataclasses import dataclass
-from pathlib import Path
 from random import Random
 
 import numpy as np
 import orjson
 
-from paths import POLICY_DIR
-from environment.building import ACTIONS, Rules, State, destination
+from environment.building import ACTIONS, destination
 from environment.cube_rules import CubeState
+from paths import POLICY_DIR
 
 HIDDEN = (48, 40, 32, 24, 20)
 BUNDLE = "neural_policies.json"

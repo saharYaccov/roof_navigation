@@ -6,9 +6,9 @@ from pathlib import Path
 from time import monotonic
 from uuid import uuid4
 
+from agents.model_catalog import RL_NAMES
 from environment.building import CUBE, Frame
 from environment.cube_rules import LAYOUT_VERSION
-from agents.model_catalog import RL_NAMES
 from paths import ROOT
 
 DB=Path(os.environ.get("SONEXA_HISTORY",ROOT / "mission_history.sqlite3"))

@@ -2,33 +2,41 @@
 from __future__ import annotations
 
 import argparse
-from contextlib import contextmanager
-from dataclasses import asdict, dataclass, replace
 import json
+import multiprocessing
 import os
 import sqlite3
-from shutil import copy2
-import multiprocessing
-from concurrent.futures import ProcessPoolExecutor, wait, FIRST_COMPLETED
-from queue import Empty
-import orjson
+from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, wait
+from contextlib import contextmanager
+from dataclasses import asdict, dataclass, replace
 from pathlib import Path
+from queue import Empty
+from shutil import copy2
 from tempfile import NamedTemporaryFile
 from time import perf_counter, sleep
-
-from environment.cube_rules import CubeState, LAYOUT_VERSION
-from environment.building import CUBE, BUILDINGS, FLOOR_BONUS, Rules, State, Transition
-from agents.navigation import frozen_policy, key, rollout
-from agents.rl_agent import ALPHA, GAMMA, KAPPA, PLANNING_STEPS, TabularLearner, epsilon
-from training.training_run import MAX_BUDGET
-from agents.model_catalog import NAMES, RL_LABELS, PLANNERS
-from training.training_metrics import convergence_check, measure_run, weighted_scores, mean_rl_score, score_explanation, sequential_comparison
-from agents.mcts import EXPLORATION, HORIZON, SIMULATIONS, load_project_priors
-from agents.neural_policy import fit_neural, load_project_networks
-from training.training_journal import Journal
-from training.reports import bundled_policies, TrainingTrace, POLICIES
-from paths import ROOT
 from uuid import uuid4
+
+import orjson
+
+from agents.mcts import EXPLORATION, HORIZON, SIMULATIONS, load_project_priors
+from agents.model_catalog import NAMES, PLANNERS, RL_LABELS
+from agents.navigation import frozen_policy, key, rollout
+from agents.neural_policy import fit_neural, load_project_networks
+from agents.rl_agent import ALPHA, GAMMA, KAPPA, PLANNING_STEPS, TabularLearner, epsilon
+from environment.building import BUILDINGS, CUBE, FLOOR_BONUS, Rules, State, Transition
+from environment.cube_rules import LAYOUT_VERSION, CubeState
+from paths import ROOT
+from training.reports import TrainingTrace, bundled_policies
+from training.training_journal import Journal
+from training.training_metrics import (
+    convergence_check,
+    mean_rl_score,
+    measure_run,
+    score_explanation,
+    sequential_comparison,
+    weighted_scores,
+)
+from training.training_run import MAX_BUDGET
 
 DEFAULT_CONFIG = ROOT / "auto_train.json"
 MODELS = {label: method for method, label in RL_LABELS.items()}

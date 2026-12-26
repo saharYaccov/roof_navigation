@@ -1,10 +1,9 @@
 """Hebrew telemetry and KaTeX descriptions for actual online updates."""
 from matplotlib.figure import Figure
 
-from environment.building import ACTIONS
-from environment.cube_rules import CubeState
 from agents.model_catalog import PLANNERS
 from agents.rl_agent import ALPHA, GAMMA, KAPPA, PLANNING_STEPS, epsilon
+from environment.cube_rules import CubeState
 
 ACTION_HE = ("עלייה", "מזרחה", "צפונה", "דרומה", "מערבה", "ירידה", "המתנה")
 DIRECTIONS = ((2,"↑ למעלה"),(3,"↓ למטה"),(1,"→ ימינה"),(4,"← שמאלה"),
@@ -15,7 +14,7 @@ def number(value):
     return f'<bdi dir="ltr">{value}</bdi>'
 
 
-from agents.mcts import SIMULATIONS, HORIZON, EXPLORATION
+from agents.mcts import EXPLORATION, HORIZON, SIMULATIONS
 
 
 def diagnostics(method, update, episode_reward):

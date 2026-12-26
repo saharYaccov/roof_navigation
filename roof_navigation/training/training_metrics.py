@@ -10,9 +10,9 @@ from agents.neural_policy import NeuralPolicy
 WALK_INTERVAL = .55
 MAX_WALK_SPEED = 1000
 
+from agents.navigation import frozen_action, rollout
 from environment.building import Frame, GodsCube, destination, roof_distances
 from environment.missions import advance_frame, outcome
-from agents.navigation import frozen_action, rollout
 
 
 @lru_cache(maxsize=256)

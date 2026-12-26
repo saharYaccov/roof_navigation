@@ -1,18 +1,22 @@
 """Policy compatibility, independent post-training tests and scoring of the displayed outcome."""
 import json
-from pathlib import Path
 from random import Random
 from unittest import TestCase
 from unittest.mock import patch
 
 import numpy as np
 
-from paths import POLICY_DIR
-from environment.building import ACTIONS, BUILDINGS, DEFAULT, Rules, State
 from agents.model_catalog import NAMES
 from agents.navigation import key, rollout
 from agents.neural_policy import BUNDLE, HIDDEN, NeuralPolicy, inputs
-from training.training_metrics import sequential_comparison, weighted_scores, mean_rl_score, score_explanation
+from environment.building import ACTIONS, BUILDINGS, DEFAULT, Rules, State
+from paths import POLICY_DIR
+from training.training_metrics import (
+    mean_rl_score,
+    score_explanation,
+    sequential_comparison,
+    weighted_scores,
+)
 
 
 class NavigationResultsTests(TestCase):
@@ -60,9 +64,9 @@ class NavigationResultsTests(TestCase):
         self.assertIsNone(weighted_scores(stats, {})["Q"])
 
     def test_uct_samples_children_and_keeps_the_real_clock_separate(self):
-        from agents.mcts import search, SIMULATIONS
-        from agents.rl_agent import TabularLearner
+        from agents.mcts import SIMULATIONS, search
         from agents.navigation import frozen_action
+        from agents.rl_agent import TabularLearner
         world = BUILDINGS["Cedar Atrium"]
         rules = Rules(5,True)
         learner = TabularLearner("MCTS",7,world,rules)

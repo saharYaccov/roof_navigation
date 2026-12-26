@@ -24,8 +24,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.lines import Line2D  # noqa: E402
 
-from environment.building import BUILDINGS  # noqa: E402
 from agents.model_catalog import PLANNERS  # noqa: E402
+from environment.building import BUILDINGS  # noqa: E402
 from paths import RESULTS_DIR  # noqa: E402
 
 RESULTS = RESULTS_DIR

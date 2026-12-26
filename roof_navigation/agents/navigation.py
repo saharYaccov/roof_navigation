@@ -1,11 +1,13 @@
 """Generate physical trajectories using a frozen model or a search baseline."""
 from collections import deque
 from random import Random
+
 from agents.mcts import search
+from agents.neural_policy import NeuralPolicy
 from environment.building import Frame, Rules
 from environment.cube_rules import CubeState
 from environment.missions import advance_frame
-from agents.neural_policy import NeuralPolicy
+
 
 def key(s):
     z,r,c = s.cell

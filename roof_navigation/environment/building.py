@@ -1,12 +1,12 @@
 """Four floor grids, stair clocks and episode-local hazard state."""
 from __future__ import annotations
+
 from collections import deque
 from dataclasses import dataclass
 from functools import cache, lru_cache
-from random import Random
 from typing import NamedTuple
 
-from environment.cube_rules import CubeState, Motion, PERIOD, SIZE, swap_pairs, turn
+from environment.cube_rules import PERIOD, SIZE, CubeState, Motion, swap_pairs, turn
 
 Cell = tuple[int,int,int]
 ACTIONS = ("UP","E","N","S","W","DOWN","WAIT")

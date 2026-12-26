@@ -1,8 +1,10 @@
 """Course diagnostics for the actual transition, including stochastic clock changes."""
 from random import Random
+
 from agents.navigation import rollout
+from agents.rl_agent import GAMMA, epsilon
 from environment.building import ACTIONS
-from agents.rl_agent import GAMMA,epsilon
+
 
 def course_readout(session,saved=None):
     b=session.building

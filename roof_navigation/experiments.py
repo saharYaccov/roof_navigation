@@ -27,12 +27,12 @@ from pathlib import Path
 from random import Random
 from time import perf_counter
 
-from environment.building import ACTIONS, COURSE_BUILDINGS, Rules
-from agents.model_catalog import RL_LABELS, PLANNERS
+from agents.model_catalog import PLANNERS, RL_LABELS
 from agents.navigation import rollout
 from agents.rl_agent import OBSERVATIONS, Hyper, TabularLearner
-from training.training_metrics import reference_steps
+from environment.building import ACTIONS, COURSE_BUILDINGS, Rules
 from paths import ROOT
+from training.training_metrics import reference_steps
 
 METHODS = tuple(m for m in RL_LABELS if m != "MCTS")
 HYPER_FIELDS = tuple(f.name for f in fields(Hyper))

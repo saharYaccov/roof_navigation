@@ -1,16 +1,18 @@
 """Experiment summary, complete evaluation paths, fitted values and training traces."""
 from contextlib import contextmanager
 from io import TextIOWrapper
-from time import perf_counter
 from statistics import mean
-import json
+from time import perf_counter
+
 import orjson
-from environment.building import ACTIONS, COURSE_BUILDINGS as BUILDINGS, Rules, State
-from environment.missions import encode_frames, falls, outcome, OUTCOMES
-from agents.navigation import key,rollout
 
 from agents.model_catalog import NAMES
+from agents.navigation import key, rollout
+from environment.building import ACTIONS, Rules, State
+from environment.building import COURSE_BUILDINGS as BUILDINGS
+from environment.missions import OUTCOMES, encode_frames, falls, outcome
 from paths import POLICY_DIR
+
 ARCHIVE="course_training_records.zip"
 REPORT="course_report.txt"
 POLICIES="course_policies.json"

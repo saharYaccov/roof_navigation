@@ -29,13 +29,13 @@ from pathlib import Path
 from random import Random
 from time import perf_counter
 
-from environment.building import ACTIONS, BUILDINGS, Rules
-from experiments import METHODS, greedy_action
 from agents.model_catalog import RL_LABELS
 from agents.navigation import frozen_policy
 from agents.rl_agent import Hyper, TabularLearner
-from training.training_metrics import reference_steps
+from environment.building import ACTIONS, BUILDINGS, Rules
+from experiments import METHODS, greedy_action
 from paths import ROOT
+from training.training_metrics import reference_steps
 
 STOP_RULES = ("success", "optimal", "time")
 CONFIG_FIELDS = {"name", "buildings", "methods", "seeds", "floor_bonus", "guide", "total_minutes",

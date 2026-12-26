@@ -4,7 +4,12 @@ from math import cos, tau
 from random import Random
 
 import matplotlib
+
 matplotlib.use("Agg")
+from functools import lru_cache
+from itertools import groupby
+
+import numpy as np
 from matplotlib.colors import to_rgb
 from matplotlib.figure import Figure
 from matplotlib.offsetbox import AnnotationBbox, DrawingArea
@@ -13,9 +18,6 @@ from mpl_toolkits.mplot3d import proj3d
 from mpl_toolkits.mplot3d.art3d import Line3DCollection, Poly3DCollection
 
 from environment.building import DEFAULT
-from functools import lru_cache
-from itertools import groupby
-import numpy as np
 
 PAPER = "#f3f6f4"
 WALK = "#e6ece8"

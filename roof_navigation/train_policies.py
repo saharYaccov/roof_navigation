@@ -1,25 +1,37 @@
 """Train nine RL policies and two supervised policies per building and regenerate the experiment artifacts."""
 import argparse
 import json
+import os
 from pathlib import Path
 from random import Random
 from tempfile import TemporaryDirectory
 from time import perf_counter
-import os
-from zipfile import ZipFile, ZIP_DEFLATED
+from zipfile import ZIP_DEFLATED, ZipFile
+
 import numpy as np
 from sklearn.ensemble import RandomForestClassifier
-from environment.cube_rules import CubeState, LAYOUT_VERSION, PERIOD
+
 from agents.model_catalog import RL_NAMES, SUPERVISED_LABELS
+from agents.navigation import features, frozen_policy, key
 from agents.neural_policy import fit_neural
-from environment.building import ACTIONS, CUBE, COURSE_BUILDINGS as BUILDINGS, Rules, State
-from agents.navigation import frozen_policy, features,key
-from training.reports import ARCHIVE,REPORT,POLICIES,TRACE_GUIDE,TrainingTrace,archive_trace,fitted_rl,write_report
-from agents.rl_agent import TabularLearner,GAMMA
-from training.training_metrics import convergence_check, sequential_comparison
-from ui.stage_details import stage_details
-from ui.map_legend import legend_items
+from agents.rl_agent import GAMMA, TabularLearner
+from environment.building import ACTIONS, CUBE, Rules
+from environment.building import COURSE_BUILDINGS as BUILDINGS
+from environment.cube_rules import LAYOUT_VERSION, PERIOD, CubeState
 from paths import DOCS_DIR, POLICY_DIR, RESULTS_DIR, ROOT
+from training.reports import (
+    ARCHIVE,
+    POLICIES,
+    REPORT,
+    TRACE_GUIDE,
+    TrainingTrace,
+    archive_trace,
+    fitted_rl,
+    write_report,
+)
+from training.training_metrics import convergence_check, sequential_comparison
+from ui.map_legend import legend_items
+from ui.stage_details import stage_details
 
 
 def train_rl(method,b,seed,budget,trace):

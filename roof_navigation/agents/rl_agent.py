@@ -3,11 +3,11 @@ from __future__ import annotations
 
 import math
 from collections import Counter, defaultdict
-from agents.model_catalog import RL_NAMES, PLANNERS
 from dataclasses import dataclass
 from random import Random
 
 from agents.mcts import search
+from agents.model_catalog import RL_NAMES
 from environment.building import ACTIONS, DEFAULT, Rules, State, Transition
 
 ALPHA, GAMMA, KAPPA = .20, .97, .002  # learning rate, discount, Dyna-Q+ exploration bonus

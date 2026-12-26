@@ -10,8 +10,8 @@ from ui.learning_view import DIRECTIONS
 
 class GameBehaviorTests(TestCase):
     def test_signal_matches_every_recorded_action_at_100x(self):
-        from app import Session, WALK_STEP_NS
-        with TemporaryDirectory() as root, patch("environment.missions.DB", Path(root)/"test.sqlite3"), patch("app.monotonic_ns") as clock:
+        from ui.session import WALK_STEP_NS, Session
+        with TemporaryDirectory() as root, patch("environment.missions.DB", Path(root)/"test.sqlite3"), patch("ui.session.monotonic_ns") as clock:
             game = Session.new("BFS", 0, "game")
             self.assertFalse(behavior_plot(game).data[0].x)
             clock.return_value = 0
@@ -41,7 +41,7 @@ class GameBehaviorTests(TestCase):
             self.assertFalse(behavior_plot(fresh).data[0].x)
 
     def test_floor_events_and_falls_use_actual_outcomes(self):
-        from app import Session
+        from ui.session import Session
         game = Session.new("Q", 0, "game")
         transitions = [(0, 0, "blocked"), (1, 0, "move"), (2, 0, "move"),
                        (1, 1, "trap_fall"), (2, 0, "move"), (1, 5, "move"),
@@ -56,7 +56,7 @@ class GameBehaviorTests(TestCase):
         self.assertIn("מחוץ לבניין", marks.text[-1])
 
     def test_failures_reveal_early_floor_changes_and_falls(self):
-        from app import Session
+        from ui.session import Session
         for outcome, final_floor, final_event, symbol in (
                 ("destroyed", -1, "destroyed", "x"), ("step_limit", 0, "wait", "square")):
             with self.subTest(outcome=outcome):

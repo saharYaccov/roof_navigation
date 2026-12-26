@@ -5,9 +5,9 @@ with a band of one standard deviation. A failed evaluation trip counts as the fu
 """
 from __future__ import annotations
 
-import json
 import csv
 import gzip
+import json
 import statistics
 from pathlib import Path
 
@@ -17,9 +17,9 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import matplotlib.ticker  # noqa: E402
 
-from environment.building import COURSE_BUILDINGS  # noqa: E402
 from agents.model_catalog import RL_LABELS  # noqa: E402
 from agents.rl_agent import Hyper  # noqa: E402
+from environment.building import COURSE_BUILDINGS  # noqa: E402
 
 # Categorical slots in fixed order, one per method, so a method keeps its color in every figure.
 CATEGORICAL = ("#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647")

@@ -1,10 +1,10 @@
 """A stream of gzip members. A model checkpoint commits an exact byte offset."""
+import os
 from gzip import compress
 from io import StringIO
 from pathlib import Path
 from shutil import copyfileobj
 from uuid import uuid4
-import os
 
 
 class Journal:
