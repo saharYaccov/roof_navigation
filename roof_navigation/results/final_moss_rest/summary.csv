@@ -1,0 +1,4 @@
+building,sweep,value,method,seeds,success_rate,final_steps_mean,final_steps_sd,optimal_rate,first_optimal_mean,first_optimal_sd,runs_reaching_optimal,reference
+Moss Court,baseline,null,Expected,10,1.000,30.80,1.16,0.100,225000,0,1,28.5
+Moss Court,baseline,null,Double,10,1.000,31.40,1.20,0.000,,,0,28.5
+Moss Court,baseline,null,MC,10,0.000,112.00,0.00,0.000,,,0,28.5

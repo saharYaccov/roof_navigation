@@ -1,0 +1,28 @@
+[
+ {
+  "building": "Cedar Atrium",
+  "sweep": "baseline",
+  "value": null,
+  "method": "Q",
+  "runs": [
+   "Cedar_Atrium-Q-seed200-b3c4935e47",
+   "Cedar_Atrium-Q-seed201-9dab5a9ee8",
+   "Cedar_Atrium-Q-seed202-8386814e46",
+   "Cedar_Atrium-Q-seed203-264eef2dc6",
+   "Cedar_Atrium-Q-seed204-039fe5560a"
+  ]
+ },
+ {
+  "building": "Cedar Atrium",
+  "sweep": "baseline",
+  "value": null,
+  "method": "Dyna",
+  "runs": [
+   "Cedar_Atrium-Dyna-seed200-295d204cfa",
+   "Cedar_Atrium-Dyna-seed201-5e283dfa44",
+   "Cedar_Atrium-Dyna-seed202-43152d2a0c",
+   "Cedar_Atrium-Dyna-seed203-6fbcbf6d2c",
+   "Cedar_Atrium-Dyna-seed204-5b316a297d"
+  ]
+ }
+]

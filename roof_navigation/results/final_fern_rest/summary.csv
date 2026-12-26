@@ -1,0 +1,4 @@
+building,sweep,value,method,seeds,success_rate,final_steps_mean,final_steps_sd,optimal_rate,first_optimal_mean,first_optimal_sd,runs_reaching_optimal,reference
+Fern Gallery,baseline,null,Expected,10,1.000,87.10,2.22,0.400,6450000,264575,4,85.5
+Fern Gallery,baseline,null,Double,10,1.000,93.60,3.35,0.000,,,0,85.5
+Fern Gallery,baseline,null,MC,10,0.000,224.00,0.00,0.000,,,0,85.5

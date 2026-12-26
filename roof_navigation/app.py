@@ -4,7 +4,6 @@ from __future__ import annotations
 import argparse
 import json
 import gzip
-import orjson
 import os
 from concurrent.futures import ThreadPoolExecutor, wait
 from contextlib import nullcontext
@@ -20,7 +19,15 @@ from pathlib import Path
 from time import monotonic_ns
 
 os.environ.setdefault("GRADIO_ANALYTICS_ENABLED","False")
-import gradio as gr
+try:
+    import orjson
+    import gradio as gr
+except ModuleNotFoundError:
+    if __name__ != "__main__" or "SONEXA_STARTED" in os.environ:
+        raise
+    # A computer without the packages: start.py installs them into .venv and opens the app from there.
+    import start
+    raise SystemExit(start.main(package_missing=True)) from None
 import auto_train
 
 from cube_rules import frame_motion
@@ -43,6 +50,7 @@ from stage_details import stage_details
 from rl_agent import RL_NAMES, TabularLearner
 from training_run import MIN_BUDGET, MAX_BUDGET, STEPS_PER_SECOND, TrainingRun
 from activity_log import append_activity, read_activity, clear_activity
+import experiment_page
 
 ROOT = Path(__file__).resolve().parent
 SAVED = bundled_policies()
@@ -804,6 +812,7 @@ def create_app():
     init=Session.new(INITIAL_METHOD,0,"learn")
     append_activity("APPLICATION_STARTED")
     with gr.Blocks(title="sonexaII · הבניין המשתנה",analytics_enabled=False) as app:
+        gr.Navbar(main_page_name="סימולטור")
         session=gr.State(init,delete_callback=lambda s: s.close())
         completed_batch=gr.State(None)
         requested_config=gr.State(None)
@@ -830,7 +839,7 @@ def create_app():
                     behavior=gr.Plot(show_label=False, container=False, elem_id="behavior-lines", buttons=[])
                     focus=gr.Radio([("כל הפעולות","all"), *((label,str(a)) for a,label in DIRECTIONS)],
                                    value="all", label="מקרא הפעולות", elem_id="behavior-filter", rtl=True)
-                    download_chart=gr.Button("הורדת הגרף המלא למצגת · PNG",visible=False)
+                    download_chart=gr.Button("הורדת הגרף המלא · PNG",visible=False)
             with gr.Column(scale=4,min_width=270,elem_id="controlbar"):
                 method=gr.Dropdown(MODELS, value=INITIAL_METHOD, label="שיטת ניווט", filterable=False,
                                    interactive=True, elem_id="model-picker")
@@ -885,18 +894,18 @@ def create_app():
             symbols=gr.HTML(course_readout(init,SAVED["buildings"][init.building.name]))
         math_text=gr.Markdown(equations(INITIAL_METHOD),rtl=True,elem_id="equations",
                               latex_delimiters=[{"left":"$$","right":"$$","display":True}])
-        with gr.Accordion("דוחות ונתונים למצגת",open=True):
+        with gr.Accordion("קבצים ונתונים להורדה",open=True):
             with gr.Row():
                 for label, filename in (
-                    ("הורדת דוח הניסוי המקורי · TXT", REPORT),
+                    ("הורדת סיכום הניסוי המקורי · TXT", REPORT),
                     ("תוצאות 11 המודלים בארבע המפות · TSV", "post_training_results.tsv"),
                     ("רשומות האימון המלאות · ZIP של קובצי TXT", ARCHIVE),
                 ):
                     report_path = ROOT / filename
                     if report_path.is_file():
                         gr.DownloadButton(label, value=str(report_path))
-            export = gr.Button("הפקת דוח להרצה הנוכחית")
-            run_file = gr.File(label="הדוח שהופק בלחיצה האחרונה · TXT",interactive=False)
+            export = gr.Button("הפקת סיכום להרצה הנוכחית")
+            run_file = gr.File(label="הסיכום שהופק בלחיצה האחרונה · TXT",interactive=False)
         with gr.Accordion("יומן פעילות האפליקציה",open=False):
             gr.Markdown("הפעולות נשמרות מקומית עם תאריך ושעה, מצטברות בין הפעלות, ומוצגות כאן. ניקוי היומן מתחיל קובץ חדש.",rtl=True)
             activity_view=gr.Textbox(value=read_activity,lines=12,interactive=False,
@@ -1212,6 +1221,9 @@ def create_app():
         activity_refresh.click(read_activity,outputs=activity_view,api_name=False,show_progress="hidden")
         activity_clear.click(clear_activity,outputs=activity_view,api_name=False,show_progress="hidden")
         export.click(export_session,[session],run_file,api_name=False,concurrency_id="render",concurrency_limit=1)
+    with app.route("ניסויים","experiments") as page:
+        gr.Navbar(main_page_name="סימולטור")
+        experiment_page.build_page(page)
     return app
 
 
@@ -1221,6 +1233,6 @@ if __name__ == "__main__":
     parser.add_argument("--open-browser",action="store_true")
     args=parser.parse_args()
     create_app().launch(server_name="127.0.0.1",server_port=args.port,share=False,
-                        inbrowser=args.open_browser,css=CSS,
+                        inbrowser=args.open_browser,css=CSS+experiment_page.PAGE_CSS,
                         theme=gr.themes.Soft(primary_hue="teal",neutral_hue="slate"),
                         footer_links=[],show_error=True)

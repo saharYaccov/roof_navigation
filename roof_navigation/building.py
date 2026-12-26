@@ -56,6 +56,7 @@ class Rules:
         return clock + (1 if clock < 0 else -1)
 
 class State(NamedTuple):
+    """A Markov state. The stairs are closed while clock < 0. `lava` holds the entry count of each tile, 2 bits each."""
     cell: Cell
     clock: int
     lava: int = 0
@@ -87,6 +88,7 @@ def destination(cell,action):
     return z+dz,r+dr,c+dc
 
 class Building:
+    """One map: its cells, stairs, traps and lava, and the transition and reward rules."""
     def __init__(self,name,stage,floors,landings):
         self.name,self.stage,self.floors=name,stage,tuple(tuple(f) for f in floors)
         self.size=len(floors[0])
@@ -138,6 +140,7 @@ class Building:
         return State(cell,clock,history)
 
     def actions(self, state):
+        """Legal actions in this state. Closed stairs stay legal, and trying them costs a turn."""
         return self.candidates(state.cell)
 
     def waypoint(self, state):
@@ -147,6 +150,7 @@ class Building:
     def visits(self,cell,history):
         return (history >> (2*self.lava_index[cell])) & 3
     def step(self,s,a,rules,rng):
+        """Apply one action: move, resolve lava and traps, advance the clock and compute the reward."""
         if a not in self.candidates(s.cell): raise ValueError(f"Unavailable action {a} at {s.cell}")
         target=destination(s.cell,a)
         blocked=a in (0,5) and s.clock<0
@@ -157,17 +161,20 @@ class Building:
         if target != s.cell:
             fall=target in self.traps
             if target in self.lava_index:
+                # The third entry to a lava tile collapses it.
                 visits=self.visits(target,history)
                 if visits<3: history+=1 << (2*self.lava_index[target])
                 fall=visits>=2
                 event="lava_visit" if not fall else "lava_fall"
             elif fall: event="trap_fall"
             if fall:
+                # A fall lands one floor below; from the ground floor it destroys the agent.
                 z,r,c=target
                 target=(z-1,r,c)
                 if z==0: event="destroyed"
         if target==self.goal: event="success"
         done=event in ("success","destroyed")
+        # -1 per step, -0.25 for a blocked stair, +20 on the roof, -60 when destroyed, plus the optional floor bonus.
         reward=-1.-.25*blocked+20*(event=="success")-60*(event=="destroyed")+rules.shaping(s.cell[0],target[0])
         return Transition(State(target,rules.advance(s.clock,rng),history),reward,done,blocked,event,entered)
 
@@ -192,6 +199,7 @@ class Building:
     def holes(self,s):
         return frozenset(c for c in self.lava_index if c[0]==s.cell[0] and self.visits(c,s.lava)>=2)
     def teacher(self,s):
+        """The optional guide: the next step of the shortest path to this floor's staircase, waiting for it to open."""
         z=s.cell[0]
         if z<3 and s.cell==self.stairs[z][0]: return 0 if s.clock>0 else WAIT
         dist=self.floor_distances(z,self.holes(s))

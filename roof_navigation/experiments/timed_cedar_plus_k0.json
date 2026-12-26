@@ -1,0 +1,12 @@
+{
+  "name": "timed_cedar_plus_k0",
+  "buildings": ["Cedar Atrium"],
+  "methods": ["Plus"],
+  "seeds": [100, 101, 102],
+  "floor_bonus": [false, true],
+  "guide": [false],
+  "total_minutes": 90,
+  "eval_every_seconds": 20,
+  "stop_on": "success",
+  "hyper": {"kappa": 0.0}
+}

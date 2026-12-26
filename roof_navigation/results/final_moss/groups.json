@@ -1,0 +1,92 @@
+[
+ {
+  "building": "Moss Court",
+  "sweep": "baseline",
+  "value": null,
+  "method": "Q",
+  "runs": [
+   "Moss_Court-Q-seed200-fa3da0735c",
+   "Moss_Court-Q-seed201-f816e35566",
+   "Moss_Court-Q-seed202-2f4585b7a3",
+   "Moss_Court-Q-seed203-fad01160ba",
+   "Moss_Court-Q-seed204-bc57dad410",
+   "Moss_Court-Q-seed205-99dd25234f",
+   "Moss_Court-Q-seed206-e8f6929843",
+   "Moss_Court-Q-seed207-161178a4cc",
+   "Moss_Court-Q-seed208-9c49cb67fa",
+   "Moss_Court-Q-seed209-af172507ba"
+  ]
+ },
+ {
+  "building": "Moss Court",
+  "sweep": "baseline",
+  "value": null,
+  "method": "Sarsa",
+  "runs": [
+   "Moss_Court-Sarsa-seed200-e47e8945bd",
+   "Moss_Court-Sarsa-seed201-cf47a6457a",
+   "Moss_Court-Sarsa-seed202-d0e42ede39",
+   "Moss_Court-Sarsa-seed203-4d74aadb0b",
+   "Moss_Court-Sarsa-seed204-5485043088",
+   "Moss_Court-Sarsa-seed205-42c562a009",
+   "Moss_Court-Sarsa-seed206-5d20fcf8ab",
+   "Moss_Court-Sarsa-seed207-8a329e27a6",
+   "Moss_Court-Sarsa-seed208-de6f0a974a",
+   "Moss_Court-Sarsa-seed209-29262f4956"
+  ]
+ },
+ {
+  "building": "Moss Court",
+  "sweep": "baseline",
+  "value": null,
+  "method": "Dyna",
+  "runs": [
+   "Moss_Court-Dyna-seed200-17b8e74c3f",
+   "Moss_Court-Dyna-seed201-340be2cbff",
+   "Moss_Court-Dyna-seed202-a929fd7c00",
+   "Moss_Court-Dyna-seed203-d16de9dd9d",
+   "Moss_Court-Dyna-seed204-d45aead557",
+   "Moss_Court-Dyna-seed205-a1ceeb671b",
+   "Moss_Court-Dyna-seed206-1fd033e663",
+   "Moss_Court-Dyna-seed207-0c637adc21",
+   "Moss_Court-Dyna-seed208-3b02d9a75c",
+   "Moss_Court-Dyna-seed209-89d5371292"
+  ]
+ },
+ {
+  "building": "Moss Court",
+  "sweep": "baseline",
+  "value": null,
+  "method": "Plus",
+  "runs": [
+   "Moss_Court-Plus-seed200-909a3f001b",
+   "Moss_Court-Plus-seed201-b52c037bef",
+   "Moss_Court-Plus-seed202-df4cc61b6f",
+   "Moss_Court-Plus-seed203-29072daabc",
+   "Moss_Court-Plus-seed204-0863fbf204",
+   "Moss_Court-Plus-seed205-f67766ef56",
+   "Moss_Court-Plus-seed206-7f31cb6219",
+   "Moss_Court-Plus-seed207-a18113f9fd",
+   "Moss_Court-Plus-seed208-ba2981cdd5",
+   "Moss_Court-Plus-seed209-74982adc71"
+  ]
+ },
+ {
+  "building": "Moss Court",
+  "sweep": "baseline",
+  "value": null,
+  "method": "ReplayQ",
+  "runs": [
+   "Moss_Court-ReplayQ-seed200-ae5ebff73c",
+   "Moss_Court-ReplayQ-seed201-87731b986a",
+   "Moss_Court-ReplayQ-seed202-d62375f448",
+   "Moss_Court-ReplayQ-seed203-8a84c3c781",
+   "Moss_Court-ReplayQ-seed204-b4b932cf69",
+   "Moss_Court-ReplayQ-seed205-c7cfed1ec9",
+   "Moss_Court-ReplayQ-seed206-d68528366a",
+   "Moss_Court-ReplayQ-seed207-f18abc5cc5",
+   "Moss_Court-ReplayQ-seed208-317f19d412",
+   "Moss_Court-ReplayQ-seed209-5e96a69d92"
+  ]
+ }
+]

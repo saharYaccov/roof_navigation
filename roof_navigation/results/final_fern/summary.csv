@@ -1,0 +1,6 @@
+building,sweep,value,method,seeds,success_rate,final_steps_mean,final_steps_sd,optimal_rate,first_optimal_mean,first_optimal_sd,runs_reaching_optimal,reference
+Fern Gallery,baseline,null,Q,10,1.000,87.20,2.16,0.300,5566667,152753,3,85.5
+Fern Gallery,baseline,null,Sarsa,10,0.990,88.79,4.39,0.200,6750000,70711,2,85.5
+Fern Gallery,baseline,null,Dyna,10,1.000,85.50,0.00,1.000,1250000,705927,10,85.5
+Fern Gallery,baseline,null,Plus,10,0.540,162.24,33.50,0.000,,,0,85.5
+Fern Gallery,baseline,null,ReplayQ,10,1.000,86.30,1.14,0.600,3200000,2011964,6,85.5
