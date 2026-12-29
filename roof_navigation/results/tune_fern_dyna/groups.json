@@ -1,0 +1,132 @@
+[
+ {
+  "building": "Fern Gallery",
+  "sweep": "alpha",
+  "value": 0.1,
+  "method": "Dyna",
+  "runs": [
+   "Fern_Gallery-Dyna-seed100-0c0bf47969",
+   "Fern_Gallery-Dyna-seed101-bae8d3257f",
+   "Fern_Gallery-Dyna-seed102-cdaa447e63",
+   "Fern_Gallery-Dyna-seed103-9fc3d66dd5",
+   "Fern_Gallery-Dyna-seed104-c3a711f0ae"
+  ]
+ },
+ {
+  "building": "Fern Gallery",
+  "sweep": "alpha",
+  "value": 0.2,
+  "method": "Dyna",
+  "runs": [
+   "Fern_Gallery-Dyna-seed100-89ee419390",
+   "Fern_Gallery-Dyna-seed101-d6c331714b",
+   "Fern_Gallery-Dyna-seed102-96c7454409",
+   "Fern_Gallery-Dyna-seed103-14b5f2e810",
+   "Fern_Gallery-Dyna-seed104-b9635b5571"
+  ]
+ },
+ {
+  "building": "Fern Gallery",
+  "sweep": "alpha",
+  "value": 0.5,
+  "method": "Dyna",
+  "runs": [
+   "Fern_Gallery-Dyna-seed100-e244087707",
+   "Fern_Gallery-Dyna-seed101-a31f70d306",
+   "Fern_Gallery-Dyna-seed102-9e2bccc473",
+   "Fern_Gallery-Dyna-seed103-8dbc91396b",
+   "Fern_Gallery-Dyna-seed104-48b6dd123b"
+  ]
+ },
+ {
+  "building": "Fern Gallery",
+  "sweep": "alpha",
+  "value": 0.8,
+  "method": "Dyna",
+  "runs": [
+   "Fern_Gallery-Dyna-seed100-c649cc5eb1",
+   "Fern_Gallery-Dyna-seed101-654dc3cf71",
+   "Fern_Gallery-Dyna-seed102-7745c293e8",
+   "Fern_Gallery-Dyna-seed103-ab53fc8a1c",
+   "Fern_Gallery-Dyna-seed104-42501e0a00"
+  ]
+ },
+ {
+  "building": "Fern Gallery",
+  "sweep": "eps_start",
+  "value": 0.1,
+  "method": "Dyna",
+  "runs": [
+   "Fern_Gallery-Dyna-seed100-6a3ea3fa6d",
+   "Fern_Gallery-Dyna-seed101-b1dcedec37",
+   "Fern_Gallery-Dyna-seed102-c7d8185046",
+   "Fern_Gallery-Dyna-seed103-10f155693b",
+   "Fern_Gallery-Dyna-seed104-6929f56bd0"
+  ]
+ },
+ {
+  "building": "Fern Gallery",
+  "sweep": "eps_start",
+  "value": 0.3,
+  "method": "Dyna",
+  "runs": [
+   "Fern_Gallery-Dyna-seed100-89ee419390",
+   "Fern_Gallery-Dyna-seed101-d6c331714b",
+   "Fern_Gallery-Dyna-seed102-96c7454409",
+   "Fern_Gallery-Dyna-seed103-14b5f2e810",
+   "Fern_Gallery-Dyna-seed104-b9635b5571"
+  ]
+ },
+ {
+  "building": "Fern Gallery",
+  "sweep": "eps_start",
+  "value": 0.5,
+  "method": "Dyna",
+  "runs": [
+   "Fern_Gallery-Dyna-seed100-f192fe64e3",
+   "Fern_Gallery-Dyna-seed101-a1e27a6e19",
+   "Fern_Gallery-Dyna-seed102-1831b3d0ee",
+   "Fern_Gallery-Dyna-seed103-4b84095ce9",
+   "Fern_Gallery-Dyna-seed104-a7d58aae9f"
+  ]
+ },
+ {
+  "building": "Fern Gallery",
+  "sweep": "planning_steps",
+  "value": 5,
+  "method": "Dyna",
+  "runs": [
+   "Fern_Gallery-Dyna-seed100-2cce0bfd90",
+   "Fern_Gallery-Dyna-seed101-01355bd9fd",
+   "Fern_Gallery-Dyna-seed102-4458374b89",
+   "Fern_Gallery-Dyna-seed103-d8c6ec4344",
+   "Fern_Gallery-Dyna-seed104-06b1ce3009"
+  ]
+ },
+ {
+  "building": "Fern Gallery",
+  "sweep": "planning_steps",
+  "value": 10,
+  "method": "Dyna",
+  "runs": [
+   "Fern_Gallery-Dyna-seed100-89ee419390",
+   "Fern_Gallery-Dyna-seed101-d6c331714b",
+   "Fern_Gallery-Dyna-seed102-96c7454409",
+   "Fern_Gallery-Dyna-seed103-14b5f2e810",
+   "Fern_Gallery-Dyna-seed104-b9635b5571"
+  ]
+ },
+ {
+  "building": "Fern Gallery",
+  "sweep": "planning_steps",
+  "value": 20,
+  "method": "Dyna",
+  "runs": [
+   "Fern_Gallery-Dyna-seed100-6b2c701802",
+   "Fern_Gallery-Dyna-seed101-15a5fc2129",
+   "Fern_Gallery-Dyna-seed102-e6db9cd170",
+   "Fern_Gallery-Dyna-seed103-4cf04c6edc",
+   "Fern_Gallery-Dyna-seed104-fe46c5e06b"
+  ]
+ }
+]

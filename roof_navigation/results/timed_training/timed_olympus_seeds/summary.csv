@@ -1,0 +1,65 @@
+﻿building,method,label,seed,floor_bonus,guide,status,steps,episodes,minutes,steps_per_second,top_floor_ever,roof_floor,first_train_success_step,first_greedy_success_step,first_greedy_success_minutes,first_optimal_step,final_greedy_success,final_greedy_steps,final_greedy_top_floor,shortest_route,q_states
+Olympus Citadel,Double,Double Q-learning,101,True,False,memory_limit,42242560,47619,28.35,24834,1,3,,,,,False,896,0,352,353494
+Olympus Citadel,Double,Double Q-learning,101,False,False,timeout,44375552,50076,30.0,24653,1,3,,,,,False,896,0,352,309377
+Olympus Citadel,Double,Double Q-learning,102,True,False,memory_limit,43647488,49193,30.0,24249,1,3,,,,,False,896,0,352,353066
+Olympus Citadel,Double,Double Q-learning,102,False,False,timeout,44150784,49786,30.0,24528,1,3,,,,,False,896,0,352,313529
+Olympus Citadel,Double,Double Q-learning,103,True,False,memory_limit,43288064,48780,29.68,24306,1,3,,,,,False,896,0,352,353352
+Olympus Citadel,Double,Double Q-learning,103,False,False,timeout,44118016,49744,30.0,24510,1,3,,,,,False,896,0,352,310293
+Olympus Citadel,Double,Double Q-learning,104,True,False,memory_limit,42472448,47872,29.03,24388,1,3,,,,,False,896,0,352,355878
+Olympus Citadel,Double,Double Q-learning,104,False,False,timeout,44105216,49730,30.0,24503,1,3,,,,,False,896,0,352,308921
+Olympus Citadel,Dyna,Dyna-Q,101,True,False,memory_limit,4634624,5417,18.73,4124,1,3,,,,,False,896,0,352,353126
+Olympus Citadel,Dyna,Dyna-Q,101,False,False,memory_limit,5484544,6391,22.44,4073,1,3,,,,,False,896,0,352,355960
+Olympus Citadel,Dyna,Dyna-Q,102,True,False,memory_limit,4449792,5205,17.77,4172,1,3,,,,,False,896,0,352,354891
+Olympus Citadel,Dyna,Dyna-Q,102,False,False,memory_limit,5318656,6193,21.12,4196,1,3,,,,,False,896,0,352,356422
+Olympus Citadel,Dyna,Dyna-Q,103,True,False,memory_limit,4590080,5354,18.13,4220,1,3,,,,,False,896,0,352,356830
+Olympus Citadel,Dyna,Dyna-Q,103,False,False,memory_limit,5601280,6502,21.85,4272,1,3,,,,,False,896,0,352,360337
+Olympus Citadel,Dyna,Dyna-Q,104,True,False,memory_limit,4378624,5114,17.05,4279,1,3,,,,,False,896,0,352,354477
+Olympus Citadel,Dyna,Dyna-Q,104,False,False,memory_limit,5359616,6241,20.73,4309,1,3,,,,,False,896,0,352,355928
+Olympus Citadel,Expected,Expected SARSA,101,True,False,memory_limit,25665536,29334,22.02,19427,1,3,,,,,False,896,0,352,353089
+Olympus Citadel,Expected,Expected SARSA,101,False,False,memory_limit,34995712,39848,29.69,19647,1,3,,,,,False,896,0,352,354812
+Olympus Citadel,Expected,Expected SARSA,102,True,False,memory_limit,25684992,29368,22.02,19444,1,3,,,,,False,896,0,352,356404
+Olympus Citadel,Expected,Expected SARSA,102,False,False,memory_limit,34387968,39176,29.36,19524,1,3,,,,,False,896,0,352,353183
+Olympus Citadel,Expected,Expected SARSA,103,True,False,memory_limit,25344000,28962,21.68,19481,1,3,,,,,False,896,0,352,354311
+Olympus Citadel,Expected,Expected SARSA,103,False,False,memory_limit,34640896,39490,29.35,19669,1,3,,,,,False,896,0,352,354167
+Olympus Citadel,Expected,Expected SARSA,104,True,False,memory_limit,25712640,29369,21.68,19765,1,3,,,,,False,896,0,352,356443
+Olympus Citadel,Expected,Expected SARSA,104,False,False,memory_limit,35041792,39935,29.35,19898,1,3,,,,,False,896,0,352,355399
+Olympus Citadel,MC,Monte Carlo control,101,True,False,timeout,60007936,67631,30.0,33338,1,3,,,,,False,896,0,352,139693
+Olympus Citadel,MC,Monte Carlo control,101,False,False,timeout,60375552,68076,30.0,33542,1,3,,,,,False,896,0,352,142507
+Olympus Citadel,MC,Monte Carlo control,102,True,False,timeout,59889664,67496,30.0,33272,1,3,,,,,False,896,0,352,137442
+Olympus Citadel,MC,Monte Carlo control,102,False,False,timeout,60491264,68244,30.0,33606,1,3,,,,,False,896,0,352,135469
+Olympus Citadel,MC,Monte Carlo control,103,True,False,timeout,60049408,67702,30.0,33361,1,3,,,,,False,896,0,352,139850
+Olympus Citadel,MC,Monte Carlo control,103,False,False,timeout,60951040,68720,30.0,33862,1,3,,,,,False,896,0,352,137974
+Olympus Citadel,MC,Monte Carlo control,104,True,False,timeout,61209600,68980,30.0,34005,1,3,,,,,False,896,0,352,143124
+Olympus Citadel,MC,Monte Carlo control,104,False,False,timeout,61221376,69051,30.0,34012,1,3,,,,,False,896,0,352,144716
+Olympus Citadel,Plus,Dyna-Q+,101,True,False,timeout,9309696,10737,30.0,5172,1,3,,,,,False,896,0,352,259047
+Olympus Citadel,Plus,Dyna-Q+,101,False,False,timeout,9162240,10582,30.0,5090,1,3,,,,,False,896,0,352,238569
+Olympus Citadel,Plus,Dyna-Q+,102,True,False,timeout,9634304,11093,30.0,5352,1,3,,,,,False,896,0,352,258745
+Olympus Citadel,Plus,Dyna-Q+,102,False,False,timeout,9663488,11116,30.0,5368,1,3,,,,,False,896,0,352,242052
+Olympus Citadel,Plus,Dyna-Q+,103,True,False,timeout,12666368,14517,30.0,7037,1,3,,,,,False,896,0,352,296347
+Olympus Citadel,Plus,Dyna-Q+,103,False,False,timeout,10429440,11991,30.0,5794,1,3,,,,,False,896,0,352,258470
+Olympus Citadel,Plus,Dyna-Q+,104,True,False,timeout,13327360,15293,30.0,7404,1,3,,,,,False,896,0,352,324399
+Olympus Citadel,Plus,Dyna-Q+,104,False,False,timeout,12860928,14744,30.0,7145,1,3,,,,,False,896,0,352,296062
+Olympus Citadel,Q,Q-learning,101,True,False,memory_limit,26260992,30063,15.34,28534,1,3,,,,,False,896,0,352,356153
+Olympus Citadel,Q,Q-learning,101,False,False,memory_limit,35608064,40658,21.01,28248,1,3,,,,,False,896,0,352,353126
+Olympus Citadel,Q,Q-learning,102,True,False,memory_limit,26015232,29822,15.34,28265,1,3,,,,,False,896,0,352,355620
+Olympus Citadel,Q,Q-learning,102,False,False,memory_limit,35554816,40655,21.01,28206,1,3,,,,,False,896,0,352,354256
+Olympus Citadel,Q,Q-learning,103,True,False,memory_limit,25696768,29413,15.01,28540,1,3,,,,,False,896,0,352,354470
+Olympus Citadel,Q,Q-learning,103,False,False,memory_limit,35502592,40556,21.01,28161,1,3,,,,,False,896,0,352,356834
+Olympus Citadel,Q,Q-learning,104,True,False,memory_limit,26381824,30203,15.35,28642,1,3,,,,,False,896,0,352,354939
+Olympus Citadel,Q,Q-learning,104,False,False,memory_limit,35786752,40877,21.01,28388,1,3,,,,,False,896,0,352,356269
+Olympus Citadel,ReplayQ,Experience Replay Q,101,True,False,memory_limit,9553920,10997,25.05,6357,1,3,,,,,False,896,0,352,356007
+Olympus Citadel,ReplayQ,Experience Replay Q,101,False,False,timeout,11341824,13043,30.0,6301,1,3,,,,,False,896,0,352,340056
+Olympus Citadel,ReplayQ,Experience Replay Q,102,True,False,memory_limit,9503744,10951,24.72,6408,1,3,,,,,False,896,0,352,354823
+Olympus Citadel,ReplayQ,Experience Replay Q,102,False,False,timeout,11535872,13269,30.0,6409,1,3,,,,,False,896,0,352,340927
+Olympus Citadel,ReplayQ,Experience Replay Q,103,True,False,memory_limit,9573888,11015,24.38,6544,1,3,,,,,False,896,0,352,354880
+Olympus Citadel,ReplayQ,Experience Replay Q,103,False,False,timeout,11528192,13225,30.0,6404,1,3,,,,,False,896,0,352,340047
+Olympus Citadel,ReplayQ,Experience Replay Q,104,True,False,memory_limit,9509888,10961,23.71,6685,1,3,,,,,False,896,0,352,354145
+Olympus Citadel,ReplayQ,Experience Replay Q,104,False,False,memory_limit,11883520,13628,29.39,6739,1,3,,,,,False,896,0,352,356024
+Olympus Citadel,Sarsa,SARSA,101,True,False,memory_limit,26575360,30338,14.34,30880,1,3,,,,,False,896,0,352,355231
+Olympus Citadel,Sarsa,SARSA,101,False,False,memory_limit,35287552,40208,19.34,30406,1,3,,,,,False,896,0,352,354917
+Olympus Citadel,Sarsa,SARSA,102,True,False,memory_limit,26034176,29718,14.01,30979,1,3,,,,,False,896,0,352,356668
+Olympus Citadel,Sarsa,SARSA,102,False,False,memory_limit,35773440,40745,19.68,30303,1,3,,,,,False,896,0,352,356379
+Olympus Citadel,Sarsa,SARSA,103,True,False,memory_limit,26682368,30436,14.34,31013,1,3,,,,,False,896,0,352,354959
+Olympus Citadel,Sarsa,SARSA,103,False,False,memory_limit,36488704,41578,20.01,30394,1,3,,,,,False,896,0,352,357826
+Olympus Citadel,Sarsa,SARSA,104,True,False,memory_limit,26979328,30804,15.01,29964,1,3,,,,,False,896,0,352,357995
+Olympus Citadel,Sarsa,SARSA,104,False,False,memory_limit,35710976,40689,19.68,30250,1,3,,,,,False,896,0,352,356228

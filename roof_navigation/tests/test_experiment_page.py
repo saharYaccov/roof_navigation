@@ -60,6 +60,8 @@ class ReportExperimentTests(unittest.TestCase):
             "E5": ["report_bonus_Cedar_Atrium"],
             "E8": ["report_clock"],
             "E9F": ["report_curves", "report_gap", "report_speed"],
+            "E10T": ["report_sweep"],
+            "E10D": ["report_sweep"],
         }
         for key, names in expected.items():
             preset = presets.PRESETS[key]

@@ -39,6 +39,12 @@
 .\.venv\Scripts\python.exe timed_training.py run experiments\timed_cedar_rest.json
 ```
 
+`experiments\timed_olympus_seeds.json` חוזר על Olympus Citadel מההרצה של 30 הדקות עם עוד 4 seeds (101–104) ובאותן מגבלות: 64 מודלים, ‏5 גלים, שעתיים וחצי בסך הכול:
+
+```powershell
+.\.venv\Scripts\python.exe timed_training.py run experiments\timed_olympus_seeds.json
+```
+
 ## קובץ ההגדרות
 
 | שדה | ברירת מחדל | משמעות |

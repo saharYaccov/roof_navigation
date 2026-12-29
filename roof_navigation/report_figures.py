@@ -624,6 +624,8 @@ def main():
             "E7": [timed / "timed_cedar_plus_k0"],
             "E8": ["clock_teacher"],
             "E9": [f"final_{m}{part}" for m in ("moss", "fern", "cedar") for part in ("", "_rest")],
+            "E10_TD": ["tune_fern_td"],
+            "E10_Dyna": ["tune_fern_dyna"],
         }
         made = [
             path
