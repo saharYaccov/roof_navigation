@@ -1,0 +1,17 @@
+﻿building,method,label,floor_bonus,guide,models,reached_roof,median_first_success_step,median_first_success_minutes,median_final_route,shortest_route,highest_floor_median,seeds
+Olympus Citadel,Double,Double Q-learning,False,False,4,0,,,,352,1.0,101 102 103 104
+Olympus Citadel,Double,Double Q-learning,True,False,4,0,,,,352,1.0,101 102 103 104
+Olympus Citadel,Dyna,Dyna-Q,False,False,4,0,,,,352,1.0,101 102 103 104
+Olympus Citadel,Dyna,Dyna-Q,True,False,4,0,,,,352,1.0,101 102 103 104
+Olympus Citadel,Expected,Expected SARSA,False,False,4,0,,,,352,1.0,101 102 103 104
+Olympus Citadel,Expected,Expected SARSA,True,False,4,0,,,,352,1.0,101 102 103 104
+Olympus Citadel,MC,Monte Carlo control,False,False,4,0,,,,352,1.0,101 102 103 104
+Olympus Citadel,MC,Monte Carlo control,True,False,4,0,,,,352,1.0,101 102 103 104
+Olympus Citadel,Plus,Dyna-Q+,False,False,4,0,,,,352,1.0,101 102 103 104
+Olympus Citadel,Plus,Dyna-Q+,True,False,4,0,,,,352,1.0,101 102 103 104
+Olympus Citadel,Q,Q-learning,False,False,4,0,,,,352,1.0,101 102 103 104
+Olympus Citadel,Q,Q-learning,True,False,4,0,,,,352,1.0,101 102 103 104
+Olympus Citadel,ReplayQ,Experience Replay Q,False,False,4,0,,,,352,1.0,101 102 103 104
+Olympus Citadel,ReplayQ,Experience Replay Q,True,False,4,0,,,,352,1.0,101 102 103 104
+Olympus Citadel,Sarsa,SARSA,False,False,4,0,,,,352,1.0,101 102 103 104
+Olympus Citadel,Sarsa,SARSA,True,False,4,0,,,,352,1.0,101 102 103 104

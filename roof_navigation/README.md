@@ -36,7 +36,7 @@ python train_policies.py --seed 7 --steps 80000
 python -m training.auto_train --all-models auto_train.json
 ```
 
-**עמוד הניסויים.** בראש האפליקציה יש קישור **ניסויים**. בעמוד הזה בוחרים אחד מניסויי הדוח (E1 עד E9) או ניסוי חופשי, מריצים, ומקבלים את אותם גרפים וטבלאות. "הצגת תוצאות שמורות" מציירת את גרפי הדוח מהתוצאות השמורות, בלי אימון. ההסבר המלא ב־[docs/EXPERIMENTS_HE.md](docs/EXPERIMENTS_HE.md#עמוד-הניסויים-בממשק).
+**עמוד הניסויים.** בראש האפליקציה יש קישור **ניסויים**. בעמוד הזה בוחרים אחד מניסויי הדוח (E1 עד E10) או ניסוי חופשי, מריצים, ומקבלים את אותם גרפים וטבלאות. "הצגת תוצאות שמורות" מציירת את גרפי הדוח מהתוצאות השמורות, בלי אימון. ההסבר המלא ב־[docs/EXPERIMENTS_HE.md](docs/EXPERIMENTS_HE.md#עמוד-הניסויים-בממשק).
 
 **אימון לפי זמן.** כדי לאמן כמה מודלים במקביל עד שהם מגיעים לגג או עד שנגמר הזמן, ולשמור טבלאות וגרפים לדוח: `python timed_training.py run experiments/timed_2h.json`. ההסבר המלא ב־[docs/TIMED_TRAINING_HE.md](docs/TIMED_TRAINING_HE.md). תוצאות שלוש ההרצות נמצאות ב־`results/timed_training/`, והסיכום והתובנות ב־[INSIGHTS.md](INSIGHTS.md).
 
@@ -54,10 +54,11 @@ python -m training.auto_train --all-models auto_train.json
 | E1 מדיניות מוכנה | בעמוד הניסויים |
 | E2 סריקת היפר־פרמטרים | `python experiments.py run experiments/moss_sweep.json --plot` |
 | E3 תקציב קטן | `python experiments.py run experiments/floor_bonus.json --plot` |
-| E4 לפי זמן, שלוש מפות | `python timed_training.py run experiments/timed_2h.json` |
+| E4 לפי זמן, שלוש מפות | `python timed_training.py run experiments/timed_2h.json`, ועוד ארבעה seeds על Olympus Citadel: `timed_olympus_seeds` |
 | E5, E6, E7 לפי זמן, Cedar | `python timed_training.py run experiments/timed_cedar_seeds.json`, ובאותה צורה `timed_cedar_rest`, `timed_cedar_plus_k0` |
 | E8 שעון ומורה | `python experiments.py run experiments/clock_teacher.json --plot` |
 | E9 הערכה סופית | `python experiments.py run experiments/final_moss.json --plot`, ובאותה צורה `final_moss_rest`, `final_fern`, `final_fern_rest`, `final_cedar`, `final_cedar_rest` |
+| E10 כיוון על Fern Gallery | `python experiments.py run experiments/tune_fern_td.json --plot`, ובאותה צורה `tune_fern_dyna` |
 
 בדיקות: `python -m unittest discover -s tests`
 

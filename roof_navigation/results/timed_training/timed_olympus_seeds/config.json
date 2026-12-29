@@ -1,0 +1,37 @@
+{
+  "seeds": [
+    101,
+    102,
+    103,
+    104
+  ],
+  "floor_bonus": [
+    false,
+    true
+  ],
+  "guide": [
+    false
+  ],
+  "workers": null,
+  "eval_every_seconds": 20,
+  "stop_on": "success",
+  "stair_interval": 5,
+  "max_q_states": null,
+  "memory_gb": 9,
+  "hyper": {},
+  "name": "timed_olympus_seeds",
+  "buildings": [
+    "Olympus Citadel"
+  ],
+  "methods": [
+    "Q",
+    "Sarsa",
+    "Expected",
+    "Double",
+    "MC",
+    "ReplayQ",
+    "Dyna",
+    "Plus"
+  ],
+  "total_minutes": 150
+}

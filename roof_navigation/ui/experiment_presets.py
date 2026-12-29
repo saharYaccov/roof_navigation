@@ -1,4 +1,4 @@
-"""The settings an experiment can have, and the ready-made experiments E1 to E9."""
+"""The settings an experiment can have, and the ready-made experiments E1 to E10."""
 
 from __future__ import annotations
 
@@ -147,6 +147,15 @@ PRESETS = {
         demo=dict(total_minutes=6, buildings=["Fern Gallery"]),
         measured="עד שעתיים",
     ),
+    "E4O": Preset(
+        "E4 · אימון לפי זמן, Olympus Citadel, עוד ארבעה seeds",
+        "האם גם seeds אחרים נכשלים במפה הגדולה ביותר? אותן הגדרות כמו E4, שמונה השיטות.",
+        TIME,
+        ("timed_olympus_seeds",),
+        (TIMED + "timed_olympus_seeds",),
+        demo=dict(seeds=[101], methods=["Q", "Dyna"], total_minutes=10),
+        measured="כשעתיים",
+    ),
     "E5": Preset(
         "E5 · אימון לפי זמן, Cedar Atrium, חמישה seeds",
         "כמה צעדים צריך עד הגג, עם ובלי פרס על קומה? השיטות: Q-learning, SARSA, Replay Q ו־Dyna-Q.",
@@ -210,6 +219,22 @@ PRESETS = {
         figures=_FINAL,
         demo=dict(seeds=[200], steps=15_000_000, methods=["Q", "Dyna", "ReplayQ"]),
         measured="כ־15 שעות",
+    ),
+    "E10T": Preset(
+        "E10 · כיוון על Fern Gallery · Q-learning ו־SARSA",
+        "האם ערכים אחרים של α ושל ε ההתחלתי מאיצים את הלמידה גם במפה גדולה יותר? שעון אקראי.",
+        configs=("tune_fern_td",),
+        saved=("tune_fern_td",),
+        demo=dict(seeds=[100], steps=3_000_000),
+        measured="כ־22 דקות",
+    ),
+    "E10D": Preset(
+        "E10 · כיוון על Fern Gallery · Dyna-Q",
+        "איך α, ‏ε ההתחלתי ומספר צעדי התכנון משפיעים על Dyna-Q במפה גדולה יותר? שעון אקראי.",
+        configs=("tune_fern_dyna",),
+        saved=("tune_fern_dyna",),
+        demo=dict(seeds=[100], steps=1_000_000),
+        measured="כ־28 דקות",
     ),
 }
 CUSTOM = "custom"

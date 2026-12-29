@@ -1,0 +1,11 @@
+building,sweep,value,method,seeds,success_rate,final_steps_mean,final_steps_sd,optimal_rate,first_optimal_mean,first_optimal_sd,runs_reaching_optimal,reference
+Fern Gallery,alpha,0.1,Dyna,5,1.000,85.50,0.00,1.000,1760000,134164,5,85.5
+Fern Gallery,alpha,0.2,Dyna,5,1.000,85.50,0.00,1.000,1150000,456892,5,85.5
+Fern Gallery,alpha,0.5,Dyna,5,1.000,86.10,0.89,0.600,1300000,804674,3,85.5
+Fern Gallery,alpha,0.8,Dyna,5,1.000,85.50,0.00,1.000,1680000,726808,5,85.5
+Fern Gallery,eps_start,0.1,Dyna,5,1.000,85.70,0.45,0.800,1250000,639010,4,85.5
+Fern Gallery,eps_start,0.3,Dyna,5,1.000,85.50,0.00,1.000,1150000,456892,5,85.5
+Fern Gallery,eps_start,0.5,Dyna,5,1.000,85.50,0.00,1.000,1160000,584594,5,85.5
+Fern Gallery,planning_steps,5,Dyna,5,1.000,85.90,0.55,0.600,1400000,86603,3,85.5
+Fern Gallery,planning_steps,10,Dyna,5,1.000,85.50,0.00,1.000,1150000,456892,5,85.5
+Fern Gallery,planning_steps,20,Dyna,5,1.000,85.70,0.45,0.800,2087500,892912,4,85.5

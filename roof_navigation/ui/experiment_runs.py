@@ -268,7 +268,7 @@ def message(text):
 def saved_results(key):
     """The results of the report, with the report figures drawn again from the saved data."""
     if key == CUSTOM:
-        raise message("לניסוי חופשי אין תוצאות שמורות. בחרו אחד מהניסויים E1 עד E9.")
+        raise message("לניסוי חופשי אין תוצאות שמורות. בחרו אחד מהניסויים E1 עד E10.")
     preset = PRESETS[key]
     append_activity("EXPERIMENT_REPORT_RESULTS", experiment=key)
     if not preset.saved:

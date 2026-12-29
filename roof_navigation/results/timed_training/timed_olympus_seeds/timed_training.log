@@ -1,0 +1,66 @@
+[2026-12-29T10:46:12] START 64 models, 15 workers, 30.0 min each
+[2026-12-29T11:00:24] [1/64] Olympus Citadel | SARSA | floor bonus: memory_limit after 26,034,176 steps, 29,718 episodes, 14.0 min. Highest floor in training 1/3
+[2026-12-29T11:00:44] [2/64] Olympus Citadel | SARSA | floor bonus: memory_limit after 26,575,360 steps, 30,338 episodes, 14.3 min. Highest floor in training 1/3
+[2026-12-29T11:00:44] [3/64] Olympus Citadel | SARSA | floor bonus: memory_limit after 26,682,368 steps, 30,436 episodes, 14.3 min. Highest floor in training 1/3
+[2026-12-29T11:01:25] [4/64] Olympus Citadel | Q-learning | floor bonus: memory_limit after 25,696,768 steps, 29,413 episodes, 15.0 min. Highest floor in training 1/3
+[2026-12-29T11:01:44] [5/64] Olympus Citadel | Q-learning | floor bonus: memory_limit after 26,260,992 steps, 30,063 episodes, 15.3 min. Highest floor in training 1/3
+[2026-12-29T11:01:44] [6/64] Olympus Citadel | Q-learning | floor bonus: memory_limit after 26,015,232 steps, 29,822 episodes, 15.3 min. Highest floor in training 1/3
+[2026-12-29T11:01:45] [7/64] Olympus Citadel | Q-learning | floor bonus: memory_limit after 26,381,824 steps, 30,203 episodes, 15.4 min. Highest floor in training 1/3
+[2026-12-29T11:05:43] [8/64] Olympus Citadel | SARSA: memory_limit after 35,287,552 steps, 40,208 episodes, 19.3 min. Highest floor in training 1/3
+[2026-12-29T11:06:04] [9/64] Olympus Citadel | SARSA: memory_limit after 35,773,440 steps, 40,745 episodes, 19.7 min. Highest floor in training 1/3
+[2026-12-29T11:06:04] [10/64] Olympus Citadel | SARSA: memory_limit after 35,710,976 steps, 40,689 episodes, 19.7 min. Highest floor in training 1/3
+[2026-12-29T11:06:24] [11/64] Olympus Citadel | SARSA: memory_limit after 36,488,704 steps, 41,578 episodes, 20.0 min. Highest floor in training 1/3
+[2026-12-29T11:07:23] [12/64] Olympus Citadel | Q-learning: memory_limit after 35,608,064 steps, 40,658 episodes, 21.0 min. Highest floor in training 1/3
+[2026-12-29T11:07:23] [13/64] Olympus Citadel | Q-learning: memory_limit after 35,554,816 steps, 40,655 episodes, 21.0 min. Highest floor in training 1/3
+[2026-12-29T11:07:23] [14/64] Olympus Citadel | Q-learning: memory_limit after 35,786,752 steps, 40,877 episodes, 21.0 min. Highest floor in training 1/3
+[2026-12-29T11:07:24] [15/64] Olympus Citadel | Q-learning: memory_limit after 35,502,592 steps, 40,556 episodes, 21.0 min. Highest floor in training 1/3
+[2026-12-29T11:15:34] [16/64] Olympus Citadel | SARSA | floor bonus: memory_limit after 26,979,328 steps, 30,804 episodes, 15.0 min. Highest floor in training 1/3
+[2026-12-29T11:22:55] [17/64] Olympus Citadel | Expected SARSA | floor bonus: memory_limit after 25,665,536 steps, 29,334 episodes, 22.0 min. Highest floor in training 1/3
+[2026-12-29T11:23:35] [18/64] Olympus Citadel | Expected SARSA | floor bonus: memory_limit after 25,344,000 steps, 28,962 episodes, 21.7 min. Highest floor in training 1/3
+[2026-12-29T11:23:55] [19/64] Olympus Citadel | Expected SARSA | floor bonus: memory_limit after 25,684,992 steps, 29,368 episodes, 22.0 min. Highest floor in training 1/3
+[2026-12-29T11:27:55] [20/64] Olympus Citadel | Expected SARSA | floor bonus: memory_limit after 25,712,640 steps, 29,369 episodes, 21.7 min. Highest floor in training 1/3
+[2026-12-29T11:30:36] [21/64] Olympus Citadel | Expected SARSA: memory_limit after 34,995,712 steps, 39,848 episodes, 29.7 min. Highest floor in training 1/3
+[2026-12-29T11:30:56] [22/64] Olympus Citadel | Expected SARSA: memory_limit after 34,387,968 steps, 39,176 episodes, 29.4 min. Highest floor in training 1/3
+[2026-12-29T11:31:16] [23/64] Olympus Citadel | Expected SARSA: memory_limit after 34,640,896 steps, 39,490 episodes, 29.4 min. Highest floor in training 1/3
+[2026-12-29T11:34:55] [24/64] Olympus Citadel | Double Q-learning | floor bonus: memory_limit after 42,242,560 steps, 47,619 episodes, 28.3 min. Highest floor in training 1/3
+[2026-12-29T11:35:15] [25/64] Olympus Citadel | Expected SARSA: memory_limit after 35,041,792 steps, 39,935 episodes, 29.4 min. Highest floor in training 1/3
+[2026-12-29T11:36:17] [26/64] Olympus Citadel | Double Q-learning: timeout after 44,375,552 steps, 50,076 episodes, 30.0 min. Highest floor in training 1/3
+[2026-12-29T11:37:19] [27/64] Olympus Citadel | Double Q-learning | floor bonus: memory_limit after 43,288,064 steps, 48,780 episodes, 29.7 min. Highest floor in training 1/3
+[2026-12-29T11:37:36] [28/64] Olympus Citadel | Double Q-learning: timeout after 44,118,016 steps, 49,744 episodes, 30.0 min. Highest floor in training 1/3
+[2026-12-29T11:37:36] [29/64] Olympus Citadel | Double Q-learning: timeout after 44,150,784 steps, 49,786 episodes, 30.0 min. Highest floor in training 1/3
+[2026-12-29T11:37:38] [30/64] Olympus Citadel | Double Q-learning | floor bonus: memory_limit after 43,647,488 steps, 49,193 episodes, 30.0 min. Highest floor in training 1/3
+[2026-12-29T11:45:44] [31/64] Olympus Citadel | Double Q-learning: timeout after 44,105,216 steps, 49,730 episodes, 30.0 min. Highest floor in training 1/3
+[2026-12-29T11:52:07] [32/64] Olympus Citadel | Double Q-learning | floor bonus: memory_limit after 42,472,448 steps, 47,872 episodes, 29.0 min. Highest floor in training 1/3
+[2026-12-29T11:53:40] [33/64] Olympus Citadel | Monte Carlo control: timeout after 60,375,552 steps, 68,076 episodes, 30.0 min. Highest floor in training 1/3
+[2026-12-29T11:53:59] [34/64] Olympus Citadel | Monte Carlo control | floor bonus: timeout after 60,007,936 steps, 67,631 episodes, 30.0 min. Highest floor in training 1/3
+[2026-12-29T11:57:58] [35/64] Olympus Citadel | Monte Carlo control: timeout after 60,491,264 steps, 68,244 episodes, 30.0 min. Highest floor in training 1/3
+[2026-12-29T12:00:40] [36/64] Olympus Citadel | Monte Carlo control | floor bonus: timeout after 59,889,664 steps, 67,496 episodes, 30.0 min. Highest floor in training 1/3
+[2026-12-29T12:01:00] [37/64] Olympus Citadel | Monte Carlo control: timeout after 60,951,040 steps, 68,720 episodes, 30.0 min. Highest floor in training 1/3
+[2026-12-29T12:01:20] [38/64] Olympus Citadel | Monte Carlo control | floor bonus: timeout after 60,049,408 steps, 67,702 episodes, 30.0 min. Highest floor in training 1/3
+[2026-12-29T12:02:30] [39/64] Olympus Citadel | Experience Replay Q | floor bonus: memory_limit after 9,503,744 steps, 10,951 episodes, 24.7 min. Highest floor in training 1/3
+[2026-12-29T12:02:33] [40/64] Olympus Citadel | Experience Replay Q | floor bonus: memory_limit after 9,553,920 steps, 10,997 episodes, 25.0 min. Highest floor in training 1/3
+[2026-12-29T12:04:59] [41/64] Olympus Citadel | Monte Carlo control: timeout after 61,221,376 steps, 69,051 episodes, 30.0 min. Highest floor in training 1/3
+[2026-12-29T12:05:19] [42/64] Olympus Citadel | Monte Carlo control | floor bonus: timeout after 61,209,600 steps, 68,980 episodes, 30.0 min. Highest floor in training 1/3
+[2026-12-29T12:06:26] [43/64] Olympus Citadel | Experience Replay Q: timeout after 11,341,824 steps, 13,043 episodes, 30.0 min. Highest floor in training 1/3
+[2026-12-29T12:07:45] [44/64] Olympus Citadel | Experience Replay Q: timeout after 11,535,872 steps, 13,269 episodes, 30.0 min. Highest floor in training 1/3
+[2026-12-29T12:07:47] [45/64] Olympus Citadel | Experience Replay Q: timeout after 11,528,192 steps, 13,225 episodes, 30.0 min. Highest floor in training 1/3
+[2026-12-29T12:10:16] [46/64] Olympus Citadel | Experience Replay Q | floor bonus: memory_limit after 9,573,888 steps, 11,015 episodes, 24.4 min. Highest floor in training 1/3
+[2026-12-29T12:16:37] [47/64] Olympus Citadel | Dyna-Q: memory_limit after 5,484,544 steps, 6,391 episodes, 22.4 min. Highest floor in training 1/3
+[2026-12-29T12:16:54] [48/64] Olympus Citadel | Dyna-Q | floor bonus: memory_limit after 4,634,624 steps, 5,417 episodes, 18.7 min. Highest floor in training 1/3
+[2026-12-29T12:17:32] [49/64] Olympus Citadel | Experience Replay Q | floor bonus: memory_limit after 9,509,888 steps, 10,961 episodes, 23.7 min. Highest floor in training 1/3
+[2026-12-29T12:18:57] [50/64] Olympus Citadel | Dyna-Q | floor bonus: memory_limit after 4,449,792 steps, 5,205 episodes, 17.8 min. Highest floor in training 1/3
+[2026-12-29T12:20:48] [51/64] Olympus Citadel | Dyna-Q | floor bonus: memory_limit after 4,590,080 steps, 5,354 episodes, 18.1 min. Highest floor in training 1/3
+[2026-12-29T12:21:39] [52/64] Olympus Citadel | Experience Replay Q: memory_limit after 11,883,520 steps, 13,628 episodes, 29.4 min. Highest floor in training 1/3
+[2026-12-29T12:21:57] [53/64] Olympus Citadel | Dyna-Q: memory_limit after 5,318,656 steps, 6,193 episodes, 21.1 min. Highest floor in training 1/3
+[2026-12-29T12:22:12] [54/64] Olympus Citadel | Dyna-Q | floor bonus: memory_limit after 4,378,624 steps, 5,114 episodes, 17.1 min. Highest floor in training 1/3
+[2026-12-29T12:23:20] [55/64] Olympus Citadel | Dyna-Q: memory_limit after 5,601,280 steps, 6,502 episodes, 21.9 min. Highest floor in training 1/3
+[2026-12-29T12:23:25] [56/64] Olympus Citadel | Dyna-Q: memory_limit after 5,359,616 steps, 6,241 episodes, 20.7 min. Highest floor in training 1/3
+[2026-12-29T12:35:25] [57/64] Olympus Citadel | Dyna-Q+: timeout after 9,162,240 steps, 10,582 episodes, 30.0 min. Highest floor in training 1/3
+[2026-12-29T12:36:32] [58/64] Olympus Citadel | Dyna-Q+ | floor bonus: timeout after 9,309,696 steps, 10,737 episodes, 30.0 min. Highest floor in training 1/3
+[2026-12-29T12:37:50] [59/64] Olympus Citadel | Dyna-Q+: timeout after 9,663,488 steps, 11,116 episodes, 30.0 min. Highest floor in training 1/3
+[2026-12-29T12:37:52] [60/64] Olympus Citadel | Dyna-Q+ | floor bonus: timeout after 9,634,304 steps, 11,093 episodes, 30.0 min. Highest floor in training 1/3
+[2026-12-29T12:40:21] [61/64] Olympus Citadel | Dyna-Q+: timeout after 10,429,440 steps, 11,991 episodes, 30.0 min. Highest floor in training 1/3
+[2026-12-29T12:46:41] [62/64] Olympus Citadel | Dyna-Q+ | floor bonus: timeout after 12,666,368 steps, 14,517 episodes, 30.0 min. Highest floor in training 1/3
+[2026-12-29T12:46:58] [63/64] Olympus Citadel | Dyna-Q+: timeout after 12,860,928 steps, 14,744 episodes, 30.0 min. Highest floor in training 1/3
+[2026-12-29T12:47:36] [64/64] Olympus Citadel | Dyna-Q+ | floor bonus: timeout after 13,327,360 steps, 15,293 episodes, 30.0 min. Highest floor in training 1/3
+[2026-12-29T12:47:39] END. Summary: C:\Users\danie\git\roof_navigation\roof_navigation\experiments\timed_runs\timed_olympus_seeds_2026-12-29_10-46\summary.md

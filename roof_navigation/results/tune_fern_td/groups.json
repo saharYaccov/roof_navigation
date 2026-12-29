@@ -1,0 +1,184 @@
+[
+ {
+  "building": "Fern Gallery",
+  "sweep": "alpha",
+  "value": 0.1,
+  "method": "Q",
+  "runs": [
+   "Fern_Gallery-Q-seed100-24eeff035e",
+   "Fern_Gallery-Q-seed101-2138f9d66f",
+   "Fern_Gallery-Q-seed102-e52a56f680",
+   "Fern_Gallery-Q-seed103-02cafb1069",
+   "Fern_Gallery-Q-seed104-a13d2c6bd9"
+  ]
+ },
+ {
+  "building": "Fern Gallery",
+  "sweep": "alpha",
+  "value": 0.1,
+  "method": "Sarsa",
+  "runs": [
+   "Fern_Gallery-Sarsa-seed100-a08d648270",
+   "Fern_Gallery-Sarsa-seed101-87c1cb6f88",
+   "Fern_Gallery-Sarsa-seed102-e02f2640fc",
+   "Fern_Gallery-Sarsa-seed103-24080b7c1c",
+   "Fern_Gallery-Sarsa-seed104-5fd62e1fa4"
+  ]
+ },
+ {
+  "building": "Fern Gallery",
+  "sweep": "alpha",
+  "value": 0.2,
+  "method": "Q",
+  "runs": [
+   "Fern_Gallery-Q-seed100-4a9c73699a",
+   "Fern_Gallery-Q-seed101-a3f5d0b96c",
+   "Fern_Gallery-Q-seed102-f41653506f",
+   "Fern_Gallery-Q-seed103-954ba066f4",
+   "Fern_Gallery-Q-seed104-d397693611"
+  ]
+ },
+ {
+  "building": "Fern Gallery",
+  "sweep": "alpha",
+  "value": 0.2,
+  "method": "Sarsa",
+  "runs": [
+   "Fern_Gallery-Sarsa-seed100-d54dc345e2",
+   "Fern_Gallery-Sarsa-seed101-49220f09f5",
+   "Fern_Gallery-Sarsa-seed102-ad5c8d1cdf",
+   "Fern_Gallery-Sarsa-seed103-d097059733",
+   "Fern_Gallery-Sarsa-seed104-43db1b7b8d"
+  ]
+ },
+ {
+  "building": "Fern Gallery",
+  "sweep": "alpha",
+  "value": 0.5,
+  "method": "Q",
+  "runs": [
+   "Fern_Gallery-Q-seed100-51df200841",
+   "Fern_Gallery-Q-seed101-5b19905fcc",
+   "Fern_Gallery-Q-seed102-3a879d2e51",
+   "Fern_Gallery-Q-seed103-f8341e538d",
+   "Fern_Gallery-Q-seed104-6e90f13e56"
+  ]
+ },
+ {
+  "building": "Fern Gallery",
+  "sweep": "alpha",
+  "value": 0.5,
+  "method": "Sarsa",
+  "runs": [
+   "Fern_Gallery-Sarsa-seed100-cc786b3897",
+   "Fern_Gallery-Sarsa-seed101-734c8d15a5",
+   "Fern_Gallery-Sarsa-seed102-a0cd85094b",
+   "Fern_Gallery-Sarsa-seed103-eea15b80e1",
+   "Fern_Gallery-Sarsa-seed104-c3c594f702"
+  ]
+ },
+ {
+  "building": "Fern Gallery",
+  "sweep": "alpha",
+  "value": 0.8,
+  "method": "Q",
+  "runs": [
+   "Fern_Gallery-Q-seed100-35e9287fb2",
+   "Fern_Gallery-Q-seed101-c71a58c69f",
+   "Fern_Gallery-Q-seed102-997e7876b5",
+   "Fern_Gallery-Q-seed103-6cb1906f86",
+   "Fern_Gallery-Q-seed104-96f85c0eeb"
+  ]
+ },
+ {
+  "building": "Fern Gallery",
+  "sweep": "alpha",
+  "value": 0.8,
+  "method": "Sarsa",
+  "runs": [
+   "Fern_Gallery-Sarsa-seed100-67939724a3",
+   "Fern_Gallery-Sarsa-seed101-aba836377a",
+   "Fern_Gallery-Sarsa-seed102-4789543a06",
+   "Fern_Gallery-Sarsa-seed103-d5ef4527a6",
+   "Fern_Gallery-Sarsa-seed104-6ff8d7195f"
+  ]
+ },
+ {
+  "building": "Fern Gallery",
+  "sweep": "eps_start",
+  "value": 0.1,
+  "method": "Q",
+  "runs": [
+   "Fern_Gallery-Q-seed100-e919c71e8a",
+   "Fern_Gallery-Q-seed101-f6db220732",
+   "Fern_Gallery-Q-seed102-f256b54f9d",
+   "Fern_Gallery-Q-seed103-8eed71a253",
+   "Fern_Gallery-Q-seed104-4bcfeda8a7"
+  ]
+ },
+ {
+  "building": "Fern Gallery",
+  "sweep": "eps_start",
+  "value": 0.1,
+  "method": "Sarsa",
+  "runs": [
+   "Fern_Gallery-Sarsa-seed100-261b2f3d6f",
+   "Fern_Gallery-Sarsa-seed101-31ac897003",
+   "Fern_Gallery-Sarsa-seed102-a8c647e8f6",
+   "Fern_Gallery-Sarsa-seed103-cd676fb8d0",
+   "Fern_Gallery-Sarsa-seed104-8ae0ea9bae"
+  ]
+ },
+ {
+  "building": "Fern Gallery",
+  "sweep": "eps_start",
+  "value": 0.3,
+  "method": "Q",
+  "runs": [
+   "Fern_Gallery-Q-seed100-4a9c73699a",
+   "Fern_Gallery-Q-seed101-a3f5d0b96c",
+   "Fern_Gallery-Q-seed102-f41653506f",
+   "Fern_Gallery-Q-seed103-954ba066f4",
+   "Fern_Gallery-Q-seed104-d397693611"
+  ]
+ },
+ {
+  "building": "Fern Gallery",
+  "sweep": "eps_start",
+  "value": 0.3,
+  "method": "Sarsa",
+  "runs": [
+   "Fern_Gallery-Sarsa-seed100-d54dc345e2",
+   "Fern_Gallery-Sarsa-seed101-49220f09f5",
+   "Fern_Gallery-Sarsa-seed102-ad5c8d1cdf",
+   "Fern_Gallery-Sarsa-seed103-d097059733",
+   "Fern_Gallery-Sarsa-seed104-43db1b7b8d"
+  ]
+ },
+ {
+  "building": "Fern Gallery",
+  "sweep": "eps_start",
+  "value": 0.5,
+  "method": "Q",
+  "runs": [
+   "Fern_Gallery-Q-seed100-6432664747",
+   "Fern_Gallery-Q-seed101-77a691cf94",
+   "Fern_Gallery-Q-seed102-fc5d208f33",
+   "Fern_Gallery-Q-seed103-a0bf30c2ef",
+   "Fern_Gallery-Q-seed104-d873410218"
+  ]
+ },
+ {
+  "building": "Fern Gallery",
+  "sweep": "eps_start",
+  "value": 0.5,
+  "method": "Sarsa",
+  "runs": [
+   "Fern_Gallery-Sarsa-seed100-c3d3044df1",
+   "Fern_Gallery-Sarsa-seed101-51ec900629",
+   "Fern_Gallery-Sarsa-seed102-67b5e8bc72",
+   "Fern_Gallery-Sarsa-seed103-a22f2299ae",
+   "Fern_Gallery-Sarsa-seed104-59c4f2d7a6"
+  ]
+ }
+]
