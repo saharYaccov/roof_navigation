@@ -5,7 +5,7 @@
 
 # STEP 1: Navigate to the project directory
 # Replace the path if the project is stored elsewhere
-cd "/Users/USERNAME/PycharmProjects/Msc/y1_semester_2/teddy_rf/roof_navigation"
+cd "/Users/USERNAME/roof_navigation/roof_navigation"
 
 # STEP 2: Verify that Python 3 is installed
 python3 --version
@@ -27,10 +27,7 @@ python -m pip install -r requirements.txt
 # STEP 7: Run the application
 # Gradio starts the local server and opens the browser automatically
 
-cd /Users/shryqb/PycharmProjects/Msc/y1_semester_2/teddy_rf/roof_navigation
 python app.py --open-browser
-
-python /Users/shryqb/PycharmProjects/Msc/y1_semester_2/teddy_rf/roof_navigation/app.py --open-browser
 
 # ============================================
 # TO STOP THE APPLICATION:
@@ -52,7 +49,7 @@ open docs/building_heatmap.html
 
 # STEP 1: Navigate to the project directory
 # Replace the path with the actual project location
-cd "C:\Users\USERNAME\PycharmProjects\Msc\y1_semester_2\teddy_rf\roof_navigation"
+cd "C:\Users\USERNAME\roof_navigation\roof_navigation"
 
 # STEP 2: Verify that Python is installed
 py --version
